@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:32:03Z",
+  "generated_at": "2026-11-29T14:32:46Z",
   "as_of_date": "2026-11-29",
   "total_startups": 77,
   "total_jobs": 245,
@@ -30,13 +30,13 @@
     "Design & UX": 5
   },
   "link_health": {
-    "checked_at": "2026-11-29T14:32:03Z",
+    "checked_at": "2026-11-29T14:32:46Z",
     "total_urls": 30,
     "summary": {
       "ok": 29,
       "protected": 0,
-      "broken": 0,
-      "unreachable": 1
+      "broken": 1,
+      "unreachable": 0
     }
   },
   "startups": [
@@ -310,7 +310,7 @@
       "Website": "https://www.snitch.co.in",
       "Career Link": "https://snitch.keka.com/careers/",
       "Open Roles": "0",
-      "link_status": "broken"
+      "link_status": "ok"
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -412,7 +412,7 @@
       "Website": "https://www.lenskart.com",
       "Career Link": "https://www.lenskart.com/careers",
       "Open Roles": "0",
-      "link_status": "ok"
+      "link_status": "broken"
     },
     {
       "Company": "Rocketlane",
@@ -4078,30 +4078,6 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Skopje",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=7925845",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false
-    },
-    {
-      "Company": "Slice",
-      "Role/Title": "Customer Experience Representative",
-      "Role Track": "Generalist / Ops",
-      "Ecosystem": "Scaleup / Fintech",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "Series B+",
-      "VC Backers": "Tiger Global / Blume",
-      "Team Size": "450",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
       "Location": "Debar",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
@@ -4130,6 +4106,30 @@
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
       "Application Link": "https://slice.careers/careers-listing?gh_jid=7820834",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false
+    },
+    {
+      "Company": "Slice",
+      "Role/Title": "Customer Experience Representative",
+      "Role Track": "Generalist / Ops",
+      "Ecosystem": "Scaleup / Fintech",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "Series B+",
+      "VC Backers": "Tiger Global / Blume",
+      "Team Size": "450",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Skopje",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-11-26",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=7925845",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -4486,10 +4486,10 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Pristina, Kosovo",
+      "Location": "Debar, Ohrid, Skopje",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=8402971",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=8372287",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -4510,10 +4510,10 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Debar, Ohrid, Skopje",
+      "Location": "Pristina, Kosovo",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=8372287",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=8402971",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
