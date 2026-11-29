@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:54:22Z",
+  "generated_at": "2026-11-29T14:56:22Z",
   "as_of_date": "2026-11-29",
   "total_startups": 141,
   "total_jobs": 400,
@@ -33,13 +33,13 @@
     "D2C & Marketplace Ops": 13
   },
   "link_health": {
-    "checked_at": "2026-11-29T14:54:22Z",
+    "checked_at": "2026-11-29T14:56:22Z",
     "total_urls": 88,
     "summary": {
-      "ok": 66,
+      "ok": 83,
       "protected": 1,
-      "broken": 0,
-      "unreachable": 21
+      "broken": 1,
+      "unreachable": 3
     }
   },
   "startups": [
@@ -466,7 +466,7 @@
       "Website": "https://perforacare.com",
       "Career Link": "https://perforacare.com",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Bummer (Shark Tank S1)",
@@ -483,7 +483,7 @@
       "Website": "https://bummer.in",
       "Career Link": "https://bummer.in",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Hammer Lifestyle (Shark Tank S1)",
@@ -500,7 +500,7 @@
       "Website": "https://hammeronline.in",
       "Career Link": "https://hammeronline.in",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Skippi Ice Pops (Shark Tank S1)",
@@ -517,7 +517,7 @@
       "Website": "https://skippi.in",
       "Career Link": "https://skippi.in",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Beyond Snack (Shark Tank S1)",
@@ -534,7 +534,7 @@
       "Website": "https://www.beyondsnack.in",
       "Career Link": "https://www.beyondsnack.in",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Get-A-Whey (Shark Tank S1)",
@@ -568,7 +568,7 @@
       "Website": "https://consciouschemist.com",
       "Career Link": "https://consciouschemist.com",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Cinnamon Kitchen (Shark Tank S3)",
@@ -602,7 +602,7 @@
       "Website": "https://www.adilqadri.com",
       "Career Link": "https://www.adilqadri.com",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Blix (Shark Tank S3)",
@@ -619,7 +619,7 @@
       "Website": "https://blix.in",
       "Career Link": "https://blix.in",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "RodBez (Shark Tank S3)",
@@ -772,7 +772,7 @@
       "Website": "https://bharatkesuperfounders.com",
       "Career Link": "https://bharatkesuperfounders.com",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "CRASTE",
@@ -789,7 +789,7 @@
       "Website": "https://bharatkesuperfounders.com",
       "Career Link": "https://bharatkesuperfounders.com",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Digital Labour Chowk",
@@ -806,7 +806,7 @@
       "Website": "https://bharatkesuperfounders.com",
       "Career Link": "https://bharatkesuperfounders.com",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "CloudTailor",
@@ -840,7 +840,7 @@
       "Website": "https://philocaly.in",
       "Career Link": "https://philocaly.in",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Dmodot",
@@ -908,7 +908,7 @@
       "Website": "https://bluetokaicoffee.com",
       "Career Link": "https://bluetokaicoffee.com",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "BrowserStack",
@@ -1894,7 +1894,7 @@
       "Website": "https://www.card91.io/",
       "Career Link": "https://www.card91.io/",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Castler",
@@ -2183,7 +2183,7 @@
       "Website": "https://www.mprofit.in/",
       "Career Link": "https://www.mprofit.in/",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "NullPointer",
@@ -2268,7 +2268,7 @@
       "Website": "https://www.procol.io/",
       "Career Link": "https://www.procol.io/",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Quicko",
@@ -2302,7 +2302,7 @@
       "Website": "https://riainsurance.com/",
       "Career Link": "https://riainsurance.com/",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Rupeeflo",
@@ -2319,7 +2319,7 @@
       "Website": "https://rupeeflo.com",
       "Career Link": "https://rupeeflo.com",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Sensibull",
@@ -2336,7 +2336,7 @@
       "Website": "https://sensibull.com/",
       "Career Link": "https://sensibull.com/",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "smallcase",
@@ -2387,7 +2387,7 @@
       "Website": "https://thefinancialist.co.in/",
       "Career Link": "https://thefinancialist.co.in/",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "Tijori",
@@ -7449,6 +7449,30 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
+      "Location": "Skopje",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-11-26",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=7925845",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false
+    },
+    {
+      "Company": "Slice",
+      "Role/Title": "Customer Experience Representative",
+      "Role Track": "Generalist / Ops",
+      "Ecosystem": "Scaleup / Fintech",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "Series B+",
+      "VC Backers": "Tiger Global / Blume",
+      "Team Size": "450",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
       "Location": "Debar",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
@@ -7477,30 +7501,6 @@
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
       "Application Link": "https://slice.careers/careers-listing?gh_jid=7820834",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false
-    },
-    {
-      "Company": "Slice",
-      "Role/Title": "Customer Experience Representative",
-      "Role Track": "Generalist / Ops",
-      "Ecosystem": "Scaleup / Fintech",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "Series B+",
-      "VC Backers": "Tiger Global / Blume",
-      "Team Size": "450",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
-      "Location": "Skopje",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=7925845",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -7857,10 +7857,10 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Debar, Ohrid, Skopje",
+      "Location": "Pristina, Kosovo",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=8372287",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=8402971",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -7881,10 +7881,10 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Pristina, Kosovo",
+      "Location": "Debar, Ohrid, Skopje",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=8402971",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=8372287",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
