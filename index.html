@@ -136,10 +136,10 @@
 
   <section class="kpi-grid">
     <div class="kpi-card"><div class="kpi-label">Tracked Indian Startups</div><div class="kpi-value" id="kpi-startups">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Live Open Roles</div><div class="kpi-value" style="color:var(--accent)" id="kpi-jobs">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Seed / Series A Roles (≤100)</div><div class="kpi-value" style="color:var(--accent)" id="kpi-seed">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Founding Builders (≤15 / Title)</div><div class="kpi-value" style="color:var(--purple)" id="kpi-founding">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Shark Tank India Cos.</div><div class="kpi-value" style="color:var(--saffron)" id="kpi-shark">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">YC India Cos.</div><div class="kpi-value" style="color:var(--green)" id="kpi-yc">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Live Roles (Incl. Unicorns)</div><div class="kpi-value" style="color:var(--green)" id="kpi-jobs">—</div></div>
     <div class="kpi-card"><div class="kpi-label">My Pipeline (Saved / Active)</div><div class="kpi-value" id="kpi-tracker">0 / 0</div></div>
   </section>
 
@@ -155,11 +155,12 @@
   <section id="tab-jobs" class="panel active">
     <div class="chips" id="quick-chips">
       <button class="chip active" data-chip="all">All Indian Roles</button>
+      <button class="chip" data-chip="seed">Seed &amp; Series A Only (No Unicorns)</button>
+      <button class="chip" data-chip="founding">Founding Builders (≤15 / Title)</button>
       <button class="chip" data-chip="blr">Bengaluru</button>
       <button class="chip" data-chip="ncr">Delhi NCR / Gurugram</button>
       <button class="chip" data-chip="hydmum">Mumbai / Pune / Hyd</button>
       <button class="chip" data-chip="remote">Remote India</button>
-      <button class="chip" data-chip="founding">Founding Builders (≤15 / Title)</button>
       <button class="chip" data-chip="yc">YC India</button>
       <button class="chip" data-chip="vc">Peak XV / Accel / Lightspeed</button>
       <button class="chip" data-chip="ai">AI / ML &amp; Agents</button>
@@ -437,6 +438,7 @@ function applyJobFilters() {
 
   filteredJobs = (hub.jobs || []).filter(j => {
     const tnum = Number(j["Team Size"]) || 999;
+    if (activeChip === "seed" && !j.is_seed_stage) return false;
     if (activeChip === "blr" && j["City Hub"] !== "Bengaluru") return false;
     if (activeChip === "ncr" && j["City Hub"] !== "Delhi NCR") return false;
     if (activeChip === "hydmum" && !["Mumbai","Pune","Hyderabad"].includes(j["City Hub"])) return false;
@@ -458,7 +460,7 @@ function applyJobFilters() {
 
   if (sort === "team") filteredJobs.sort((a, b) => (Number(a["Team Size"]) || 999) - (Number(b["Team Size"]) || 999));
   else if (sort === "newest") filteredJobs.sort((a, b) => (b["Posted Date"] || "").localeCompare(a["Posted Date"] || ""));
-  else filteredJobs.sort((a, b) => ((b.is_founding_builder ? 1 : 0) - (a.is_founding_builder ? 1 : 0)) || ((Number(a["Team Size"]) || 999) - (Number(b["Team Size"]) || 999)));
+  else filteredJobs.sort((a, b) => ((b.is_founding_builder ? 1 : 0) - (a.is_founding_builder ? 1 : 0)) || ((b.is_seed_stage ? 1 : 0) - (a.is_seed_stage ? 1 : 0)) || ((Number(a["Team Size"]) || 999) - (Number(b["Team Size"]) || 999)));
 
   jPage = 1;
   syncUrl();
@@ -475,14 +477,18 @@ function renderJobs() {
   document.getElementById("jobs-tbody").innerHTML = rows.map(j => {
     const k = roleKey(j), st = trMap[k] || {}, isC = cmpIds.includes(k);
     const trkCls = j.is_founding_builder ? "p-found" : "p-ai";
+    const founderSearch = `https://www.google.com/search?q=${encodeURIComponent(`site:linkedin.com/in ("Founder" OR "CTO") "${j.Company}"`)}`;
+    const compTxt = j["Salary / ESOPs"]
+      ? `<span style="color:#4ade80">${esc(j["Salary / ESOPs"])}</span>`
+      : `<span style="color:#98a9ce">${esc(j["Stage Benchmark"] || "Stage Benchmark")}</span>`;
     return `
       <tr>
         <td><strong>${esc(j.Company)}</strong><span class="small-sub">${esc(j.Source)} ${j["OSS Repo"] ? `• <a href="${esc(j["OSS Repo"])}" target="_blank" style="color:#86efac">GitHub PR ↗</a>` : ""}</span></td>
-        <td><strong>${esc(j["Role/Title"])}</strong><span class="small-sub">${esc(j["Posted Date"])}</span></td>
+        <td><strong>${esc(j["Role/Title"])}</strong><span class="small-sub">${esc(j["Posted Date"])} • <a href="${founderSearch}" target="_blank" style="color:var(--saffron)">Find Founders ↗</a></span></td>
         <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span>${j.is_founding_builder ? `<span class="small-sub" style="color:#e9d5ff">${esc(j["Founding Signal"])}</span>` : ""}</td>
         <td><strong>${esc(j["City Hub"])}</strong><span class="small-sub">${esc(j["Work Mode"])} • ${esc(j.Location)}</span></td>
-        <td><span class="pill p-green">${esc(j.Ecosystem)}</span><span class="small-sub">${esc(j["Batch / Round"])} • ${esc(j["VC Backers"])}</span></td>
-        <td><strong>Team: ${esc(j["Team Size"])}</strong><span class="small-sub" style="color:#86efac">${esc(j["Salary / ESOPs"] || "INR CTC + ESOPs")}</span></td>
+        <td><span class="pill ${j.is_seed_stage ? "p-green" : "p-gray"}">${esc(j.Ecosystem)}</span><span class="small-sub">${esc(j["Batch / Round"])} • ${esc(j["VC Backers"])}</span></td>
+        <td><strong>Team: ${esc(j["Team Size"])}</strong><span class="small-sub">${compTxt}</span></td>
         <td style="white-space:nowrap">
           <button class="btn btn-sm ${isC ? "btn-cmp" : ""}" onclick="toggleCmp('${esc(k)}')">${isC ? "Comparing" : "+ Cmp"}</button>
           <button class="btn btn-sm ${st.stage ? "btn-saved" : ""}" onclick="toggleSave('${esc(k)}')">${st.stage ? "Saved" : "Save"}</button>
@@ -659,10 +665,10 @@ fetch("data/india_startups_hub.json")
   .then(d => {
     hub = d;
     document.getElementById("kpi-startups").textContent = d.total_startups || 0;
-    document.getElementById("kpi-jobs").textContent = d.total_jobs || 0;
+    document.getElementById("kpi-seed").textContent = d.seed_jobs_count || 0;
     document.getElementById("kpi-founding").textContent = d.founding_count || 0;
     document.getElementById("kpi-shark").textContent = d.shark_tank_count || 0;
-    document.getElementById("kpi-yc").textContent = d.yc_india_count || 0;
+    document.getElementById("kpi-jobs").textContent = d.total_jobs || 0;
     document.getElementById("last-updated").textContent = `Synced ${(d.generated_at || "").slice(0, 10)}`;
     if (d.link_health?.total_urls) {
       const ok = (d.link_health.summary?.ok || 0) + (d.link_health.summary?.protected || 0);

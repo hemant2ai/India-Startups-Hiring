@@ -1,26 +1,14 @@
 {
-  "checked_at": "2026-11-29T14:19:05Z",
-  "total_urls": 29,
+  "checked_at": "2026-11-29T14:32:03Z",
+  "total_urls": 30,
   "summary": {
-    "ok": 26,
-    "protected": 2,
-    "broken": 1,
-    "unreachable": 0
+    "ok": 29,
+    "protected": 0,
+    "broken": 0,
+    "unreachable": 1
   },
   "urls": {
     "https://jobs.ashbyhq.com/composio": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/sarvam": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/smallest": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/cardboard": {
       "status": "ok",
       "code": 200
     },
@@ -28,7 +16,11 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.lever.co/fampay": {
+    "https://jobs.ashbyhq.com/cardboard": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://bummer.keka.com/careers/": {
       "status": "ok",
       "code": 200
     },
@@ -36,11 +28,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.lever.co/meesho": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/devrev": {
+    "https://boards.greenhouse.io/razorpaysoftwareprivatelimited": {
       "status": "ok",
       "code": 200
     },
@@ -48,7 +36,39 @@
       "status": "ok",
       "code": 200
     },
+    "https://jobs.ashbyhq.com/sarvam": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://cardekho.keka.com/careers/": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://bluetokai.keka.com/careers/": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/smallest": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://hammer.keka.com/careers/": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/devrev": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jupiter.money/careers/": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.lever.co/cred": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/slice": {
       "status": "ok",
       "code": 200
     },
@@ -56,15 +76,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://sprinto.com/careers/": {
-      "status": "protected",
-      "code": 403
-    },
-    "https://www.atomicwork.com/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.browserstack.com/careers": {
+    "https://rocketlane.freshteam.com/jobs": {
       "status": "ok",
       "code": 200
     },
@@ -72,7 +84,31 @@
       "status": "ok",
       "code": 200
     },
-    "https://www.rocketlane.com/": {
+    "https://www.browserstack.com/careers": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://www.atomicwork.com/": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://sprinto.freshteam.com/jobs": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://snitch.keka.com/careers/": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://perforacare.zohorecruit.in/jobs/Careers": {
+      "status": "unreachable",
+      "code": 400
+    },
+    "https://stage.keka.com/careers/": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://www.lenskart.com/careers": {
       "status": "ok",
       "code": 200
     },
@@ -112,15 +148,15 @@
       "status": "ok",
       "code": 200
     },
-    "https://www.lenskart.com/careers": {
-      "status": "broken",
-      "code": 404
-    },
-    "https://www.stage.in/": {
+    "https://jobs.lever.co/fampay": {
       "status": "ok",
       "code": 200
     },
     "https://jobs.lever.co/fi": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.lever.co/meesho": {
       "status": "ok",
       "code": 200
     }

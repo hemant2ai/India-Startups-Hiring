@@ -19,9 +19,14 @@ class TestIndiaStartupsHub(unittest.TestCase):
         self.assertEqual(sync_india_startups.classify_role_track("Founding AI Engineer"), "Founding Engineer")
         self.assertEqual(sync_india_startups.classify_role_track("Founding Recruiter"), "Operations & People")
         self.assertEqual(sync_india_startups.classify_role_track("Platform Partnerships Lead"), "GTM & Growth")
+        self.assertEqual(sync_india_startups.classify_role_track("Senior Product Manager"), "Product Management")
+        self.assertEqual(sync_india_startups.classify_role_track("Founding Designer"), "Design & UX")
 
         self.assertTrue(sync_india_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "10"}))
         self.assertFalse(sync_india_startups.is_effective_founding({"Role Track": "Operations & People", "Team Size": "4"}))
+        self.assertFalse(sync_india_startups.is_effective_founding({"Role Track": "Product Management", "Team Size": "8"}))
+        self.assertFalse(sync_india_startups.is_effective_founding({"Role Track": "Design & UX", "Team Size": "5"}))
+        self.assertIn("ESOPs", sync_india_startups.estimate_stage_benchmark({"Size Tier": "True Founding (1–10)", "Role Track": "Systems & Infra"}))
 
         self.assertEqual(sync_india_startups.extract_comp_india("CTC: ₹24 - ₹36 LPA + ESOPs"), "₹24–36 LPA + ESOPs")
         self.assertEqual(sync_india_startups.extract_funding_meta("Smallest raises $4M Seed from 3One4"), ("Smallest", "$4M", "Seed"))

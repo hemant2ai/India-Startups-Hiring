@@ -25,6 +25,7 @@ def filter_jobs(
     ecosystem: str = "",
     remote_only: bool = False,
     founding_builder: bool = False,
+    seed_only: bool = False,
     max_team: int = 0,
 ) -> list[dict[str, str]]:
     out = rows
@@ -44,6 +45,8 @@ def filter_jobs(
         out = [r for r in out if r.get("Work Mode") == "Remote"]
     if founding_builder:
         out = [r for r in out if is_effective_founding(r)]
+    if seed_only:
+        out = [r for r in out if "Scaleup" not in r.get("Size Tier", "") and "Scaleup" not in r.get("Stage", "")]
     if max_team > 0:
         out = [r for r in out if r.get("Team Size", "").isdigit() and int(r["Team Size"]) <= max_team]
     return out
@@ -57,6 +60,7 @@ def main() -> int:
     p.add_argument("--ecosystem", default="", help="YC India, Peak XV, Shark Tank, Fintech")
     p.add_argument("--remote", action="store_true")
     p.add_argument("--founding-builder", action="store_true")
+    p.add_argument("--seed-only", action="store_true", help="Exclude 100+ employee Scaleups / Unicorns")
     p.add_argument("--max-team", type=int, default=0)
     p.add_argument("--limit", type=int, default=25)
     p.add_argument("--json", action="store_true")
@@ -70,6 +74,7 @@ def main() -> int:
         ecosystem=args.ecosystem,
         remote_only=args.remote,
         founding_builder=args.founding_builder,
+        seed_only=args.seed_only,
         max_team=args.max_team,
     )[: args.limit]
     if args.json:

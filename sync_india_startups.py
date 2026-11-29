@@ -1,4 +1,4 @@
-"""Live India startups sync: Ashby, Greenhouse, Lever, Workable, YC India, Shark Tank & Indian Funding RSS."""
+"""Live India startups sync: Ashby, Greenhouse, Lever, YC India, Shark Tank Keka/Zoho & Funding RSS."""
 
 from __future__ import annotations
 
@@ -51,10 +51,11 @@ def classify_size_tier(team_size: int | None) -> str:
         return "Early Seed (11–30)"
     if n <= 100:
         return "Series A/B (31–100)"
-    return "Scaleup (100+)"
+    return "Scaleup / Unicorn (100+)"
 
 
 def classify_role_track(title: str) -> str:
+    """Strictly separate Ops/GTM/PM/Design from engineering Founding Builders."""
     t = (title or "").lower()
     if any(
         k in t
@@ -72,7 +73,9 @@ def classify_role_track(title: str) -> str:
         )
     ):
         return "GTM & Growth"
-    if any(k in t for k in ("ui/ux", "ux designer", "product designer", "visual designer", "graphic designer")):
+    if any(k in t for k in ("product manager", "associate product", "group product", "program manager", "product owner")):
+        return "Product Management"
+    if any(k in t for k in ("ui/ux", "ux designer", "product designer", "visual designer", "graphic designer", "founding designer")):
         return "Design & UX"
     if any(k in t for k in ("founding", "0 to 1", "0-to-1", "employee #1", "first engineer")):
         return "Founding Engineer"
@@ -80,7 +83,7 @@ def classify_role_track(title: str) -> str:
         return "AI / ML & Agents"
     if any(k in t for k in ("systems", "distributed", "rust", "kernel", "infra", "platform", "sre", "devops", "security", "backend", "member of technical staff", "data engineer")):
         return "Systems & Infra"
-    if any(k in t for k in ("full stack", "fullstack", "frontend", "product engineer", "design engineer", "product manager", "software engineer", "sde", "ios", "android", "flutter", "react")):
+    if any(k in t for k in ("full stack", "fullstack", "frontend", "product engineer", "design engineer", "software engineer", "sde", "ios", "android", "flutter", "react")):
         return "Product & Full-Stack"
     return "Generalist / Ops"
 
@@ -114,6 +117,10 @@ def infer_indian_city(location: str, fallback: str = "Bengaluru") -> tuple[str, 
         city = "Pune"
     elif "chennai" in low:
         city = "Chennai"
+    elif "jaipur" in low:
+        city = "Jaipur"
+    elif "ahmedabad" in low or "surat" in low:
+        city = "Gujarat"
     elif "india" in low:
         city = "Remote India" if mode == "Remote" else fallback
     elif any(k in low for k in ("san francisco", "new york", "usa", "united states", "us ")):
@@ -125,7 +132,7 @@ def infer_indian_city(location: str, fallback: str = "Bengaluru") -> tuple[str, 
 
 def is_india_eligible(location: str, company_city: str, eco: str) -> bool:
     low = (location or "").lower()
-    if any(k in low for k in ("india", "bengaluru", "bangalore", "delhi", "ncr", "gurugram", "gurgaon", "noida", "mumbai", "hyderabad", "pune", "chennai", "remote", "anywhere", "worldwide")):
+    if any(k in low for k in ("india", "bengaluru", "bangalore", "delhi", "ncr", "gurugram", "gurgaon", "noida", "mumbai", "hyderabad", "pune", "chennai", "jaipur", "ahmedabad", "remote", "anywhere", "worldwide")):
         return True
     return "yc india" in eco.lower() or "shark tank" in eco.lower() or company_city in ("Bengaluru", "Delhi NCR", "Mumbai", "Hyderabad", "Pune", "Chennai")
 
@@ -163,6 +170,20 @@ def extract_comp_india(text: str, ashby_comp: Any = None) -> str:
     return sal_str or ("ESOPs / Equity Listed" if has_eq else "")
 
 
+def estimate_stage_benchmark(row: dict[str, str]) -> str:
+    """Transparent Indian market cash+ESOP benchmark when JD omits numbers."""
+    tier = row.get("Size Tier", "")
+    track = row.get("Role Track", "")
+    is_eng = track in _ENG_TRACKS
+    if "True Founding" in tier:
+        return "Est. ₹18–35 LPA + 0.5–1.5% ESOPs" if is_eng else "Est. ₹12–22 LPA + ESOPs"
+    if "Early Seed" in tier:
+        return "Est. ₹20–40 LPA + 0.1–0.5% ESOPs" if is_eng else "Est. ₹14–25 LPA + ESOPs"
+    if "Series A/B" in tier:
+        return "Est. ₹25–50 LPA + ESOPs" if is_eng else "Est. ₹15–32 LPA + ESOPs"
+    return "Est. ₹28–60+ LPA (Scaleup CTC)" if is_eng else "Market CTC + Bonus"
+
+
 def _parse_date(val: Any) -> str:
     if isinstance(val, (int, float)):
         ts = float(val) / 1000.0 if val > 1e11 else float(val)
@@ -190,6 +211,7 @@ def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str,
         "Size Tier": classify_size_tier(tsize),
         "Founding Signal": "",
         "Salary / ESOPs": comp,
+        "Stage Benchmark": "",
         "OSS Repo": str(meta.get("github_repo") or ""),
         "City Hub": city,
         "Location": loc or city,
@@ -198,6 +220,7 @@ def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str,
         "Application Link": link,
         "Source": source,
     }
+    row["Stage Benchmark"] = estimate_stage_benchmark(row)
     if row["Role Track"] == "Founding Engineer":
         row["Founding Signal"] = "Exact Founding Title"
     elif is_effective_founding(row):
@@ -304,14 +327,16 @@ def fetch_yc_india(cfg: dict[str, Any], fetch_json: Any = _fetch_json) -> tuple[
     def _run(c: dict[str, Any]):
         slug = str(c.get("slug") or "")
         city, _ = infer_indian_city(str(c.get("all_locations") or "Bengaluru"))
+        ts_val = int(c.get("team_size") or 0)
+        is_scaleup = ts_val > 100 or str(c.get("stage") or "").lower() == "growth"
         meta = {
             "slug": slug,
             "organization": c.get("name") or slug,
             "vc_backers": "Y Combinator India",
-            "ecosystem": "YC India",
-            "stage": c.get("stage") or "Seed",
+            "ecosystem": "Scaleup / YC Alumni" if is_scaleup else "YC India",
+            "stage": "Unicorn / Scaleup" if is_scaleup else (c.get("stage") or "Seed"),
             "batch": c.get("batch") or "YC India",
-            "team_size": c.get("team_size") or 0,
+            "team_size": ts_val or (500 if is_scaleup else 0),
             "city": city,
             "website": c.get("website") or "",
         }
@@ -330,16 +355,18 @@ def fetch_yc_india(cfg: dict[str, Any], fetch_json: Any = _fetch_json) -> tuple[
         website = str(c.get("website") or "").strip()
         yc_url = str(c.get("url") or f"https://www.ycombinator.com/companies/{slug}").strip()
         city, _ = infer_indian_city(str(c.get("all_locations") or "Bengaluru"))
+        ts_val = int(c.get("team_size") or 0)
+        is_scaleup = ts_val > 100 or str(c.get("stage") or "").lower() == "growth"
         ats, career = discovered.get(slug, ("YC Work at a Startup", f"{yc_url}#jobs"))
         directory.append(
             {
                 "Company": str(c.get("name") or slug),
-                "Ecosystem": "YC India",
+                "Ecosystem": "Scaleup / YC Alumni" if is_scaleup else "YC India",
                 "Batch / Round": str(c.get("batch") or "YC India"),
-                "Stage": str(c.get("stage") or "Seed"),
+                "Stage": "Unicorn / Scaleup" if is_scaleup else (c.get("stage") or "Seed"),
                 "VC Backers": "Y Combinator",
-                "Team Size": str(c.get("team_size") or "N/A"),
-                "Size Tier": classify_size_tier(c.get("team_size")),
+                "Team Size": str(ts_val) if ts_val else ("500+" if is_scaleup else "N/A"),
+                "Size Tier": "Scaleup / Unicorn (100+)" if is_scaleup else classify_size_tier(ts_val),
                 "City Hub": city,
                 "Industry": ", ".join((c.get("industries") or [])[:2]) or "Tech / AI",
                 "One-Liner": str(c.get("one_liner") or "")[:160],
@@ -434,7 +461,7 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
                 "City Hub": cs.get("city") or "Delhi NCR",
                 "Industry": cs.get("industry") or "D2C / Tech",
                 "One-Liner": cs.get("one_liner") or "",
-                "ATS Source": "Direct Careers",
+                "ATS Source": "Keka / Zoho / Freshteam" if any(k in cs.get("career_url", "") for k in ("keka", "zohorecruit", "freshteam")) else "Direct Careers",
                 "Website": cs.get("website") or "",
                 "Career Link": cs.get("career_url") or cs.get("website") or "",
             }
@@ -465,7 +492,14 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
             continue
         seen_jobs.add(lk)
         dedup_jobs.append(j)
-    dedup_jobs.sort(key=lambda x: (1 if is_effective_founding(x) else 0, x["Posted Date"]), reverse=True)
+    dedup_jobs.sort(
+        key=lambda x: (
+            1 if is_effective_founding(x) else 0,
+            1 if "Scaleup" not in x.get("Size Tier", "") else 0,
+            x["Posted Date"],
+        ),
+        reverse=True,
+    )
 
     seen_orgs: set[str] = set()
     merged_dir: list[dict[str, Any]] = []

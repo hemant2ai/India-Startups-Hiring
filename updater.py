@@ -53,6 +53,7 @@ JOB_FIELDS = [
     "Size Tier",
     "Founding Signal",
     "Salary / ESOPs",
+    "Stage Benchmark",
     "OSS Repo",
     "City Hub",
     "Location",
@@ -226,15 +227,25 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
     write_csv(STARTUPS_CSV, STARTUP_FIELDS, startups)
     write_csv(JOBS_CSV, JOB_FIELDS, jobs)
 
-    enriched_jobs = [{**j, "is_founding_builder": is_effective_founding(j)} for j in jobs]
+    enriched_jobs = [
+        {
+            **j,
+            "is_founding_builder": is_effective_founding(j),
+            "is_seed_stage": "Scaleup" not in j.get("Size Tier", "") and "Scaleup" not in j.get("Stage", ""),
+            "salary_disclosed": bool((j.get("Salary / ESOPs") or "").strip()),
+        }
+        for j in jobs
+    ]
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "as_of_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "total_startups": len(startups),
         "total_jobs": len(jobs),
+        "seed_jobs_count": sum(1 for j in enriched_jobs if j["is_seed_stage"]),
         "founding_count": sum(1 for j in enriched_jobs if j["is_founding_builder"]),
+        "salary_disclosed_count": sum(1 for j in enriched_jobs if j["salary_disclosed"]),
         "shark_tank_count": sum(1 for s in startups if s.get("Ecosystem") == "Shark Tank India"),
-        "yc_india_count": sum(1 for s in startups if s.get("Ecosystem") == "YC India"),
+        "yc_india_count": sum(1 for s in startups if "YC" in str(s.get("Ecosystem", ""))),
         "city_counts": dict(Counter(j.get("City Hub", "") for j in jobs)),
         "track_counts": dict(Counter(j.get("Role Track", "") for j in jobs)),
         "link_health": {"checked_at": lh.get("checked_at", ""), "total_urls": lh.get("total_urls", 0), "summary": lh.get("summary", {})},
