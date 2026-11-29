@@ -20,7 +20,7 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-11-29T14:17:12Z`
+- **Last Auto-Sync:** `2026-11-29T14:19:05Z`
 - **Tracked Indian Startups:** `76` startups (**6** Shark Tank • **55** YC India • Peak XV / Accel / Lightspeed / Z47)
 - **Live Open Indian Roles:** `222` active roles (**11** Founding Builders ≤15/Title)
 - **Top Hubs:** Bengaluru (`189`), Delhi NCR (`11`), Remote India (`7`), US / Global Hub (`7`), Mumbai (`6`)
@@ -76,9 +76,9 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Bolna AI** | Product Engineer, Backend | Bengaluru (Onsite) | `Systems & Infra` | YC India (Y Combinator India) | 21 | [Apply](https://jobs.ashbyhq.com/bolna/f7cc2d1d-5fae-494e-9c5f-06404f82f43b) |
 | **Bolna AI** | Product Engineer, Voice AI | Bengaluru (Onsite) | `Product & Full-Stack` | YC India (Y Combinator India) | 21 | [Apply](https://jobs.ashbyhq.com/bolna/dae9d4f0-fcef-478d-a774-86e80eb437ac) |
 | **Meesho** | Senior Software Engineer - Backend (Kirana Club) | Bengaluru (Onsite) | `Systems & Infra` | YC India (Y Combinator India) | 1450 | [Apply](https://jobs.lever.co/meesho/1d628f96-a365-441f-967d-11e647d2f587) |
-| **Slice** | Customer Experience Representative | Bengaluru (Onsite) | `Generalist / Ops` | Fintech (Tiger Global / Blume) | 95 | [Apply](https://slice.careers/careers-listing?gh_jid=7925845) |
 | **Slice** | Customer Experience Representative | Bengaluru (Onsite) | `Generalist / Ops` | Fintech (Tiger Global / Blume) | 95 | [Apply](https://slice.careers/careers-listing?gh_jid=7412957) |
 | **Slice** | Customer Experience Representative | Bengaluru (Onsite) | `Generalist / Ops` | Fintech (Tiger Global / Blume) | 95 | [Apply](https://slice.careers/careers-listing?gh_jid=7820834) |
+| **Slice** | Customer Experience Representative | Bengaluru (Onsite) | `Generalist / Ops` | Fintech (Tiger Global / Blume) | 95 | [Apply](https://slice.careers/careers-listing?gh_jid=7925845) |
 | **Slice** | Customer Experience Representative - Part Time | Bengaluru (Onsite) | `Generalist / Ops` | Fintech (Tiger Global / Blume) | 95 | [Apply](https://slice.careers/careers-listing?gh_jid=7925850) |
 | **Slice** | Engineering Manager, Services | Remote India (Remote) | `Generalist / Ops` | Fintech (Tiger Global / Blume) | 95 | [Apply](https://slice.careers/careers-listing?gh_jid=8352264) |
 | **Slice** | Global People Operations Specialist | Remote India (Remote) | `Operations & People` | Fintech (Tiger Global / Blume) | 95 | [Apply](https://slice.careers/careers-listing?gh_jid=8414846) |

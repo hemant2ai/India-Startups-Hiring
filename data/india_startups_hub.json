@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:17:12Z",
+  "generated_at": "2026-11-29T14:19:05Z",
   "as_of_date": "2026-11-29",
   "total_startups": 76,
   "total_jobs": 222,
@@ -25,13 +25,13 @@
     "Design & UX": 4
   },
   "link_health": {
-    "checked_at": "2026-11-29T14:17:12Z",
+    "checked_at": "2026-11-29T14:19:05Z",
     "total_urls": 29,
     "summary": {
       "ok": 26,
       "protected": 2,
-      "broken": 0,
-      "unreachable": 1
+      "broken": 1,
+      "unreachable": 0
     }
   },
   "startups": [
@@ -288,7 +288,7 @@
       "Website": "https://www.lenskart.com/careers",
       "Career Link": "https://www.lenskart.com/careers",
       "Open Roles": "0",
-      "link_status": "ok"
+      "link_status": "broken"
     },
     {
       "Company": "SUGAR Cosmetics (Vineeta Singh)",
@@ -390,7 +390,7 @@
       "Website": "https://razorpay.com/jobs/",
       "Career Link": "https://razorpay.com/jobs/",
       "Open Roles": "0",
-      "link_status": "unreachable"
+      "link_status": "ok"
     },
     {
       "Company": "BrowserStack",
@@ -1679,27 +1679,6 @@
       "Salary / ESOPs": "",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Skopje",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=7925845",
-      "Source": "Greenhouse",
-      "is_founding_builder": false
-    },
-    {
-      "Company": "Slice",
-      "Role/Title": "Customer Experience Representative",
-      "Role Track": "Generalist / Ops",
-      "Ecosystem": "Fintech",
-      "Stage": "Growth",
-      "Batch / Round": "Series B+",
-      "VC Backers": "Tiger Global / Blume",
-      "Team Size": "95",
-      "Size Tier": "Series A/B (31–100)",
-      "Founding Signal": "Series A/B (31–100)",
-      "Salary / ESOPs": "",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
       "Location": "Debar",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
@@ -1725,6 +1704,27 @@
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
       "Application Link": "https://slice.careers/careers-listing?gh_jid=7820834",
+      "Source": "Greenhouse",
+      "is_founding_builder": false
+    },
+    {
+      "Company": "Slice",
+      "Role/Title": "Customer Experience Representative",
+      "Role Track": "Generalist / Ops",
+      "Ecosystem": "Fintech",
+      "Stage": "Growth",
+      "Batch / Round": "Series B+",
+      "VC Backers": "Tiger Global / Blume",
+      "Team Size": "95",
+      "Size Tier": "Series A/B (31–100)",
+      "Founding Signal": "Series A/B (31–100)",
+      "Salary / ESOPs": "",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Skopje",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-11-26",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=7925845",
       "Source": "Greenhouse",
       "is_founding_builder": false
     },
@@ -2036,10 +2036,10 @@
       "Salary / ESOPs": "",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Pristina, Kosovo",
+      "Location": "Debar, Ohrid, Skopje",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=8402971",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=8372287",
       "Source": "Greenhouse",
       "is_founding_builder": false
     },
@@ -2057,10 +2057,10 @@
       "Salary / ESOPs": "",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Debar, Ohrid, Skopje",
+      "Location": "Pristina, Kosovo",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-26",
-      "Application Link": "https://slice.careers/careers-listing?gh_jid=8372287",
+      "Application Link": "https://slice.careers/careers-listing?gh_jid=8402971",
       "Source": "Greenhouse",
       "is_founding_builder": false
     },
