@@ -1,0 +1,99 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import filter as in_filter
+import issue_ingest
+import link_checker
+import notify_webhooks
+import sync_india_startups
+import updater
+
+
+class TestIndiaStartupsHub(unittest.TestCase):
+    def test_city_role_comp_and_founding_classifiers(self) -> None:
+        self.assertEqual(sync_india_startups.infer_indian_city("Bengaluru, KA, India"), ("Bengaluru", "Onsite"))
+        self.assertEqual(sync_india_startups.infer_indian_city("Gurugram, Haryana (Hybrid)"), ("Delhi NCR", "Hybrid"))
+        self.assertEqual(sync_india_startups.infer_indian_city("Remote, India"), ("Remote India", "Remote"))
+
+        self.assertEqual(sync_india_startups.classify_role_track("Founding AI Engineer"), "Founding Engineer")
+        self.assertEqual(sync_india_startups.classify_role_track("Founding Recruiter"), "Operations & People")
+        self.assertEqual(sync_india_startups.classify_role_track("Platform Partnerships Lead"), "GTM & Growth")
+
+        self.assertTrue(sync_india_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "10"}))
+        self.assertFalse(sync_india_startups.is_effective_founding({"Role Track": "Operations & People", "Team Size": "4"}))
+
+        self.assertEqual(sync_india_startups.extract_comp_india("CTC: ₹24 - ₹36 LPA + ESOPs"), "₹24–36 LPA + ESOPs")
+        self.assertEqual(sync_india_startups.extract_funding_meta("Smallest raises $4M Seed from 3One4"), ("Smallest", "$4M", "Seed"))
+
+    def test_mocked_sync_filter_rss_links_and_ingest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            sources = tdir / "sources.json"
+            sources.write_text(
+                '{"ashby_boards":[{"slug":"composio","organization":"Composio","vc_backers":"Lightspeed","stage":"Seed","batch":"Seed","team_size":28,"city":"Bengaluru","ecosystem":"VC / AI"}],'
+                '"greenhouse_boards":[{"slug":"groww","organization":"Groww","vc_backers":"YC / Peak XV","stage":"Growth","batch":"YC","team_size":100,"city":"Bengaluru","ecosystem":"YC India"}],'
+                '"lever_boards":[{"slug":"fampay","organization":"FamPay","vc_backers":"YC / Peak XV","stage":"Series A","batch":"YC","team_size":85,"city":"Bengaluru","ecosystem":"YC India"}],'
+                '"curated_startups":[{"organization":"STAGE","batch":"Shark Tank S2","stage":"Series A","vc_backers":"Sharks","team_size":85,"city":"Delhi NCR","ecosystem":"Shark Tank India","website":"https://stage.in","career_url":"https://stage.in"}],'
+                '"yc_india":{"enabled":true,"hiring_url":"https://yc.test/in.json","probe_limit":5},'
+                '"funding_rss":[{"name":"Entrackr","url":"https://entrackr.test/rss"}]}',
+                encoding="utf-8",
+            )
+
+            def fake_json(url: str):
+                if "ashbyhq.com" in url and "composio" in url:
+                    return {"jobs": [{"title": "Founding AI Engineer", "jobUrl": "https://jobs.ashbyhq.com/composio/1", "location": "Bengaluru, India", "publishedAt": "2026-11-28", "descriptionPlain": "₹30 - 45 LPA + ESOPs"}]}
+                if "greenhouse" in url:
+                    return {"jobs": [{"title": "Backend SDE-2", "absolute_url": "https://boards.greenhouse.io/groww/jobs/2", "location": {"name": "Bangalore"}, "updated_at": "2026-11-27"}]}
+                if "lever" in url and "fampay" in url:
+                    return [{"text": "Android Engineer", "hostedUrl": "https://jobs.lever.co/fampay/3", "categories": {"location": "Bengaluru"}, "createdAt": 1795800000000}]
+                if "yc.test" in url:
+                    return [{"id": 9, "name": "Cardboard", "slug": "cardboard", "batch": "Winter 2026", "team_size": 8, "regions": ["India"], "all_locations": "Bengaluru, India", "one_liner": "Video AI", "website": "https://cardboard.in", "launched_at": 1795800000}]
+                if "ashbyhq.com" in url and "cardboard" in url:
+                    return {"jobs": [{"title": "Systems Engineer", "jobUrl": "https://jobs.ashbyhq.com/cardboard/7", "location": "Bengaluru, India", "publishedAt": "2026-11-29"}]}
+                raise ValueError("not found")
+
+            def fake_text(url: str):
+                return '<rss><channel><item><title>Sarvam raises ₹50 Cr Seed round</title><link>https://entrackr.com/sarvam</link><pubDate>2026-11-28</pubDate></item></channel></rss>'
+
+            res = sync_india_startups.sync_india_startups(sources, fetch_json=fake_json, fetch_text=fake_text)
+            self.assertEqual(len(res["jobs"]), 4)
+            self.assertEqual(len(res["funding_news"]), 1)
+            self.assertTrue(any(s["Ecosystem"] == "Shark Tank India" for s in res["startups"]))
+
+            builders = in_filter.filter_jobs(res["jobs"], founding_builder=True)
+            self.assertEqual(len(builders), 2)
+            self.assertEqual(len(in_filter.filter_jobs(res["jobs"], city="Bengaluru")), 4)
+
+            digest = notify_webhooks.build_digest(
+                {"as_of_date": "2026-11-29", "total_startups": 5, "shark_tank_count": 1, "total_jobs": 4, "jobs": res["jobs"], "funding_news": res["funding_news"]}
+            )
+            self.assertIn("India Startups Hiring", digest)
+
+            rss_p = tdir / "feed.xml"
+            updater.generate_rss_feed(res["jobs"], rss_path=rss_p)
+            self.assertIn("Composio", rss_p.read_text(encoding="utf-8"))
+
+            lh = link_checker.check_links_health(["https://stage.in"], tdir / "lh.json", probe_fn=lambda u, t: {"status": "ok", "code": 200})
+            self.assertEqual(lh["summary"]["ok"], 1)
+
+            csv_p = tdir / "India_Startups_Directory.csv"
+            added = issue_ingest.ingest_india_startup(
+                "### Startup Name\nSnitch\n\n### Ecosystem\nShark Tank India\n\n"
+                "### Batch / Funding Round\nShark Tank S2\n\n### VC / Shark Backers\nSharks + SWC Global\n\n"
+                "### City Hub\nBengaluru\n\n### Official Careers Link (https://...)\nhttps://www.snitch.co.in\n",
+                csv_path=csv_p,
+            )
+            self.assertEqual(added["Ecosystem"], "Shark Tank India")
+            with self.assertRaises(ValueError):
+                issue_ingest.ingest_india_startup("### Startup Name\nSnitch\n\n### Official Careers Link (https://...)\nhttps://www.snitch.co.in\n", csv_path=csv_p)
+
+    def test_generated_csv_presence(self) -> None:
+        if updater.STARTUPS_CSV.exists():
+            self.assertGreater(len(updater.load_csv(updater.STARTUPS_CSV)), 25)
+        if updater.JOBS_CSV.exists():
+            self.assertGreater(len(updater.load_csv(updater.JOBS_CSV)), 25)
+
+
+if __name__ == "__main__":
+    unittest.main()

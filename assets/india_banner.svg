@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" fill="none">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="1200" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07111f"/>
+      <stop offset="50%" stop-color="#17163b"/>
+      <stop offset="100%" stop-color="#0b1f1a"/>
+    </linearGradient>
+    <linearGradient id="tG" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="18" fill="url(#bgG)"/>
+  <rect x="24" y="24" width="1152" height="172" rx="14" stroke="#263859" stroke-width="1.5" fill="none"/>
+  <text x="56" y="88" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="38" font-weight="800" fill="url(#tG)">
+    India Startups Hiring — Seed, Series A, YC India &amp; Shark Tank
+  </text>
+  <text x="56" y="128" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" fill="#9fb2d4">
+    Auto-Updated Every 6 Hours • Peak XV • Accel • Lightspeed • YC India • Shark Tank India • Bengaluru / NCR / Hyd / Remote
+  </text>
+  <rect x="56" y="150" width="220" height="30" rx="15" fill="#ea580c" fill-opacity="0.22" stroke="#fb923c"/>
+  <text x="166" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fed7aa">Bengaluru • NCR • Remote India</text>
+  <rect x="290" y="150" width="215" height="30" rx="15" fill="#16a34a" fill-opacity="0.22" stroke="#22c55e"/>
+  <text x="397" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#86efac">INR LPA &amp; Indian ESOP Auditor</text>
+  <rect x="519" y="150" width="235" height="30" rx="15" fill="#0284c7" fill-opacity="0.22" stroke="#38bdf8"/>
+  <text x="636" y="170" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#bae6fd">Shark Tank + YC India Startups</text>
+</svg>

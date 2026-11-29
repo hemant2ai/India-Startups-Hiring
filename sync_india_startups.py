@@ -1,0 +1,479 @@
+"""Live India startups sync: Ashby, Greenhouse, Lever, Workable, YC India, Shark Tank & Indian Funding RSS."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+USER_AGENT = "India-Startups-Hiring-Bot/1.0 (+https://github.com/hemant2ai/India-Startups-Hiring)"
+DEFAULT_TIMEOUT = 8
+
+_SAL_USD_RE = re.compile(r"([$€£])\s*(\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])\s*(?:-|–|—|to)\s*(?:[$€£])?\s*(\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])")
+_SAL_INR_RE = re.compile(r"(?:₹|INR|Rs\.?)\s*(\d{1,3}(?:\.\d+)?)\s*(?:-|–|to)\s*(?:₹|INR|Rs\.?)?\s*(\d{1,3}(?:\.\d+)?)\s*(?:LPA|Lakhs?|L)\b", re.I)
+_FUNDING_RE = re.compile(r"\b(raises?|raised|secures?|secured|closes?|seed|series\s+[abc]|funding|shark tank|\$\d+(?:\.\d+)?[mb]|₹\s*\d+\s*Cr)\b", re.I)
+_COMPANY_HINT_RE = re.compile(r"^([A-Z][A-Za-z0-9.\- ]{1,32}?)\s+(?:raises?|secures?|closes?|lands?|nabs?|bags?)\b")
+_AMOUNT_RE = re.compile(r"([$€£]\s*\d+(?:\.\d+)?\s*(?:M|Mn|million|B|k)|₹\s*\d+(?:\.\d+)?\s*Cr)\b", re.I)
+_STAGE_RE = re.compile(r"\b(Pre-Seed|Seed|Series\s+[A-E]|Pre-Series\s+[A-C]|Shark Tank)\b", re.I)
+
+_ENG_TRACKS = {"Founding Engineer", "AI / ML & Agents", "Systems & Infra", "Product & Full-Stack"}
+
+
+def _fetch_text(url: str, timeout: int = DEFAULT_TIMEOUT) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def _fetch_json(url: str, timeout: int = DEFAULT_TIMEOUT) -> Any:
+    return json.loads(_fetch_text(url, timeout=timeout))
+
+
+def _strip_html(raw: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", " ", raw or "")).strip()
+
+
+def classify_size_tier(team_size: int | None) -> str:
+    n = int(team_size or 0)
+    if n <= 0:
+        return "Seed / Early"
+    if n <= 10:
+        return "True Founding (1–10)"
+    if n <= 30:
+        return "Early Seed (11–30)"
+    if n <= 100:
+        return "Series A/B (31–100)"
+    return "Scaleup (100+)"
+
+
+def classify_role_track(title: str) -> str:
+    t = (title or "").lower()
+    if any(
+        k in t
+        for k in (
+            "recruiter", "recruiting", "talent", "people ", "hr ", "human resources",
+            "operations", "chief of staff", "finance", "controller", "accounting", "legal", "counsel", "admin",
+        )
+    ):
+        return "Operations & People"
+    if any(
+        k in t
+        for k in (
+            "partnership", "gtm", "growth", "sales", "account executive", "bdr", "sdr",
+            "customer success", "solutions", "marketing", "devrel", "developer advocate", "brand", "category",
+        )
+    ):
+        return "GTM & Growth"
+    if any(k in t for k in ("ui/ux", "ux designer", "product designer", "visual designer", "graphic designer")):
+        return "Design & UX"
+    if any(k in t for k in ("founding", "0 to 1", "0-to-1", "employee #1", "first engineer")):
+        return "Founding Engineer"
+    if any(k in t for k in ("ai ", "ai/", "ml", "machine learning", "llm", "agent", "research scientist", "inference", "applied scientist", "data scientist", "forward deployed")):
+        return "AI / ML & Agents"
+    if any(k in t for k in ("systems", "distributed", "rust", "kernel", "infra", "platform", "sre", "devops", "security", "backend", "member of technical staff", "data engineer")):
+        return "Systems & Infra"
+    if any(k in t for k in ("full stack", "fullstack", "frontend", "product engineer", "design engineer", "product manager", "software engineer", "sde", "ios", "android", "flutter", "react")):
+        return "Product & Full-Stack"
+    return "Generalist / Ops"
+
+
+def is_effective_founding(row: dict[str, Any]) -> bool:
+    if row.get("Role Track") == "Founding Engineer":
+        return True
+    ts_raw = str(row.get("Team Size") or "")
+    return ts_raw.isdigit() and int(ts_raw) <= 15 and row.get("Role Track") in _ENG_TRACKS
+
+
+def infer_indian_city(location: str, fallback: str = "Bengaluru") -> tuple[str, str]:
+    loc = (location or "").strip()
+    low = loc.lower()
+    if any(k in low for k in ("remote", "anywhere", "work from home", "wfh", "distributed")):
+        mode = "Remote"
+    elif "hybrid" in low:
+        mode = "Hybrid"
+    else:
+        mode = "Onsite"
+
+    if any(k in low for k in ("bengaluru", "bangalore")):
+        city = "Bengaluru"
+    elif any(k in low for k in ("gurgaon", "gurugram", "noida", "delhi", "ncr")):
+        city = "Delhi NCR"
+    elif any(k in low for k in ("mumbai", "thane", "navi mumbai")):
+        city = "Mumbai"
+    elif "hyderabad" in low:
+        city = "Hyderabad"
+    elif "pune" in low:
+        city = "Pune"
+    elif "chennai" in low:
+        city = "Chennai"
+    elif "india" in low:
+        city = "Remote India" if mode == "Remote" else fallback
+    elif any(k in low for k in ("san francisco", "new york", "usa", "united states", "us ")):
+        city = "US / Global Hub"
+    else:
+        city = "Remote India" if mode == "Remote" else fallback
+    return city, mode
+
+
+def is_india_eligible(location: str, company_city: str, eco: str) -> bool:
+    low = (location or "").lower()
+    if any(k in low for k in ("india", "bengaluru", "bangalore", "delhi", "ncr", "gurugram", "gurgaon", "noida", "mumbai", "hyderabad", "pune", "chennai", "remote", "anywhere", "worldwide")):
+        return True
+    return "yc india" in eco.lower() or "shark tank" in eco.lower() or company_city in ("Bengaluru", "Delhi NCR", "Mumbai", "Hyderabad", "Pune", "Chennai")
+
+
+def extract_comp_india(text: str, ashby_comp: Any = None) -> str:
+    plain = _strip_html(text)
+    m_in = _SAL_INR_RE.search(plain)
+    if m_in:
+        base = f"₹{m_in.group(1)}–{m_in.group(2)} LPA"
+        return f"{base} + ESOPs" if ("esop" in plain.lower() or "equity" in plain.lower()) else base
+
+    sal_str = ""
+    if isinstance(ashby_comp, dict):
+        for c in ashby_comp.get("summaryComponents") or []:
+            if isinstance(c, dict) and str(c.get("compensationType") or "").lower() == "salary" and c.get("minValue"):
+                lo = int(c["minValue"]) // 1000
+                hi = int(c["maxValue"]) // 1000 if c.get("maxValue") else lo
+                sal_str = f"${lo}k–${hi}k" if hi > lo else f"${lo}k"
+                break
+    if not sal_str:
+        for m in _SAL_USD_RE.finditer(plain):
+            lo_raw, hi_raw = m.group(2).replace(",", "").lower(), m.group(3).replace(",", "").lower()
+            lo = int(float(lo_raw.rstrip("k")) * (1000 if lo_raw.endswith("k") else 1))
+            hi = int(float(hi_raw.rstrip("k")) * (1000 if hi_raw.endswith("k") else 1))
+            if 30_000 <= lo <= 900_000 and 30_000 <= hi <= 900_000:
+                ctx = plain[max(0, m.start() - 35): min(len(plain), m.end() + 35)].lower()
+                if any(b in ctx for b in ("stipend", "funding", "valuation", "budget")):
+                    continue
+                sal_str = f"{m.group(1)}{lo//1000}k–{m.group(1)}{hi//1000}k"
+                break
+
+    has_eq = any(k in plain.lower() for k in ("esop", "equity", "stock option"))
+    if sal_str and has_eq:
+        return f"{sal_str} + ESOPs"
+    return sal_str or ("ESOPs / Equity Listed" if has_eq else "")
+
+
+def _parse_date(val: Any) -> str:
+    if isinstance(val, (int, float)):
+        ts = float(val) / 1000.0 if val > 1e11 else float(val)
+        return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
+    if isinstance(val, str):
+        m = re.match(r"(\d{4}-\d{2}-\d{2})", val.strip())
+        if m:
+            return m.group(1)
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str, source: str, comp: str, mode_override: str = "") -> dict[str, str]:
+    tsize = int(meta.get("team_size") or 0)
+    city, inferred_mode = infer_indian_city(loc, fallback=str(meta.get("city") or "Bengaluru"))
+    mode = mode_override or inferred_mode
+    row = {
+        "Company": str(meta["organization"]),
+        "Role/Title": title,
+        "Role Track": classify_role_track(title),
+        "Ecosystem": str(meta.get("ecosystem") or "VC Backed"),
+        "Stage": str(meta.get("stage") or "Seed"),
+        "Batch / Round": str(meta.get("batch") or meta.get("stage") or "Seed"),
+        "VC Backers": str(meta.get("vc_backers") or "Indian VC"),
+        "Team Size": str(tsize) if tsize else "N/A",
+        "Size Tier": classify_size_tier(tsize),
+        "Founding Signal": "",
+        "Salary / ESOPs": comp,
+        "OSS Repo": str(meta.get("github_repo") or ""),
+        "City Hub": city,
+        "Location": loc or city,
+        "Work Mode": mode,
+        "Posted Date": posted,
+        "Application Link": link,
+        "Source": source,
+    }
+    if row["Role Track"] == "Founding Engineer":
+        row["Founding Signal"] = "Exact Founding Title"
+    elif is_effective_founding(row):
+        row["Founding Signal"] = f"Early Builder (Team {tsize})"
+    else:
+        row["Founding Signal"] = row["Size Tier"]
+    return row
+
+
+def fetch_ashby_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    data = fetch_json(f"https://api.ashbyhq.com/posting-api/job-board/{board['slug']}?includeCompensation=true")
+    out: list[dict[str, str]] = []
+    for job in (data.get("jobs", []) if isinstance(data, dict) else []):
+        if not isinstance(job, dict) or job.get("isListed") is False:
+            continue
+        title = html.unescape(str(job.get("title") or "")).strip()
+        link = str(job.get("jobUrl") or job.get("applyUrl") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc = html.unescape(str(job.get("location") or ""))
+        if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
+            continue
+        desc = str(job.get("descriptionPlain") or job.get("descriptionHtml") or "")
+        comp = extract_comp_india(desc, job.get("compensation"))
+        wp = str(job.get("workplaceType") or "").title()
+        mode = "Remote" if job.get("isRemote") or wp == "Remote" else (wp if wp in ("Hybrid", "Onsite") else "")
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("publishedAt")), "Ashby", comp, mode_override=mode))
+    return out
+
+
+def fetch_greenhouse_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    data = fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{board['slug']}/jobs?content=true")
+    out: list[dict[str, str]] = []
+    for job in (data.get("jobs", []) if isinstance(data, dict) else []):
+        title = html.unescape(str(job.get("title") or "")).strip()
+        link = str(job.get("absolute_url") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc = html.unescape(str((job.get("location") or {}).get("name") or ""))
+        if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
+            continue
+        desc = str(job.get("content") or "")
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("updated_at") or job.get("first_published")), "Greenhouse", extract_comp_india(desc)))
+    return out
+
+
+def fetch_lever_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    data = fetch_json(f"https://api.lever.co/v0/postings/{board['slug']}?mode=json")
+    out: list[dict[str, str]] = []
+    for job in (data if isinstance(data, list) else []):
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("text") or "")).strip()
+        link = str(job.get("hostedUrl") or job.get("applyUrl") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc = html.unescape(str((job.get("categories") or {}).get("location") or ""))
+        if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
+            continue
+        desc = str(job.get("descriptionPlain") or job.get("description") or "")
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("createdAt")), "Lever", extract_comp_india(desc)))
+    return out
+
+
+def _domain_stem(website: str) -> str:
+    try:
+        host = urllib.parse.urlparse(website).netloc.lower().lstrip("www.")
+        return re.sub(r"[^a-z0-9-]", "", host.split(".")[0])
+    except Exception:
+        return ""
+
+
+def _probe_india_ats(meta: dict[str, Any], fetch_json: Any) -> tuple[str, str, list[dict[str, str]]]:
+    slugs = [s for s in (str(meta.get("slug") or ""), _domain_stem(str(meta.get("website") or ""))) if s]
+    for cand in list(dict.fromkeys(slugs)):
+        for ats, fn, burl in (
+            ("Ashby (Auto)", fetch_ashby_india, f"https://jobs.ashbyhq.com/{cand}"),
+            ("Greenhouse (Auto)", fetch_greenhouse_india, f"https://boards.greenhouse.io/{cand}"),
+            ("Lever (Auto)", fetch_lever_india, f"https://jobs.lever.co/{cand}"),
+        ):
+            try:
+                jobs = fn({**meta, "slug": cand}, fetch_json=fetch_json)
+                if jobs:
+                    return ats, burl, jobs
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
+                pass
+    return "", "", []
+
+
+def fetch_yc_india(cfg: dict[str, Any], fetch_json: Any = _fetch_json) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    if not cfg.get("enabled", True):
+        return [], []
+    all_yc = fetch_json(cfg["hiring_url"])
+    yc_in = [
+        c for c in (all_yc if isinstance(all_yc, list) else [])
+        if any("india" in str(x).lower() for x in (c.get("regions") or []) + [c.get("all_locations", "")])
+    ]
+    yc_in.sort(key=lambda c: int(c.get("launched_at") or 0), reverse=True)
+    probe_targets = yc_in[: int(cfg.get("probe_limit", 55))]
+
+    jobs: list[dict[str, str]] = []
+    discovered: dict[str, tuple[str, str]] = {}
+
+    def _run(c: dict[str, Any]):
+        slug = str(c.get("slug") or "")
+        city, _ = infer_indian_city(str(c.get("all_locations") or "Bengaluru"))
+        meta = {
+            "slug": slug,
+            "organization": c.get("name") or slug,
+            "vc_backers": "Y Combinator India",
+            "ecosystem": "YC India",
+            "stage": c.get("stage") or "Seed",
+            "batch": c.get("batch") or "YC India",
+            "team_size": c.get("team_size") or 0,
+            "city": city,
+            "website": c.get("website") or "",
+        }
+        ats, curl, found = _probe_india_ats(meta, fetch_json)
+        return slug, ats, curl, found
+
+    with ThreadPoolExecutor(max_workers=14) as pool:
+        for slug, ats, curl, found in pool.map(_run, probe_targets):
+            if found:
+                discovered[slug] = (ats, curl)
+                jobs.extend(found)
+
+    directory: list[dict[str, Any]] = []
+    for c in yc_in:
+        slug = str(c.get("slug") or "")
+        website = str(c.get("website") or "").strip()
+        yc_url = str(c.get("url") or f"https://www.ycombinator.com/companies/{slug}").strip()
+        city, _ = infer_indian_city(str(c.get("all_locations") or "Bengaluru"))
+        ats, career = discovered.get(slug, ("YC Work at a Startup", f"{yc_url}#jobs"))
+        directory.append(
+            {
+                "Company": str(c.get("name") or slug),
+                "Ecosystem": "YC India",
+                "Batch / Round": str(c.get("batch") or "YC India"),
+                "Stage": str(c.get("stage") or "Seed"),
+                "VC Backers": "Y Combinator",
+                "Team Size": str(c.get("team_size") or "N/A"),
+                "Size Tier": classify_size_tier(c.get("team_size")),
+                "City Hub": city,
+                "Industry": ", ".join((c.get("industries") or [])[:2]) or "Tech / AI",
+                "One-Liner": str(c.get("one_liner") or "")[:160],
+                "ATS Source": ats,
+                "Website": website if website.startswith(("http://", "https://")) else yc_url,
+                "Career Link": career,
+            }
+        )
+    return directory, jobs
+
+
+def extract_funding_meta(title: str) -> tuple[str, str, str]:
+    hint_m = _COMPANY_HINT_RE.match((title or "").strip())
+    amt_m = _AMOUNT_RE.search(title or "")
+    stg_m = _STAGE_RE.search(title or "")
+    hint = hint_m.group(1).strip() if hint_m else ""
+    amt = re.sub(r"\s+", "", amt_m.group(1)) if amt_m else ""
+    stg = stg_m.group(1).title() if stg_m else ""
+    return hint, amt, stg
+
+
+def fetch_india_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetch_text) -> list[dict[str, str]]:
+    articles: list[dict[str, str]] = []
+    for feed in feeds:
+        try:
+            root = ET.fromstring(fetch_text(feed["url"]))
+        except Exception:
+            continue
+        for item in root.findall(".//item")[:20]:
+            title = html.unescape((item.findtext("title") or "").strip())
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            if not title or not link.startswith(("http://", "https://")) or not _FUNDING_RE.search(title):
+                continue
+            hint, amt, stg = extract_funding_meta(title)
+            articles.append(
+                {
+                    "source": feed["name"],
+                    "company_hint": hint,
+                    "amount_label": amt,
+                    "round_stage": stg,
+                    "title": title,
+                    "link": link,
+                    "published": pub[:22],
+                }
+            )
+    return articles[:50]
+
+
+def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_text: Any = _fetch_text) -> dict[str, Any]:
+    cfg = json.loads(sources_path.read_text(encoding="utf-8"))
+    jobs: list[dict[str, str]] = []
+    curated_dir: list[dict[str, Any]] = []
+    warnings: list[str] = []
+
+    board_specs = [
+        * [("Ashby", fetch_ashby_india, b) for b in cfg.get("ashby_boards", [])],
+        * [("Greenhouse", fetch_greenhouse_india, b) for b in cfg.get("greenhouse_boards", [])],
+        * [("Lever", fetch_lever_india, b) for b in cfg.get("lever_boards", [])],
+    ]
+    for ats, _, b in board_specs:
+        slug = b["slug"]
+        d_url = f"https://jobs.ashbyhq.com/{slug}" if ats == "Ashby" else (f"https://boards.greenhouse.io/{slug}" if ats == "Greenhouse" else f"https://jobs.lever.co/{slug}")
+        curated_dir.append(
+            {
+                "Company": b["organization"],
+                "Ecosystem": b.get("ecosystem") or "VC Backed",
+                "Batch / Round": b.get("batch") or b.get("stage") or "Seed",
+                "Stage": b.get("stage") or "Seed",
+                "VC Backers": b.get("vc_backers") or "Indian VC",
+                "Team Size": str(b.get("team_size") or "N/A"),
+                "Size Tier": classify_size_tier(b.get("team_size")),
+                "City Hub": b.get("city") or "Bengaluru",
+                "Industry": "AI / Fintech / SaaS",
+                "One-Liner": b.get("one_liner") or "",
+                "ATS Source": ats,
+                "Website": b.get("website") or "",
+                "Career Link": d_url,
+            }
+        )
+
+    for cs in cfg.get("curated_startups", []):
+        curated_dir.append(
+            {
+                "Company": cs["organization"],
+                "Ecosystem": cs.get("ecosystem") or "Shark Tank India",
+                "Batch / Round": cs.get("batch") or "Seed",
+                "Stage": cs.get("stage") or "Growth",
+                "VC Backers": cs.get("vc_backers") or "Sharks / Indian VC",
+                "Team Size": str(cs.get("team_size") or "N/A"),
+                "Size Tier": classify_size_tier(cs.get("team_size")),
+                "City Hub": cs.get("city") or "Delhi NCR",
+                "Industry": cs.get("industry") or "D2C / Tech",
+                "One-Liner": cs.get("one_liner") or "",
+                "ATS Source": "Direct Careers",
+                "Website": cs.get("website") or "",
+                "Career Link": cs.get("career_url") or cs.get("website") or "",
+            }
+        )
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futs = {pool.submit(fn, b, fetch_json=fetch_json): f"{ats}:{b['slug']}" for ats, fn, b in board_specs}
+        for fut, tag in futs.items():
+            try:
+                jobs.extend(fut.result())
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError) as exc:
+                warnings.append(f"{tag}: {exc}")
+
+    try:
+        yc_dir, yc_jobs = fetch_yc_india(cfg.get("yc_india") or {}, fetch_json=fetch_json)
+        jobs.extend(yc_jobs)
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError) as exc:
+        yc_dir = []
+        warnings.append(f"yc_india: {exc}")
+
+    funding_news = fetch_india_funding_rss(cfg.get("funding_rss") or [], fetch_text=fetch_text)
+
+    seen_jobs: set[str] = set()
+    dedup_jobs: list[dict[str, str]] = []
+    for j in jobs:
+        lk = j["Application Link"].strip().rstrip("/").lower()
+        if lk in seen_jobs:
+            continue
+        seen_jobs.add(lk)
+        dedup_jobs.append(j)
+    dedup_jobs.sort(key=lambda x: (1 if is_effective_founding(x) else 0, x["Posted Date"]), reverse=True)
+
+    seen_orgs: set[str] = set()
+    merged_dir: list[dict[str, Any]] = []
+    for d in [*curated_dir, *yc_dir]:
+        key = d["Company"].strip().lower()
+        if key in seen_orgs:
+            continue
+        seen_orgs.add(key)
+        merged_dir.append(d)
+
+    return {"startups": merged_dir, "jobs": dedup_jobs, "funding_news": funding_news, "warnings": warnings}

@@ -1,0 +1,73 @@
+name: Suggest an Indian Startup
+description: Add an Indian Seed / Series A / YC India / Peak XV / Shark Tank India startup to the directory.
+title: "[India Startup]: "
+labels: ["india-startup-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **READ BEFORE SUBMITTING:** This form is **ONLY** to submit an official funded Indian startup's careers page (`https://...`).
+        > - **Applying or looking for a job yourself?** Do **NOT** open an issue—search and apply inside the **[Live India Startups Portal](https://hemant2ai.github.io/India-Startups-Hiring/)**.
+  - type: checkboxes
+    id: confirm_submission
+    attributes:
+      label: Submission Confirmation
+      options:
+        - label: I confirm I am submitting a verified official startup career link (`https://...`), NOT a personal job request.
+          required: true
+  - type: input
+    id: company
+    attributes:
+      label: Startup Name
+      placeholder: "Sarvam AI / Snitch / Atomicwork"
+    validations:
+      required: true
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Ecosystem
+      options: [VC Backed, YC India, Peak XV Surge, Shark Tank India]
+    validations:
+      required: true
+  - type: input
+    id: round
+    attributes:
+      label: Batch / Funding Round
+      placeholder: "Seed ($4M) / Shark Tank S2 / YC W26"
+    validations:
+      required: true
+  - type: input
+    id: vc
+    attributes:
+      label: VC / Shark Backers
+      placeholder: "Peak XV / Accel / Aman Gupta"
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: City Hub
+      placeholder: "Bengaluru / Delhi NCR / Mumbai / Remote India"
+    validations:
+      required: true
+  - type: input
+    id: team
+    attributes:
+      label: Team Size (approx.)
+      placeholder: "25"
+    validations:
+      required: false
+  - type: input
+    id: oneliner
+    attributes:
+      label: One-Liner
+      placeholder: "Voice AI agents built from Bengaluru"
+    validations:
+      required: false
+  - type: input
+    id: link
+    attributes:
+      label: Official Careers Link (https://...)
+      placeholder: "https://jobs.ashbyhq.com/yourstartup"
+    validations:
+      required: true
