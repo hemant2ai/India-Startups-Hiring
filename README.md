@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-11-29T15:20:43Z`
+- **Last Auto-Sync:** `2026-11-29T23:38:15Z`
 - **Tracked Indian Startups:** `141` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **45** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `400` active roles (**2** New < 48h • **9** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`305`), Delhi NCR (`34`), US / Global Hub (`33`), Mumbai (`12`), Remote India (`9`)
-- **Top Role Tracks:** Generalist / Ops (`119`), GTM & Growth (`89`), Systems & Infra (`56`), Operations & People (`43`), Product Management (`25`)
+- **Live Open Indian Roles:** `390` active roles (**2** New < 48h • **9** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`297`), Delhi NCR (`34`), US / Global Hub (`33`), Mumbai (`11`), Remote India (`9`)
+- **Top Role Tracks:** Generalist / Ops (`112`), GTM & Growth (`87`), Systems & Infra (`56`), Operations & People (`43`), Product Management (`25`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -85,9 +85,9 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Bolna AI** | Product Engineer, Voice AI | Bengaluru (Onsite) | `Product & Full-Stack` | YC India (Y Combinator) | 21 | [Apply](https://jobs.ashbyhq.com/bolna/dae9d4f0-fcef-478d-a774-86e80eb437ac) |
 | **Plane** | Product Marketing Manager | Hyderabad (Onsite) | `GTM & Growth` | Peak XV Surge (Peak XV Surge / OSS) | 75 | [Apply](https://jobs.ashbyhq.com/plane/87708d0c-0494-4c11-bbc9-b0cf277457c4) |
 | **SigNoz** | Product Marketing Manager | Bengaluru (Onsite) | `GTM & Growth` | YC India (Y Combinator / Nexus) | 45 | [Apply](https://jobs.ashbyhq.com/SigNoz/fb49f781-4538-45f2-9dde-b9f6c63e6f52) |
-| **FamPay** | Backend Engineering Intern | Bengaluru (Onsite) | `Systems & Infra` | YC India (Y Combinator / Peak XV / Elevation) | 85 | [Apply](https://jobs.lever.co/fampay/cf014ef0-218a-4041-a238-ff91c7b9a5bc) |
 | **TartanHQ** | Digital Marketing Manager | Delhi NCR (Onsite) | `GTM & Growth` | VC / Fintech (500 Global / InfoEdge) | 45 | [Apply](https://tartanhq.keka.com/careers/jobdetails/98111) |
 | **TartanHQ** | Motion Graphic Designer | Delhi NCR (Onsite) | `Design & UX` | VC / Fintech (500 Global / InfoEdge) | 45 | [Apply](https://tartanhq.keka.com/careers/jobdetails/98108) |
+| **FamPay** | Backend Engineering Intern | Bengaluru (Onsite) | `Systems & Infra` | YC India (Y Combinator India) | 24 | [Apply](https://jobs.lever.co/fampay/cf014ef0-218a-4041-a238-ff91c7b9a5bc) |
 | **Bolna AI** | IT & Compliance  Operations | Bengaluru (Onsite) | `Operations & People` | YC India (Y Combinator) | 21 | [Apply](https://jobs.ashbyhq.com/bolna/2ceb7349-ccd0-46b8-957c-03321846cf59) |
 | **DevRev** | Solution Engineer : Delhi | Remote India (Remote) | `Generalist / Ops` | VC / AI (Khosla / Lightspeed) | 95 | [Apply](https://job-boards.greenhouse.io/devrev/jobs/5831999004) |
 | **TrueFoundry** | Developer Relations Engineer | Bengaluru (Onsite) | `Generalist / Ops` | Peak XV Surge (Peak XV Surge / Eniac) | 55 | [Apply](https://app.careerpuck.com/job-board/truefoundry/job/5484575008?gh_jid=5484575008) |
@@ -100,7 +100,7 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Rivia.AI** | Marketing Lead | Bengaluru (Onsite) | `GTM & Growth` | YC India (Y Combinator India) | 5 | [Apply](https://jobs.ashbyhq.com/rivia/a6feb488-fd61-4528-8aad-6a8b55fc7ec4) |
 | **Composio** | Recruiting Coordinator | Bengaluru (Onsite) | `Operations & People` | VC / AI (Elevation / Lightspeed) | 28 | [Apply](https://jobs.ashbyhq.com/composio/d8a65f6f-9efa-484b-9c53-a338d9dced6a) |
 
-*Showing 30 of 400 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 390 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
