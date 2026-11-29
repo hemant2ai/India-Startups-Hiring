@@ -130,6 +130,45 @@ class TestIndiaStartupsHub(unittest.TestCase):
         self.assertTrue(link_checker.detect_soft_404("https://x.zohorecruit.in/jobs/Careers", "<title>Page does not exist</title>"))
         self.assertEqual(link_checker.detect_soft_404("https://snitch.keka.com/careers/", "fetch('/ats/documents/123/a.html')"), "")
 
+    def test_funding_predictor_and_meta_extraction(self) -> None:
+        self.assertEqual(
+            sync_india_startups.extract_funding_meta("Exclusive: Namma Yatri raises Rs 27.25 Cr led by Dell Foundation"),
+            ("Namma Yatri", "Rs27.25Cr", ""),
+        )
+        self.assertEqual(
+            sync_india_startups.extract_funding_meta("Orthopaedic healthcare startup OSSO raises Rs 2.5 Cr in extended seed round"),
+            ("OSSO", "Rs2.5Cr", "Extended Seed"),
+        )
+        ipo = sync_india_startups.classify_funding_signal(
+            "Exclusive: Battery Smart converts into public company after back-to-back fundraises",
+            "Preparing for a potential IPO",
+            company="Battery Smart",
+        )
+        self.assertEqual(ipo["event_type"], "IPO / Public Track")
+        self.assertIn("Finance Controller", ipo["predicted_roles"])
+
+        giva = sync_india_startups.classify_funding_signal(
+            "GIVA raises Rs 90 Cr from BlackSoil for retail expansion",
+            company="GIVA",
+            amount="Rs90Cr",
+        )
+        self.assertEqual(giva["sector"], "D2C / Retail")
+        self.assertIn("Retail Expansion Mgr", giva["predicted_roles"])
+
+        aero = sync_india_startups.classify_funding_signal(
+            "Green Aero raises $14 Mn led by Crane Ventures",
+            company="Green Aero",
+            amount="$14Mn",
+        )
+        self.assertEqual(aero["sector"], "Aero / EV / Hardware")
+        self.assertTrue(aero["prep_focus"])
+
+        layoff = sync_india_startups.classify_funding_signal(
+            "Startup X announces layoffs amid restructuring",
+            "100 employees laid off to cut burn",
+        )
+        self.assertEqual(layoff["risk_signal"], "Caution / Risk")
+
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():
             self.assertGreater(len(updater.load_csv(updater.STARTUPS_CSV)), 25)

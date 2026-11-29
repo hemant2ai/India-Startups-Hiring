@@ -19,10 +19,10 @@ DEFAULT_TIMEOUT = 8
 
 _SAL_USD_RE = re.compile(r"([$€£])\s*(\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])\s*(?:-|–|—|to)\s*(?:[$€£])?\s*(\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])")
 _SAL_INR_RE = re.compile(r"(?:₹|INR|Rs\.?)\s*(\d{1,3}(?:\.\d+)?)\s*(?:-|–|to)\s*(?:₹|INR|Rs\.?)?\s*(\d{1,3}(?:\.\d+)?)\s*(?:LPA|Lakhs?|L)\b", re.I)
-_FUNDING_RE = re.compile(r"\b(raises?|raised|secures?|secured|closes?|seed|series\s+[abc]|funding|shark tank|\$\d+(?:\.\d+)?[mb]|₹\s*\d+\s*Cr)\b", re.I)
-_COMPANY_HINT_RE = re.compile(r"^([A-Z][A-Za-z0-9.\- ]{1,32}?)\s+(?:raises?|secures?|closes?|lands?|nabs?|bags?)\b")
-_AMOUNT_RE = re.compile(r"([$€£]\s*\d+(?:\.\d+)?\s*(?:M|Mn|million|B|k)|₹\s*\d+(?:\.\d+)?\s*Cr)\b", re.I)
-_STAGE_RE = re.compile(r"\b(Pre-Seed|Seed|Series\s+[A-E]|Pre-Series\s+[A-C]|Shark Tank|WTFund|Super Founders)\b", re.I)
+_FUNDING_RE = re.compile(r"\b(raises?|raised|secures?|secured|closes?|seed|series\s+[abcde]|funding|shark tank|public company|ipo|buyback|layoffs?|acquires?|\$\d+(?:\.\d+)?[mb]|(?:₹|rs\.?)\s*\d+(?:\.\d+)?\s*cr)\b", re.I)
+_COMPANY_HINT_RE = re.compile(r"^(?:[A-Za-z&.\- ]{0,42}?\bstartup\s+)?([A-Z][A-Za-z0-9.&\- ]{1,30}?)\s+(?:raises?|secures?|closes?|lands?|nabs?|bags?|converts?|plans?|acquires?)\b")
+_AMOUNT_RE = re.compile(r"([$€£]\s*\d+(?:\.\d+)?\s*(?:M|Mn|million|B|k)|(?:₹|Rs\.?|INR)\s*\d+(?:\.\d+)?\s*(?:Cr|Crore|L|Lakh)?)\b", re.I)
+_STAGE_RE = re.compile(r"\b(Pre-Seed|Extended\s+Seed|Seed|Series\s+[A-E]|Pre-Series\s+[A-C]|Shark Tank|WTFund|Super Founders|IPO)\b", re.I)
 _KEKA_TENANT_RE = re.compile(r"/ats/documents/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/", re.I)
 _HTML_LINK_RE = re.compile(r'<a[^>]+href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', re.S | re.I)
 
@@ -476,17 +476,112 @@ def fetch_yc_india(cfg: dict[str, Any], fetch_json: Any = _fetch_json) -> tuple[
 
 
 def extract_funding_meta(title: str) -> tuple[str, str, str]:
-    hint_m = _COMPANY_HINT_RE.match((title or "").strip())
-    amt_m = _AMOUNT_RE.search(title or "")
-    stg_m = _STAGE_RE.search(title or "")
+    clean_t = re.sub(r"^(?:Exclusive|Decoding|Update|Report)\s*:\s*", "", (title or "").strip(), flags=re.I)
+    hint_m = _COMPANY_HINT_RE.match(clean_t)
+    amt_m = _AMOUNT_RE.search(clean_t)
+    stg_m = _STAGE_RE.search(clean_t)
     hint = hint_m.group(1).strip() if hint_m else ""
+    if hint.lower() in ("from", "this week", "indian startups", "funding"):
+        hint = ""
     amt = re.sub(r"\s+", "", amt_m.group(1)) if amt_m else ""
     stg = stg_m.group(1).title() if stg_m else ""
+    if stg == "Ipo":
+        stg = "IPO"
     return hint, amt, stg
 
 
-def fetch_india_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetch_text) -> list[dict[str, str]]:
-    articles: list[dict[str, str]] = []
+def classify_funding_signal(
+    title: str,
+    desc: str = "",
+    cats: list[str] | None = None,
+    company: str = "",
+    amount: str = "",
+    round_stage: str = "",
+) -> dict[str, Any]:
+    """Predict next developments, likely open roles & prep focus from Indian funding news."""
+    low = f"{title} {desc} {' '.join(cats or [])}".lower()
+    is_roundup = "this week" in low or "weekly funding" in low or "roundup" in low
+
+    if is_roundup:
+        return {
+            "event_type": "Weekly Digest",
+            "risk_signal": "Market Digest",
+            "sector": "Ecosystem Macro",
+            "predicted_roles": ["Track Newly Funded Cos.", "Cold-Pitch Seed Founders"],
+            "prep_focus": "Spot newly backed startups inside the weekly report and reach out 2–6 weeks before ATS boards go live.",
+            "hiring_window": "Weekly Macro Signal",
+        }
+
+    if any(k in low for k in ("layoff", "fires ", "laid off", "shut down", "shutting", "arbitration", "insolvency")):
+        event_type, risk_signal = "Layoff / Caution", "Caution / Risk"
+    elif any(k in low for k in ("public company", "ipo", "drhp", "listing")):
+        event_type, risk_signal = "IPO / Public Track", "Liquidity Signal"
+    elif "esop buyback" in low or "buyback" in low:
+        event_type, risk_signal = "ESOP Buyback", "Liquidity Signal"
+    elif any(k in low for k in ("acquires", "acquisition", "merger")):
+        event_type, risk_signal = "Acquisition", "M&A Integration"
+    elif re.search(r"\b(fy\d{2}|revenue|income|profit|losses)\b", low) and not re.search(r"\b(raises?|secures?|closes?|seed|series)\b", low):
+        event_type, risk_signal = "Revenue Growth", "Positive / Capital"
+    else:
+        event_type, risk_signal = "Funding Round", "Positive / Capital"
+
+    if re.search(r"\b(aero\w*|drone\w*|space|defence|defense|robotics|ev|battery)\b", low):
+        sector = "Aero / EV / Hardware"
+    elif re.search(r"\b(retail|jewel\w*|fashion|d2c|skincare|beauty|snack\w*|food|consumer)\b", low):
+        sector = "D2C / Retail"
+    elif re.search(r"\b(ai|llm|agentic|genai|machine learning|saas|cloud)\b", low):
+        sector = "AI / SaaS"
+    elif re.search(r"\b(fintech|lending|credit|nbfc|payments|upi|bank\w*|wealth|insur\w*)\b", low):
+        sector = "Fintech / Lending"
+    elif re.search(r"\b(health\w*|ortho\w*|clinic\w*|hospital\w*|medtech|pharma\w*|bio\w*)\b", low):
+        sector = "HealthTech / MedTech"
+    elif re.search(r"\b(mobility|yatri|logistics|transport\w*|cab|auto)\b", low):
+        sector = "Mobility / Logistics"
+    else:
+        sector = "Indian Tech Startup"
+
+    stg_low = (round_stage or "").lower()
+    if event_type == "Layoff / Caution":
+        roles = ["Verify Runway First", "Core Revenue / Profitability Roles"]
+        window = "Wait / Verify Runway"
+        prep = "Check burn rate, recent restructuring & profitability trajectory before investing interview prep."
+    elif event_type == "IPO / Public Track":
+        roles = ["Finance Controller", "Compliance / Legal", "Security / SOC2", "Staff Platform Infra"]
+        window = "Pre-IPO Governance Hiring"
+        prep = "Expect mature engineering bars, compliance audits & possible near-term ESOP liquidity windows."
+    elif "retail" in low or "offline" in low or "store" in low:
+        roles = ["Retail Expansion Mgr", "Marketplace Ops", "Supply Chain", "Store Analytics"]
+        window = "Active Expansion Hiring (2–4 wks)"
+        prep = "Prep D2C inventory turns, city expansion playbooks, quick-commerce & omnichannel ops metrics."
+    elif sector == "Aero / EV / Hardware":
+        roles = ["Embedded / Firmware", "Controls / Robotics", "Mechanical / CAD", "Test Systems Eng"]
+        window = "Cold-Pitch Founders (2–6 wks pre-ATS)"
+        prep = "Showcase hardware/firmware telemetry projects, simulation benchmarks & real-world testing proof."
+    elif sector == "Fintech / Lending":
+        roles = ["Backend Payments / Core", "Credit Risk & Data", "Collections Tech", "RBI Compliance"]
+        window = "Active Scale Hiring" if "series" in stg_low or "405" in amount else "Cold-Pitch Founders (2–6 wks pre-ATS)"
+        prep = "Prepare Account Aggregator, UPI/NPCI rails, underwriting data models & RBI compliance basics."
+    elif "seed" in stg_low or (company and "cr" in amount.lower() and not any(x in stg_low for x in ("series b", "series c", "ipo"))):
+        roles = ["Founding Engineer", "Full-Stack Builder", "Founder's Office", "First GTM Hire"]
+        window = "Cold-Pitch Founders (2–6 wks pre-ATS)"
+        prep = "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders."
+    else:
+        roles = ["Senior Backend / Infra", "AI / Data Engineer", "Product Manager", "Growth / GTM Lead"]
+        window = "Series A/Growth Hiring (2–6 wks)"
+        prep = f"Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to {company or sector}."
+
+    return {
+        "event_type": event_type,
+        "risk_signal": risk_signal,
+        "sector": sector,
+        "predicted_roles": roles,
+        "prep_focus": prep,
+        "hiring_window": window,
+    }
+
+
+def fetch_india_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetch_text) -> list[dict[str, Any]]:
+    articles: list[dict[str, Any]] = []
     for feed in feeds:
         try:
             root = ET.fromstring(fetch_text(feed["url"]))
@@ -496,9 +591,13 @@ def fetch_india_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetc
             title = html.unescape((item.findtext("title") or "").strip())
             link = (item.findtext("link") or "").strip()
             pub = (item.findtext("pubDate") or "").strip()
-            if not title or not link.startswith(("http://", "https://")) or not _FUNDING_RE.search(title):
+            desc = _strip_html(item.findtext("description") or "")[:400]
+            cats = [html.unescape(str(c.text or "")).strip() for c in item.findall("category") if (c.text or "").strip()]
+            combined = f"{title} {desc}"
+            if not title or not link.startswith(("http://", "https://")) or not _FUNDING_RE.search(combined):
                 continue
             hint, amt, stg = extract_funding_meta(title)
+            pred = classify_funding_signal(title, desc, cats, company=hint, amount=amt, round_stage=stg)
             articles.append(
                 {
                     "source": feed["name"],
@@ -506,8 +605,11 @@ def fetch_india_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetc
                     "amount_label": amt,
                     "round_stage": stg,
                     "title": title,
+                    "summary": desc[:220],
                     "link": link,
                     "published": pub[:22],
+                    "ats_status": "Pre-ATS Cold-Pitch Window" if hint else "Market Signal",
+                    **pred,
                 }
             )
     return articles[:50]
@@ -597,6 +699,63 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
 
     funding_news = fetch_india_funding_rss(cfg.get("funding_rss") or [], fetch_text=fetch_text)
 
+    known_names = {d["Company"].strip().lower() for d in [*curated_dir, *yc_dir]}
+    news_targets: dict[str, dict[str, Any]] = {}
+    for item in funding_news:
+        hint = str(item.get("company_hint") or "").strip()
+        if not hint or hint.lower() in known_names or hint.lower() in news_targets:
+            continue
+        if item.get("event_type") in ("Weekly Digest", "Layoff / Caution"):
+            continue
+        news_targets[hint.lower()] = item
+        if len(news_targets) >= 15:
+            break
+
+    watched_dir: list[dict[str, Any]] = []
+    if news_targets:
+        def _watch(it: dict[str, Any]):
+            comp = str(it["company_hint"])
+            slug = re.sub(r"[^a-z0-9]+", "", comp.lower())
+            hslug = re.sub(r"[^a-z0-9]+", "-", comp.lower()).strip("-")
+            meta = {
+                "slug": slug or hslug,
+                "organization": comp,
+                "vc_backers": f"In News ({it.get('source', 'India RSS')})",
+                "ecosystem": "Funding Watch",
+                "stage": it.get("round_stage") or "Seed / Growth",
+                "batch": f"{it.get('amount_label') or 'Funded'} {it.get('round_stage') or ''}".strip(),
+                "team_size": 0,
+                "city": "Bengaluru",
+                "website": f"https://{slug}.com" if slug else "",
+            }
+            ats, burl, found = _probe_india_ats(meta, fetch_json)
+            if not found and hslug and hslug != slug:
+                ats, burl, found = _probe_india_ats({**meta, "slug": hslug}, fetch_json)
+            return comp.lower(), ats, burl, found, meta
+
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            for ckey, ats, burl, found, meta in pool.map(_watch, news_targets.values()):
+                if found:
+                    jobs.extend(found)
+                    news_targets[ckey]["ats_status"] = f"Live ({ats}: {len(found)} roles)"
+                    watched_dir.append(
+                        {
+                            "Company": meta["organization"],
+                            "Ecosystem": "Funding Watch",
+                            "Batch / Round": meta["batch"] or "Recently Funded",
+                            "Stage": meta["stage"],
+                            "VC Backers": meta["vc_backers"],
+                            "Team Size": "N/A",
+                            "Size Tier": "Seed / Early",
+                            "City Hub": meta["city"],
+                            "Industry": news_targets[ckey].get("sector") or "Indian Tech",
+                            "One-Liner": news_targets[ckey].get("title") or "",
+                            "ATS Source": ats,
+                            "Website": meta["website"],
+                            "Career Link": burl,
+                        }
+                    )
+
     seen_jobs: set[str] = set()
     dedup_jobs: list[dict[str, str]] = []
     for j in jobs:
@@ -616,7 +775,7 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
 
     seen_orgs: set[str] = set()
     merged_dir: list[dict[str, Any]] = []
-    for d in [*curated_dir, *yc_dir, *rm_dir]:
+    for d in [*curated_dir, *watched_dir, *yc_dir, *rm_dir]:
         key = d["Company"].strip().lower()
         if key in seen_orgs:
             continue

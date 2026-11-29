@@ -146,7 +146,7 @@
   <nav class="tabs">
     <button class="tab-btn active" data-tab="jobs">Live India Startup Roles</button>
     <button class="tab-btn" data-tab="startups">Startups Directory (Shows, Rainmatter &amp; YC)</button>
-    <button class="tab-btn" data-tab="news">Indian Funding News (Entrackr / Inc42 / YourStory)</button>
+    <button class="tab-btn" data-tab="news">Indian Funding &amp; Role Predictor (Entrackr / Inc42)</button>
     <button class="tab-btn" data-tab="esop">INR CTC In-Hand &amp; Indian ESOP Trap Auditor</button>
     <button class="tab-btn" data-tab="outreach">Founder Outreach &amp; Pipeline Backup</button>
   </nav>
@@ -263,11 +263,17 @@
     </div>
   </section>
 
-  <!-- TAB 3: INDIAN FUNDING NEWS -->
+  <!-- TAB 3: INDIAN FUNDING INTELLIGENCE & ROLE PREDICTOR -->
   <section id="tab-news" class="panel">
     <div class="card">
-      <h2 style="margin-top:0">Latest Indian Startup Funding Rounds (Entrackr • Inc42 • YourStory)</h2>
-      <span class="small-sub" style="margin-bottom:12px">Spot Seed &amp; Series A announcements the day they break — reach out directly to founders before Naukri/LinkedIn floods.</span>
+      <h2 style="margin-top:0">Indian Funding Signals &amp; Hiring Predictor (Entrackr • Inc42 • YourStory)</h2>
+      <span class="small-sub" style="margin-bottom:10px">Predict next likely roles, pre-IPO/ESOP liquidity signals &amp; founder prep topics 2–6 weeks before ATS boards open.</span>
+      <div class="chips" id="news-chips">
+        <button class="chip active" data-ev="">All Signals</button>
+        <button class="chip" data-ev="Funding Round">Fresh Funding Rounds</button>
+        <button class="chip" data-ev="IPO / Public Track">IPO / ESOP Liquidity</button>
+        <button class="chip" data-ev="Layoff / Caution">Layoff / Caution Flags</button>
+      </div>
       <div class="cards-grid" id="news-list"></div>
     </div>
   </section>
@@ -365,6 +371,7 @@ let filteredJobs = [];
 let filteredStartups = [];
 let activeChip = "all";
 let dirEco = "";
+let newsEv = "";
 let jPage = 1, sPage = 1;
 const PAGE_SIZE = 30;
 let cmpIds = [];
@@ -606,6 +613,53 @@ function updateOutreach() {
     `Subject: ${me.split("—")[0].trim()} x ${comp} (0-to-1 Builder)\n\nHi Team,\n\nI've been following ${comp} (${eco})${liner}.\n\nBackground: ${me}\nProof of work: ${proof}\n\nI am based in India and ready to ship fast — happy to jump on a 15-min call or build a quick scoped task this week.\n\nRegards,\n${me.split("—")[0].trim()}`;
 }
 
+function renderNews() {
+  const items = (hub.funding_news || []).filter(n => !newsEv || n.event_type === newsEv || (newsEv === "IPO / Public Track" && ["IPO / Public Track","ESOP Buyback"].includes(n.event_type)));
+  document.getElementById("news-list").innerHTML = items.map(n => {
+    const rCls = n.risk_signal === "Caution / Risk" ? "p-red" : (n.risk_signal === "Liquidity Signal" ? "p-found" : "p-green");
+    const rolesHtml = (n.predicted_roles || []).map(r => `<span class="pill p-ai">${esc(r)}</span>`).join(" ");
+    const comp = n.company_hint || "";
+    const finder = comp ? `<a class="btn btn-sm" href="https://www.google.com/search?q=${encodeURIComponent(`site:linkedin.com/in ("Founder" OR "CEO" OR "CTO") "${comp}"`)}" target="_blank">Find Founders ↗</a>` : "";
+    const pitchBtn = comp ? `<button class="btn btn-primary btn-sm" onclick="pitchFromNews(${(hub.funding_news || []).indexOf(n)})">Prep &amp; Pitch ↗</button>` : "";
+    return `
+      <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px;display:flex;flex-direction:column;gap:8px;justify-content:space-between">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
+            <span class="pill p-shark">${esc(n.source)}</span>
+            ${n.amount_label ? `<span class="pill p-green">${esc(n.amount_label)}</span>` : ""}
+            ${n.round_stage ? `<span class="pill p-found">${esc(n.round_stage)}</span>` : ""}
+            ${n.sector ? `<span class="pill p-gray">${esc(n.sector)}</span>` : ""}
+            <span class="pill ${rCls}">${esc(n.event_type || "Signal")}</span>
+          </div>
+          <div style="margin-top:8px"><a href="${esc(n.link)}" target="_blank" style="color:var(--text);font-weight:700;text-decoration:none">${esc(n.title)} ↗</a></div>
+          <div class="small-sub" style="margin-top:4px">${esc(n.published)} • <strong style="color:var(--accent)">${esc(n.hiring_window || "")}</strong> • ${esc(n.ats_status || "")}</div>
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:5px"><strong style="font-size:0.74rem;color:var(--muted)">Predicted Roles:</strong> ${rolesHtml}</div>
+          <div style="margin-top:8px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:0.77rem;color:#cbd5e1">
+            <strong style="color:var(--saffron)">Prep Angle:</strong> ${esc(n.prep_focus || "")}
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px">${pitchBtn}${finder}</div>
+      </div>`;
+  }).join("") || `<p class="small-sub">No matching Indian funding signals right now.</p>`;
+}
+
+window.pitchFromNews = (idx) => {
+  const n = (hub.funding_news || [])[idx];
+  if (!n) return;
+  const comp = n.company_hint || "Your Team";
+  const me = document.getElementById("out-me").value.trim();
+  const proof = document.getElementById("out-proof").value.trim();
+  const roles = (n.predicted_roles || []).slice(0, 2).join(" / ");
+  document.querySelector('[data-tab="outreach"]').click();
+  document.getElementById("out-body").value =
+    `Subject: ${me.split("—")[0].trim()} x ${comp} (Following your ${n.amount_label || n.round_stage || "recent"} news)\n\n` +
+    `Hi ${comp} Founders,\n\n` +
+    `Congrats on the milestone ("${n.title}"). Based on your ${n.sector || "sector"} momentum, I anticipate you'll soon be scaling ${roles || "core engineering & ops"}.\n\n` +
+    `Background: ${me}\nProof of work: ${proof}\n` +
+    `Prep focus I've already worked on: ${n.prep_focus || ""}\n\n` +
+    `Would love to contribute from Day 1 — happy to send a tailored demo or jump on a 15-min call.\n\nRegards,\n${me.split("—")[0].trim()}`;
+};
+
 function renderPipe() {
   const entries = Object.entries(getTrack());
   document.getElementById("pipe-cnt").textContent = entries.length;
@@ -628,6 +682,10 @@ document.querySelectorAll("#quick-chips .chip").forEach(c => c.onclick = () => {
 document.querySelectorAll("#dir-chips .chip").forEach(c => c.onclick = () => {
   document.querySelectorAll("#dir-chips .chip").forEach(x => x.classList.remove("active"));
   c.classList.add("active"); dirEco = c.dataset.eco; applyStartupFilters();
+});
+document.querySelectorAll("#news-chips .chip").forEach(c => c.onclick = () => {
+  document.querySelectorAll("#news-chips .chip").forEach(x => x.classList.remove("active"));
+  c.classList.add("active"); newsEv = c.dataset.ev; renderNews();
 });
 ["f-search","f-city","f-track","f-eco","f-team","f-mode","f-sort"].forEach(id => document.getElementById(id).oninput = applyJobFilters);
 ["s-search","s-city","s-open"].forEach(id => document.getElementById(id).oninput = applyStartupFilters);
@@ -687,14 +745,7 @@ fetch("data/india_startups_hub.json")
     const outSel = document.getElementById("out-startup");
     (d.startups || []).forEach((s, idx) => { const o = document.createElement("option"); o.value = idx; o.textContent = `${s.Company} (${s.Ecosystem} • ${s["City Hub"]})`; outSel.appendChild(o); });
 
-    document.getElementById("news-list").innerHTML = (d.funding_news || []).map(n => `
-      <div style="padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px">
-        <span class="pill p-shark">${esc(n.source)}</span>
-        ${n.amount_label ? `<span class="pill p-green">${esc(n.amount_label)}</span>` : ""}
-        ${n.round_stage ? `<span class="pill p-found">${esc(n.round_stage)}</span>` : ""}
-        <div style="margin-top:6px"><a href="${esc(n.link)}" target="_blank" style="color:var(--text);font-weight:600;text-decoration:none">${esc(n.title)} ↗</a></div>
-        <span class="small-sub">${esc(n.published)}</span>
-      </div>`).join("") || `<p class="small-sub">No funding articles cached.</p>`;
+    renderNews();
 
     loadUrl();
     applyJobFilters();
