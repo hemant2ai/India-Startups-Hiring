@@ -7,7 +7,7 @@ import csv
 import json
 import re
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape as xml_escape
@@ -19,6 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parent
 STARTUPS_CSV = REPO_ROOT / "India_Startups_Directory.csv"
 JOBS_CSV = REPO_ROOT / "India_Startup_Jobs.csv"
 JSON_PATH = REPO_ROOT / "data" / "india_startups_hub.json"
+HISTORY_PATH = REPO_ROOT / "data" / "history.json"
 LINK_HEALTH_PATH = REPO_ROOT / "data" / "link_health.json"
 RSS_PATH = REPO_ROOT / "assets" / "feed.xml"
 SOURCES_PATH = REPO_ROOT / "sources.json"
@@ -122,6 +123,89 @@ def generate_rss_feed(jobs: list[dict[str, str]], rss_path: Path = RSS_PATH, *, 
     return rss_path
 
 
+def update_velocity_history(
+    startups: list[dict[str, Any]],
+    jobs: list[dict[str, str]],
+    history_path: Path = HISTORY_PATH,
+    *,
+    now: datetime | None = None,
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    """Track job first-seen timestamps & company role surges across sync runs."""
+    cur_dt = now or datetime.now(timezone.utc)
+    now_iso = cur_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    has_prior = history_path.exists()
+    prev: dict[str, Any] = {}
+    if has_prior:
+        try:
+            loaded = json.loads(history_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                prev = loaded
+        except json.JSONDecodeError:
+            prev = {}
+
+    prev_seen: dict[str, str] = prev.get("job_first_seen") if isinstance(prev.get("job_first_seen"), dict) else {}
+    prev_counts: dict[str, int] = prev.get("prev_company_counts") if isinstance(prev.get("prev_company_counts"), dict) else {}
+
+    updated_seen: dict[str, str] = {}
+    job_meta: dict[str, dict[str, Any]] = {}
+    cutoff_new = cur_dt - timedelta(hours=48)
+    cutoff_prune = cur_dt - timedelta(days=60)
+
+    for k, ts in prev_seen.items():
+        try:
+            dt = datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+            if dt >= cutoff_prune:
+                updated_seen[k] = ts
+        except ValueError:
+            pass
+
+    for j in jobs:
+        lk = str(j.get("Application Link") or "").strip()
+        if not lk:
+            continue
+        if lk in prev_seen:
+            fs = prev_seen[lk]
+        elif not has_prior and re.match(r"^\d{4}-\d{2}-\d{2}$", str(j.get("Posted Date") or "")):
+            fs = f"{j['Posted Date']}T00:00:00Z"
+        else:
+            fs = now_iso
+        updated_seen[lk] = fs
+        try:
+            fs_dt = datetime.strptime(fs[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+        except ValueError:
+            fs_dt = cur_dt
+        job_meta[lk] = {"first_seen": fs, "is_new_today": fs_dt >= cutoff_new}
+
+    cur_counts: dict[str, int] = {}
+    spikes: list[dict[str, Any]] = []
+    for s in startups:
+        comp = str(s.get("Company") or "")
+        key = comp.strip().lower()
+        cnt = int(s.get("Open Roles") or 0)
+        cur_counts[key] = cnt
+        delta = (cnt - int(prev_counts.get(key, cnt))) if has_prior else 0
+        s["hiring_delta"] = delta
+        if delta >= 2:
+            spikes.append({"Company": comp, "Ecosystem": s.get("Ecosystem", ""), "Open Roles": cnt, "delta": delta})
+
+    history_path.parent.mkdir(parents=True, exist_ok=True)
+    history_path.write_text(
+        json.dumps(
+            {
+                "last_run_at": now_iso,
+                "job_first_seen": updated_seen,
+                "prev_company_counts": cur_counts,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    spikes.sort(key=lambda x: x["delta"], reverse=True)
+    return job_meta, spikes
+
+
 def _load_link_health(path: Path = LINK_HEALTH_PATH) -> dict[str, Any]:
     if not path.exists():
         return {"checked_at": "", "total_urls": 0, "summary": {}, "urls": {}}
@@ -156,7 +240,7 @@ def update_readme(
     stats_md = (
         f"- **Last Auto-Sync:** `{payload['generated_at']}`\n"
         f"- **Tracked Indian Startups:** `{len(startups)}` startups (**{payload['pitch_shows_count']}** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **{ecos.get('YC India', 0)}** YC India • **{payload['rainmatter_count']}** Rainmatter • Peak XV / Accel / Lightspeed)\n"
-        f"- **Live Open Indian Roles:** `{len(jobs)}` active roles (**{payload['founding_count']}** Founding Builders ≤15/Title)\n"
+        f"- **Live Open Indian Roles:** `{len(jobs)}` active roles (**{payload.get('new_jobs_count', 0)}** New < 48h • **{payload['founding_count']}** Founding Builders ≤15/Title)\n"
         f"- **Top Hubs:** " + ", ".join(f"{k} (`{v}`)" for k, v in cities.most_common(5)) + "\n"
         f"- **Top Role Tracks:** " + ", ".join(f"{k} (`{v}`)" for k, v in tracks.most_common(5))
     )
@@ -188,6 +272,7 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
         startups = synced["startups"]
         jobs = synced["jobs"]
         funding_news = synced["funding_news"]
+        funding_patterns = synced.get("funding_patterns") or {}
         warnings = synced["warnings"]
     else:
         startups = load_csv(STARTUPS_CSV)
@@ -199,6 +284,7 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
             except json.JSONDecodeError:
                 prev = {}
         funding_news = prev.get("funding_news", [])
+        funding_patterns = prev.get("funding_patterns", {})
         warnings = []
 
     role_counts = Counter(j["Company"].strip().lower() for j in jobs)
@@ -227,12 +313,18 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
     write_csv(STARTUPS_CSV, STARTUP_FIELDS, startups)
     write_csv(JOBS_CSV, JOB_FIELDS, jobs)
 
+    job_vel, hiring_spikes = update_velocity_history(startups, jobs)
+    spike_cos = {s["Company"].strip().lower() for s in hiring_spikes}
+
     enriched_jobs = [
         {
             **j,
             "is_founding_builder": is_effective_founding(j),
             "is_seed_stage": "Scaleup" not in j.get("Size Tier", "") and "Scaleup" not in j.get("Stage", ""),
             "salary_disclosed": bool((j.get("Salary / ESOPs") or "").strip()),
+            "first_seen": (job_vel.get(j.get("Application Link", "")) or {}).get("first_seen", j.get("Posted Date", "")),
+            "is_new_today": bool((job_vel.get(j.get("Application Link", "")) or {}).get("is_new_today", False)),
+            "is_hiring_spike": j.get("Company", "").strip().lower() in spike_cos,
         }
         for j in jobs
     ]
@@ -241,6 +333,9 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
         "as_of_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "total_startups": len(startups),
         "total_jobs": len(jobs),
+        "new_jobs_count": sum(1 for j in enriched_jobs if j["is_new_today"]),
+        "hiring_spikes_count": len(hiring_spikes),
+        "hiring_spikes": hiring_spikes,
         "seed_jobs_count": sum(1 for j in enriched_jobs if j["is_seed_stage"]),
         "founding_count": sum(1 for j in enriched_jobs if j["is_founding_builder"]),
         "salary_disclosed_count": sum(1 for j in enriched_jobs if j["salary_disclosed"]),
@@ -258,6 +353,7 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
         "startups": startups,
         "jobs": enriched_jobs,
         "funding_news": funding_news,
+        "funding_patterns": funding_patterns,
     }
     JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
     JSON_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

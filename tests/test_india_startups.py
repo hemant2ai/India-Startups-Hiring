@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 import tempfile
 import unittest
 from pathlib import Path
@@ -168,6 +169,43 @@ class TestIndiaStartupsHub(unittest.TestCase):
             "100 employees laid off to cut burn",
         )
         self.assertEqual(layoff["risk_signal"], "Caution / Risk")
+
+        patterns = sync_india_startups.compute_funding_patterns(
+            [
+                {"company_hint": "Green Aero", "amount_label": "$14Mn", "round_stage": "Series A", "event_type": "Funding Round", "sector": "Aero / EV / Hardware", "predicted_roles": ["Embedded / Firmware"], "prep_focus": "Telemetry proof", "ats_status": "Pre-ATS Cold-Pitch Window"},
+                {"company_hint": "Battery Smart", "amount_label": "", "round_stage": "IPO", "event_type": "IPO / Public Track", "sector": "Aero / EV / Hardware", "predicted_roles": ["Finance Controller"], "prep_focus": "Governance", "ats_status": "Pre-ATS Cold-Pitch Window"},
+                {"company_hint": "Startup X", "event_type": "Layoff / Caution", "sector": "Mobility / Logistics", "predicted_roles": ["Verify Runway First"], "prep_focus": "Check burn", "ats_status": "Market Signal"},
+            ],
+            [{"Company": "Snitch"}, {"Company": "Sarvam"}],
+        )
+        self.assertEqual(patterns["total_signals"], 3)
+        self.assertEqual(patterns["ipo_liquidity_count"], 1)
+        self.assertEqual(patterns["caution_count"], 1)
+        self.assertEqual(patterns["pre_ats_window_count"], 2)
+        self.assertEqual(patterns["sector_patterns"][0]["sector"], "Aero / EV / Hardware")
+
+    def test_velocity_history_diffing_and_spikes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            hist = Path(tmp) / "history.json"
+            t0 = datetime(2026, 11, 25, 10, 0, tzinfo=timezone.utc)
+            startups = [{"Company": "Sarvam AI", "Ecosystem": "VC / AI", "Open Roles": "1"}]
+            jobs1 = [{"Company": "Sarvam AI", "Posted Date": "2026-11-20", "Application Link": "https://jobs.ashbyhq.com/sarvam/old"}]
+            vel1, spikes1 = updater.update_velocity_history(startups, jobs1, history_path=hist, now=t0)
+            self.assertEqual(spikes1, [])
+            self.assertFalse(vel1["https://jobs.ashbyhq.com/sarvam/old"]["is_new_today"])
+
+            t1 = t0 + timedelta(days=4)
+            startups[0]["Open Roles"] = "3"
+            jobs2 = [
+                *jobs1,
+                {"Company": "Sarvam AI", "Posted Date": "2026-11-29", "Application Link": "https://jobs.ashbyhq.com/sarvam/new1"},
+                {"Company": "Sarvam AI", "Posted Date": "2026-11-29", "Application Link": "https://jobs.ashbyhq.com/sarvam/new2"},
+            ]
+            vel2, spikes2 = updater.update_velocity_history(startups, jobs2, history_path=hist, now=t1)
+            self.assertFalse(vel2["https://jobs.ashbyhq.com/sarvam/old"]["is_new_today"])
+            self.assertTrue(vel2["https://jobs.ashbyhq.com/sarvam/new1"]["is_new_today"])
+            self.assertEqual(len(spikes2), 1)
+            self.assertEqual(spikes2[0]["delta"], 2)
 
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():

@@ -124,6 +124,7 @@
       <p class="subtitle">Auto-updated Indian startups radar across <strong>Peak XV Surge</strong>, <strong>Zerodha Rainmatter</strong>, <strong>Accel</strong>, <strong>YC India</strong>, <strong>Shark Tank India</strong>, <strong>WTFund (≤25)</strong>, <strong>Bharat Ke Super Founders</strong> &amp; <strong>Pitch To Get Rich</strong>.</p>
     </div>
     <div class="header-actions">
+      <button class="btn btn-stage" onclick="openTab('guide')">? How to Use</button>
       <button class="btn" id="btn-share-link">Share Filter Link</button>
       <a class="btn" href="assets/feed.xml" target="_blank">RSS Alerts</a>
       <a class="btn" href="India_Startup_Jobs.csv" download>Jobs CSV</a>
@@ -139,7 +140,7 @@
     <div class="kpi-card"><div class="kpi-label">Seed / Series A Roles (≤100)</div><div class="kpi-value" style="color:var(--accent)" id="kpi-seed">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Founding Builders (≤15 / Title)</div><div class="kpi-value" style="color:var(--purple)" id="kpi-founding">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Pitch Shows (Shark Tank / WTFund / BKSF / PTGR)</div><div class="kpi-value" style="color:var(--saffron)" id="kpi-shark">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Total Live Roles (Incl. Unicorns)</div><div class="kpi-value" style="color:var(--green)" id="kpi-jobs">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Live Roles (<span id="kpi-new-sub">— New &lt; 48h</span>)</div><div class="kpi-value" style="color:var(--green)" id="kpi-jobs">—</div></div>
     <div class="kpi-card"><div class="kpi-label">My Pipeline (Saved / Active)</div><div class="kpi-value" id="kpi-tracker">0 / 0</div></div>
   </section>
 
@@ -149,12 +150,14 @@
     <button class="tab-btn" data-tab="news">Indian Funding &amp; Role Predictor (Entrackr / Inc42)</button>
     <button class="tab-btn" data-tab="esop">INR CTC In-Hand &amp; Indian ESOP Trap Auditor</button>
     <button class="tab-btn" data-tab="outreach">Founder Outreach &amp; Pipeline Backup</button>
+    <button class="tab-btn" data-tab="guide">How to Use (Playbook)</button>
   </nav>
 
   <!-- TAB 1: LIVE ROLES -->
   <section id="tab-jobs" class="panel active">
     <div class="chips" id="quick-chips">
       <button class="chip active" data-chip="all">All Indian Roles</button>
+      <button class="chip" data-chip="new">New &lt; 48h</button>
       <button class="chip" data-chip="seed">Seed &amp; Series A Only (No Unicorns)</button>
       <button class="chip" data-chip="founding">Founding Builders (≤15 / Title)</button>
       <button class="chip" data-chip="blr">Bengaluru</button>
@@ -265,9 +268,15 @@
 
   <!-- TAB 3: INDIAN FUNDING INTELLIGENCE & ROLE PREDICTOR -->
   <section id="tab-news" class="panel">
+    <div class="card" style="margin-bottom:14px">
+      <h2 style="margin-top:0">Indian Funding Patterns &amp; Macro Trends (Auto-Computed)</h2>
+      <span class="small-sub" style="margin-bottom:12px">Spot capital waves by sector, Pre-ATS cold-pitch windows &amp; IPO/risk splits before openings hit job boards.</span>
+      <div class="cards-grid" id="patterns-insights" style="margin-bottom:12px"></div>
+      <div class="cards-grid" id="patterns-sectors"></div>
+    </div>
     <div class="card">
-      <h2 style="margin-top:0">Indian Funding Signals &amp; Hiring Predictor (Entrackr • Inc42 • YourStory)</h2>
-      <span class="small-sub" style="margin-bottom:10px">Predict next likely roles, pre-IPO/ESOP liquidity signals &amp; founder prep topics 2–6 weeks before ATS boards open.</span>
+      <h2 style="margin-top:0">Funding Signals &amp; Predicted Next Roles (Entrackr • Inc42 • YourStory)</h2>
+      <span class="small-sub" style="margin-bottom:10px">Click <strong>Prep &amp; Pitch ↗</strong> on any newly funded startup to outreach founders in the 2–6 week Pre-ATS window.</span>
       <div class="chips" id="news-chips">
         <button class="chip active" data-ev="">All Signals</button>
         <button class="chip" data-ev="Funding Round">Fresh Funding Rounds</button>
@@ -332,6 +341,63 @@
           </div>
         </div>
         <div id="pipe-list"></div>
+      </div>
+    </div>
+  <!-- TAB 6: HOW TO USE / PLAYBOOK -->
+  <section id="tab-guide" class="panel">
+    <div class="card" style="margin-bottom:14px">
+      <h2 style="margin-top:0">How to Use India-Startups-Hiring (3-Minute Candidate Playbook)</h2>
+      <span class="small-sub" style="margin-bottom:14px">Stop competing with 800 applicants on Naukri/LinkedIn. Follow this 4-step workflow used by early builders &amp; operators.</span>
+      <div class="cards-grid">
+        <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px">
+          <span class="pill p-green">Step 1 • Morning Check</span>
+          <h3 style="margin:8px 0 6px;font-size:1rem">Filter Fresh Seed / Series A Roles</h3>
+          <p class="small-sub">Use <strong>New &lt; 48h</strong>, <strong>Seed &amp; Series A Only</strong>, or <strong>Founding Builders (≤15)</strong> to strip out 1,000+ employee scaleups. Look for <code>NEW</code> and <code>Hiring Spike</code> badges.</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn btn-primary btn-sm" onclick="openTab('jobs','new')">Open New &lt; 48h →</button>
+            <button class="btn btn-sm" onclick="openTab('jobs','seed')">Seed &amp; Series A →</button>
+          </div>
+        </div>
+        <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px">
+          <span class="pill p-shark">Step 2 • Early Signal</span>
+          <h3 style="margin:8px 0 6px;font-size:1rem">Read Funding Patterns &amp; Pre-ATS Roles</h3>
+          <p class="small-sub">Startups take <strong>2–6 weeks</strong> after raising to post jobs. Open Tab 3 to spot hot sectors, see <strong>Predicted Roles</strong> &amp; prep projects early — or catch <code>IPO Track</code> &amp; <code>Caution</code> warnings.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="openTab('news')">Open Funding Patterns →</button>
+        </div>
+        <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px">
+          <span class="pill p-found">Step 3 • Cold Outreach</span>
+          <h3 style="margin:8px 0 6px;font-size:1rem">Send Tailored Proof-of-Work Pitches</h3>
+          <p class="small-sub">Click <strong>Find Founders ↗</strong> or <strong>Prep &amp; Pitch ↗</strong> on any role/funding news. Attach a 90-second Loom audit or GitHub PR (<code>OSS PR Backdoor</code>) instead of a generic resume.</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn btn-primary btn-sm" onclick="openTab('outreach')">Open Pitch Builder →</button>
+            <button class="btn btn-sm" onclick="openTab('startups')">Browse Pitch Shows →</button>
+          </div>
+        </div>
+        <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px">
+          <span class="pill p-red">Step 4 • Offer Audit</span>
+          <h3 style="margin:8px 0 6px;font-size:1rem">Catch 10/20/30/40 Indian ESOP Traps</h3>
+          <p class="small-sub">Before accepting an offer, enter Cash Base, Variable &amp; ESOPs in Tab 4 to uncover backloaded vesting traps, 90-day post-exit exercise lock-ins &amp; true monthly in-hand cash.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="openTab('esop')">Open ESOP Auditor →</button>
+        </div>
+      </div>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <h3 style="margin-top:0">Power-User Automations &amp; CLI</h3>
+        <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--muted);display:grid;gap:7px">
+          <li><strong>RSS Notifications:</strong> Subscribe any RSS reader or Slack/Discord bot to <code>assets/feed.xml</code> for 6-hourly Seed &amp; Founding drops.</li>
+          <li><strong>CLI Filtering:</strong> Run <code>python filter.py --city Bengaluru --seed-only --founding-builder</code> or export filtered CSVs directly in Tab 1.</li>
+          <li><strong>Pipeline Persistence:</strong> Use <strong>Save</strong> / <strong>Track</strong> on Tab 1 and export backups anytime via Tab 5 → <strong>Backup JSON</strong>.</li>
+          <li><strong>Add Missing Startups:</strong> Use <strong>+ Suggest Startup</strong> in the top bar to submit Seed, WTFund or Shark Tank startups via GitHub Issue auto-ingest.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Why Pre-ATS + Shows Beat Standard Portals</h3>
+        <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--muted);display:grid;gap:7px">
+          <li><strong>Verified Indian ATS APIs:</strong> Pulls directly from Ashby, Greenhouse, Lever &amp; Keka JSON APIs — plus live Zerodha Rainmatter &amp; YC India cohorts.</li>
+          <li><strong>Soft-404 Cleaned:</strong> Automatically catches blank Keka shells (<code>TenantNotFound.html</code>), dead Freshteam &amp; Zoho Recruit error pages.</li>
+          <li><strong>Indian Show Coverage:</strong> Tracks <strong>Shark Tank India</strong>, <strong>WTFund (≤25 Founders)</strong>, <strong>Bharat Ke Super Founders</strong> &amp; <strong>Pitch To Get Rich</strong> with dedicated D2C &amp; Tech tracks.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -435,6 +501,16 @@ function loadUrl() {
   Object.entries(map).forEach(([k, id]) => { if (p.get(k)) document.getElementById(id).value = p.get(k); });
 }
 
+window.openTab = (tabName, chipName = "") => {
+  document.querySelector(`[data-tab="${tabName}"]`)?.click();
+  if (chipName && tabName === "jobs") {
+    activeChip = chipName;
+    document.querySelectorAll("#quick-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.chip === chipName));
+    applyJobFilters();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 function applyJobFilters() {
   const q = document.getElementById("f-search").value.trim().toLowerCase();
   const city = document.getElementById("f-city").value;
@@ -446,6 +522,7 @@ function applyJobFilters() {
 
   filteredJobs = (hub.jobs || []).filter(j => {
     const tnum = Number(j["Team Size"]) || 999;
+    if (activeChip === "new" && !j.is_new_today) return false;
     if (activeChip === "seed" && !j.is_seed_stage) return false;
     if (activeChip === "blr" && j["City Hub"] !== "Bengaluru") return false;
     if (activeChip === "ncr" && j["City Hub"] !== "Delhi NCR") return false;
@@ -490,10 +567,12 @@ function renderJobs() {
     const compTxt = j["Salary / ESOPs"]
       ? `<span style="color:#4ade80">${esc(j["Salary / ESOPs"])}</span>`
       : `<span style="color:#98a9ce">${esc(j["Stage Benchmark"] || "Stage Benchmark")}</span>`;
+    const newBadge = j.is_new_today ? ` <span class="pill p-green">NEW</span>` : "";
+    const spikeBadge = j.is_hiring_spike ? ` <span class="pill p-shark">Hiring Spike</span>` : "";
     return `
       <tr>
-        <td><strong>${esc(j.Company)}</strong><span class="small-sub">${esc(j.Source)} ${j["OSS Repo"] ? `• <a href="${esc(j["OSS Repo"])}" target="_blank" style="color:#86efac">GitHub PR ↗</a>` : ""}</span></td>
-        <td><strong>${esc(j["Role/Title"])}</strong><span class="small-sub">${esc(j["Posted Date"])} • <a href="${founderSearch}" target="_blank" style="color:var(--saffron)">Find Founders ↗</a></span></td>
+        <td><strong>${esc(j.Company)}</strong>${spikeBadge}<span class="small-sub">${esc(j.Source)} ${j["OSS Repo"] ? `• <a href="${esc(j["OSS Repo"])}" target="_blank" style="color:#86efac">GitHub PR ↗</a>` : ""}</span></td>
+        <td><strong>${esc(j["Role/Title"])}</strong>${newBadge}<span class="small-sub">${esc(j["Posted Date"])} • <a href="${founderSearch}" target="_blank" style="color:var(--saffron)">Find Founders ↗</a></span></td>
         <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span>${j.is_founding_builder ? `<span class="small-sub" style="color:#e9d5ff">${esc(j["Founding Signal"])}</span>` : ""}</td>
         <td><strong>${esc(j["City Hub"])}</strong><span class="small-sub">${esc(j["Work Mode"])} • ${esc(j.Location)}</span></td>
         <td><span class="pill ${j.is_seed_stage ? "p-green" : "p-gray"}">${esc(j.Ecosystem)}</span><span class="small-sub">${esc(j["Batch / Round"])} • ${esc(j["VC Backers"])}</span></td>
@@ -540,9 +619,10 @@ function renderStartups() {
     const showList = ["Shark Tank India", "WTFund (≤25)", "Bharat Ke Super Founders", "Pitch To Get Rich"];
     const ecoCls = showList.includes(s.Ecosystem) ? "p-shark" : (s.Ecosystem.includes("YC") || s.Ecosystem.includes("Rainmatter") ? "p-green" : "p-ai");
     const linkBadge = s.link_status === "broken" ? ` <span class="pill p-red">Dead Link</span>` : "";
+    const deltaBadge = Number(s.hiring_delta || 0) >= 2 ? ` <span class="pill p-shark">+${Number(s.hiring_delta)} Spike</span>` : "";
     return `
       <tr>
-        <td><strong>${esc(s.Company)}</strong><span class="small-sub">${esc(s.Industry)}</span></td>
+        <td><strong>${esc(s.Company)}</strong>${deltaBadge}<span class="small-sub">${esc(s.Industry)}</span></td>
         <td><span class="pill ${ecoCls}">${esc(s.Ecosystem)}</span>${linkBadge}</td>
         <td><strong>${esc(s["Batch / Round"])}</strong><span class="small-sub">${esc(s.Stage)}</span></td>
         <td>${esc(s["VC Backers"])}</td>
@@ -611,6 +691,27 @@ function updateOutreach() {
   const proof = document.getElementById("out-proof").value.trim();
   document.getElementById("out-body").value =
     `Subject: ${me.split("—")[0].trim()} x ${comp} (0-to-1 Builder)\n\nHi Team,\n\nI've been following ${comp} (${eco})${liner}.\n\nBackground: ${me}\nProof of work: ${proof}\n\nI am based in India and ready to ship fast — happy to jump on a 15-min call or build a quick scoped task this week.\n\nRegards,\n${me.split("—")[0].trim()}`;
+}
+
+function renderPatterns() {
+  const fp = hub.funding_patterns || {};
+  const toneCls = { green: "p-green", saffron: "p-shark", found: "p-found", red: "p-red", ai: "p-ai" };
+  document.getElementById("patterns-insights").innerHTML = (fp.insights || []).map(ins => `
+    <div style="padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:11px">
+      <span class="pill ${toneCls[ins.tone] || "p-ai"}">${esc(ins.tag)}</span>
+      <div style="margin-top:6px;font-weight:700;font-size:0.88rem">${esc(ins.title)}</div>
+      <div class="small-sub" style="margin-top:4px">${esc(ins.detail)}</div>
+    </div>`).join("") || `<p class="small-sub">No pattern summary cached yet.</p>`;
+
+  document.getElementById("patterns-sectors").innerHTML = (fp.sector_patterns || []).map(sp => `
+    <div style="padding:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <strong style="font-size:0.88rem">${esc(sp.sector)}</strong>
+        <span class="pill p-green">${sp.signal_count} signals</span>
+      </div>
+      ${(sp.companies || []).length ? `<div class="small-sub" style="margin-top:5px">Active: ${esc(sp.companies.join(", "))} ${(sp.amounts || []).length ? `(${esc(sp.amounts.join(", "))})` : ""}</div>` : ""}
+      <div style="margin-top:7px;display:flex;flex-wrap:wrap;gap:4px">${(sp.top_roles || []).map(r => `<span class="pill p-ai">${esc(r)}</span>`).join("")}</div>
+    </div>`).join("");
 }
 
 function renderNews() {
@@ -731,6 +832,7 @@ fetch("data/india_startups_hub.json")
     document.getElementById("kpi-founding").textContent = d.founding_count || 0;
     document.getElementById("kpi-shark").textContent = d.pitch_shows_count || d.shark_tank_count || 0;
     document.getElementById("kpi-jobs").textContent = d.total_jobs || 0;
+    document.getElementById("kpi-new-sub").textContent = `${d.new_jobs_count || 0} New < 48h`;
     document.getElementById("last-updated").textContent = `Synced ${(d.generated_at || "").slice(0, 10)}`;
     if (d.link_health?.total_urls) {
       const ok = (d.link_health.summary?.ok || 0) + (d.link_health.summary?.protected || 0);
@@ -745,6 +847,7 @@ fetch("data/india_startups_hub.json")
     const outSel = document.getElementById("out-startup");
     (d.startups || []).forEach((s, idx) => { const o = document.createElement("option"); o.value = idx; o.textContent = `${s.Company} (${s.Ecosystem} • ${s["City Hub"]})`; outSel.appendChild(o); });
 
+    renderPatterns();
     renderNews();
 
     loadUrl();

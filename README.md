@@ -20,9 +20,9 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-11-29T15:09:21Z`
+- **Last Auto-Sync:** `2026-11-29T15:19:33Z`
 - **Tracked Indian Startups:** `141` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **45** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `400` active roles (**9** Founding Builders ≤15/Title)
+- **Live Open Indian Roles:** `400` active roles (**2** New < 48h • **9** Founding Builders ≤15/Title)
 - **Top Hubs:** Bengaluru (`305`), Delhi NCR (`34`), US / Global Hub (`33`), Mumbai (`12`), Remote India (`9`)
 - **Top Role Tracks:** Generalist / Ops (`119`), GTM & Growth (`89`), Systems & Infra (`56`), Operations & People (`43`), Product Management (`25`)
 <!-- INDIA_STATS:END -->
@@ -30,11 +30,20 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ---
 
 ## Built Specifically for Indian Startup Candidates
-1. **YC India + Indian VC Live ATS Feeds (`sync_india_startups.py`):** Syncs live roles across **Sarvam AI, Composio, Cardboard (YC W26), Smallest.ai, Groww, Slice, DevRev, FamPay, CRED, Fi Money** plus auto-probing all **55+ YC India companies** across Ashby, Greenhouse & Lever.
-2. **Shark Tank India & D2C / Fintech Directory:** Verified career links for **Lenskart (Peyush Bansal), SUGAR Cosmetics (Vineeta Singh), CarDekho (Amit Jain), OYO (Ritesh Agarwal), Emcure (Namita Thapar), STAGE (S2)** + **Razorpay, BrowserStack, Atomicwork, Sprinto, Rocketlane, Neysa AI, Krutrim, Jupiter, Setu**.
-3. **INR CTC In-Hand & Indian ESOP Trap Auditor (`index.html` Tab 4):** Calculates real monthly in-hand take-home vs inflated paper CTC, flagging **`10/20/30/40` backloaded Indian vesting traps**, **90-day private ESOP exercise traps**, and missing buyback liquidity.
-4. **Live Indian Funding News (`Entrackr`, `Inc42`, `YourStory`):** Extract `₹ Cr` / `$M` rounds to outreach Seed founders on Day 0.
-5. **Pure Python CLI (`filter.py`, `updater.py`, `notify_webhooks.py`) & RSS 2.0 (`assets/feed.xml`).**
+1. **Live Indian ATS Feeds (`sync_india_startups.py`):** Syncs open roles directly from **Ashby, Greenhouse, Lever & Keka** across **Sarvam AI, Composio, Cardboard, Bolna AI, Smallest.ai, Plane, SigNoz, Bureau, TrueFoundry, Snitch, Slurrp Farm, TartanHQ, FamPay, CRED, Meesho, Razorpay, Groww** plus auto-probing all **YC India** companies and **Zerodha Rainmatter**.
+2. **`New < 48h` & Hiring Velocity Tracking (`data/history.json`):** Highlights newly added roles (`NEW`) and startups ramping up headcount (`Hiring Spike`) so candidates apply first instead of chasing months-old postings.
+3. **Pitch Shows & Seed Cohorts Directory:** Dedicated filters for **Shark Tank India**, **WTFund (≤25 Founders)**, **Bharat Ke Super Founders**, **Pitch To Get Rich**, **Zerodha Rainmatter**, and **YC India**.
+4. **Funding Patterns & Pre-ATS Role Predictor (`Entrackr`, `Inc42`, `YourStory`):** Aggregates live sector capital waves, **Pre-ATS 2–6 week cold-pitch windows**, predicted upcoming roles, `IPO / ESOP Liquidity` tracks, and `Layoff / Caution` risk alerts.
+5. **INR CTC In-Hand & Indian ESOP Trap Auditor (`index.html` Tab 4):** Exposes **`10/20/30/40` backloaded vesting cliffs**, **90-day post-exit exercise lock-ins**, and true monthly cash take-home.
+6. **Soft-404 Cleaned (`link_checker.py`):** Catches blank Keka shells (`TenantNotFound.html`), dead Freshteam domains, and Zoho error pages that return false HTTP 200s.
+
+---
+
+## How to Use (4-Step Playbook)
+1. **Morning Filter (Tab 1):** Click **`New < 48h`**, **`Seed & Series A Only`**, **`Founding Builders (≤15)`**, or **`Shark Tank & D2C Ops`** to eliminate 1,000+ employee scaleup spam.
+2. **Spot Capital Waves Early (Tab 3):** Open **Funding Patterns & Role Predictor** (`?tab=news`) to see which sectors are raising (`Aero / EV`, `Fintech`, `D2C Retail`), what roles open next, and what PoC project to build before JDs go live.
+3. **Send Proof-of-Work Cold Pitches (Tab 3 → Tab 5):** Click **`Prep & Pitch ↗`** or **`Find Founders ↗`** to auto-draft a founder pitch tailored to that round, or pick an **`OSS PR Backdoor`** startup to land a GitHub PR first.
+4. **Audit Before Signing (Tab 4):** Plug fixed base, variable, and 4-year ESOPs into the **ESOP Trap Auditor** (`?tab=esop`) to verify Year-1 liquidity and exercise traps.
 
 ---
 

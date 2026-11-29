@@ -9,6 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -615,6 +616,91 @@ def fetch_india_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetc
     return articles[:50]
 
 
+def compute_funding_patterns(funding_news: list[dict[str, Any]], startups: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate live Indian funding signals into sector patterns & proactive candidate playbooks."""
+    deals = [n for n in funding_news if n.get("event_type") != "Weekly Digest"]
+    event_counts = dict(Counter(n.get("event_type") or "Funding Round" for n in deals))
+    sector_groups: dict[str, list[dict[str, Any]]] = {}
+    for n in deals:
+        sec = n.get("sector") or "Indian Tech Startup"
+        sector_groups.setdefault(sec, []).append(n)
+
+    sector_patterns: list[dict[str, Any]] = []
+    for sec, items in sorted(sector_groups.items(), key=lambda kv: len(kv[1]), reverse=True):
+        roles: list[str] = []
+        companies: list[str] = []
+        amounts: list[str] = []
+        for it in items:
+            for r in it.get("predicted_roles") or []:
+                if r not in roles:
+                    roles.append(r)
+            if it.get("company_hint") and it["company_hint"] not in companies:
+                companies.append(it["company_hint"])
+            if it.get("amount_label") and it["amount_label"] not in amounts:
+                amounts.append(it["amount_label"])
+        sector_patterns.append(
+            {
+                "sector": sec,
+                "signal_count": len(items),
+                "companies": companies[:5],
+                "amounts": amounts[:4],
+                "top_roles": roles[:4],
+                "prep_focus": items[0].get("prep_focus") or "",
+            }
+        )
+
+    pre_ats_cnt = sum(1 for n in deals if n.get("company_hint") and "Pre-ATS" in str(n.get("ats_status") or ""))
+    ipo_cnt = sum(1 for n in deals if n.get("event_type") in ("IPO / Public Track", "ESOP Buyback"))
+    caution_cnt = sum(1 for n in deals if n.get("event_type") == "Layoff / Caution")
+    seed_cnt = sum(1 for n in deals if "seed" in str(n.get("round_stage") or "").lower() or "cr" in str(n.get("amount_label") or "").lower())
+
+    insights: list[dict[str, str]] = []
+    if sector_patterns:
+        top = sector_patterns[0]
+        insights.append(
+            {
+                "title": f"Top Signal Wave: {top['sector']} ({top['signal_count']} recent stories)",
+                "tag": "Sector Trend",
+                "tone": "green",
+                "detail": f"Expected next demand: {', '.join(top['top_roles'][:3])}. Prep angle: {top['prep_focus']}",
+            }
+        )
+    insights.append(
+        {
+            "title": f"Pre-ATS Cold-Pitch Window: {pre_ats_cnt} Newly Active Startups",
+            "tag": "Early Mover",
+            "tone": "saffron",
+            "detail": f"Including {seed_cnt} Rupee/Seed stage signals — founders typically take 2–6 weeks before publishing ATS roles. Pitch directly in Week 1.",
+        }
+    )
+    insights.append(
+        {
+            "title": f"Liquidity & Risk Split: {ipo_cnt} IPO/Buyback vs {caution_cnt} Caution Alerts",
+            "tag": "Risk Radar",
+            "tone": "found" if ipo_cnt >= caution_cnt else "red",
+            "detail": "Pre-IPO conversions drive Finance, Legal, SOC2 Security & Staff Infra hiring with cleaner ESOP liquidity; always verify runway on caution-flagged cos.",
+        }
+    )
+    insights.append(
+        {
+            "title": f"Tracked Cohort Pipeline: {len(startups)} Startups Mapped",
+            "tag": "Ecosystem Map",
+            "tone": "ai",
+            "detail": "Cross-reference Pitch Shows (Shark Tank, WTFund, BKSF, PTGR), Zerodha Rainmatter & YC India with fresh funding news before competing on Naukri.",
+        }
+    )
+
+    return {
+        "total_signals": len(deals),
+        "pre_ats_window_count": pre_ats_cnt,
+        "ipo_liquidity_count": ipo_cnt,
+        "caution_count": caution_cnt,
+        "event_counts": event_counts,
+        "sector_patterns": sector_patterns[:6],
+        "insights": insights,
+    }
+
+
 def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_text: Any = _fetch_text) -> dict[str, Any]:
     cfg = json.loads(sources_path.read_text(encoding="utf-8"))
     jobs: list[dict[str, str]] = []
@@ -782,4 +868,12 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
         seen_orgs.add(key)
         merged_dir.append(d)
 
-    return {"startups": merged_dir, "jobs": dedup_jobs, "funding_news": funding_news, "warnings": warnings}
+    funding_patterns = compute_funding_patterns(funding_news, merged_dir)
+
+    return {
+        "startups": merged_dir,
+        "jobs": dedup_jobs,
+        "funding_news": funding_news,
+        "funding_patterns": funding_patterns,
+        "warnings": warnings,
+    }
