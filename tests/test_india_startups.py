@@ -21,6 +21,7 @@ class TestIndiaStartupsHub(unittest.TestCase):
         self.assertEqual(sync_india_startups.classify_role_track("Platform Partnerships Lead"), "GTM & Growth")
         self.assertEqual(sync_india_startups.classify_role_track("Senior Product Manager"), "Product Management")
         self.assertEqual(sync_india_startups.classify_role_track("Founding Designer"), "Design & UX")
+        self.assertEqual(sync_india_startups.classify_role_track("Associate - Marketplace"), "D2C & Marketplace Ops")
 
         self.assertTrue(sync_india_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "10"}))
         self.assertFalse(sync_india_startups.is_effective_founding({"Role Track": "Operations & People", "Team Size": "4"}))
@@ -92,6 +93,42 @@ class TestIndiaStartupsHub(unittest.TestCase):
             self.assertEqual(added["Ecosystem"], "Shark Tank India")
             with self.assertRaises(ValueError):
                 issue_ingest.ingest_india_startup("### Startup Name\nSnitch\n\n### Official Careers Link (https://...)\nhttps://www.snitch.co.in\n", csv_path=csv_p)
+
+    def test_keka_rainmatter_and_soft_404_detection(self) -> None:
+        uuid_str = "56f06660-8d37-405d-b0f3-a207e65b2e00"
+
+        def fake_keka_text(url: str) -> str:
+            if "snitch.keka.com" in url:
+                return f"<script>fetch('/ats/documents/{uuid_str}/careerportal/abc.html')</script>"
+            if "rainmatter" in url:
+                return '<a href="https://fold.money/">Fold</a><a href="https://twitter.com/zerodha">X</a>'
+            return "<html>TenantNotFound</html>"
+
+        def fake_keka_json(url: str):
+            if uuid_str in url:
+                return [{"id": 96773, "title": "Associate - Marketplace", "jobLocations": [{"city": "Bengaluru"}], "publishedOn": "2026-11-28", "excerpt": "₹12 - 18 LPA"}]
+            return []
+
+        snitch_jobs = sync_india_startups.fetch_keka_india(
+            {"slug": "snitch", "organization": "Snitch", "ecosystem": "Shark Tank India", "city": "Bengaluru"},
+            fetch_json=fake_keka_json,
+            fetch_text=fake_keka_text,
+        )
+        self.assertEqual(len(snitch_jobs), 1)
+        self.assertEqual(snitch_jobs[0]["Source"], "Keka")
+        self.assertEqual(snitch_jobs[0]["Role Track"], "D2C & Marketplace Ops")
+        self.assertEqual(snitch_jobs[0]["Application Link"], "https://snitch.keka.com/careers/jobdetails/96773")
+        self.assertEqual(sync_india_startups.fetch_keka_india({"slug": "fake", "organization": "Fake"}, fetch_json=fake_keka_json, fetch_text=fake_keka_text), [])
+
+        rm = sync_india_startups.fetch_rainmatter_portfolio({"enabled": True, "portfolio_url": "https://rainmatter.com/portfolio/"}, fetch_text=fake_keka_text)
+        self.assertEqual(len(rm), 1)
+        self.assertEqual(rm[0]["Company"], "Fold")
+        self.assertEqual(rm[0]["Ecosystem"], "Zerodha Rainmatter")
+
+        self.assertTrue(link_checker.detect_soft_404("https://x.keka.com/careers/Content/TenantNotFound.html", "<html></html>"))
+        self.assertTrue(link_checker.detect_soft_404("https://x.freshteam.com/jobs", '<div class="invalid-domain-wrapper"></div>'))
+        self.assertTrue(link_checker.detect_soft_404("https://x.zohorecruit.in/jobs/Careers", "<title>Page does not exist</title>"))
+        self.assertEqual(link_checker.detect_soft_404("https://snitch.keka.com/careers/", "fetch('/ats/documents/123/a.html')"), "")
 
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():

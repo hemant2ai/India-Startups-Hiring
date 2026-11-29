@@ -1,4 +1,4 @@
-"""Live India startups sync: Ashby, Greenhouse, Lever, YC India, Shark Tank Keka/Zoho & Funding RSS."""
+"""Live India startups sync: Ashby, Greenhouse, Lever, Keka, Rainmatter, YC India & Funding RSS."""
 
 from __future__ import annotations
 
@@ -22,7 +22,9 @@ _SAL_INR_RE = re.compile(r"(?:₹|INR|Rs\.?)\s*(\d{1,3}(?:\.\d+)?)\s*(?:-|–|to
 _FUNDING_RE = re.compile(r"\b(raises?|raised|secures?|secured|closes?|seed|series\s+[abc]|funding|shark tank|\$\d+(?:\.\d+)?[mb]|₹\s*\d+\s*Cr)\b", re.I)
 _COMPANY_HINT_RE = re.compile(r"^([A-Z][A-Za-z0-9.\- ]{1,32}?)\s+(?:raises?|secures?|closes?|lands?|nabs?|bags?)\b")
 _AMOUNT_RE = re.compile(r"([$€£]\s*\d+(?:\.\d+)?\s*(?:M|Mn|million|B|k)|₹\s*\d+(?:\.\d+)?\s*Cr)\b", re.I)
-_STAGE_RE = re.compile(r"\b(Pre-Seed|Seed|Series\s+[A-E]|Pre-Series\s+[A-C]|Shark Tank)\b", re.I)
+_STAGE_RE = re.compile(r"\b(Pre-Seed|Seed|Series\s+[A-E]|Pre-Series\s+[A-C]|Shark Tank|WTFund|Super Founders)\b", re.I)
+_KEKA_TENANT_RE = re.compile(r"/ats/documents/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/", re.I)
+_HTML_LINK_RE = re.compile(r'<a[^>]+href=["\'](https?://[^"\']+)["\'][^>]*>(.*?)</a>', re.S | re.I)
 
 _ENG_TRACKS = {"Founding Engineer", "AI / ML & Agents", "Systems & Infra", "Product & Full-Stack"}
 
@@ -55,7 +57,7 @@ def classify_size_tier(team_size: int | None) -> str:
 
 
 def classify_role_track(title: str) -> str:
-    """Strictly separate Ops/GTM/PM/Design from engineering Founding Builders."""
+    """Strictly separate Ops/D2C/GTM/PM/Design from engineering Founding Builders."""
     t = (title or "").lower()
     if any(
         k in t
@@ -68,8 +70,16 @@ def classify_role_track(title: str) -> str:
     if any(
         k in t
         for k in (
+            "marketplace", "supply chain", "warehouse", "procurement", "merchandising",
+            "inventory", "fulfillment", "logistics", "retail ops", "category", "catalog", "sourcing",
+        )
+    ):
+        return "D2C & Marketplace Ops"
+    if any(
+        k in t
+        for k in (
             "partnership", "gtm", "growth", "sales", "account executive", "bdr", "sdr",
-            "customer success", "solutions", "marketing", "devrel", "developer advocate", "brand", "category",
+            "customer success", "solutions", "marketing", "devrel", "developer advocate", "brand",
         )
     ):
         return "GTM & Growth"
@@ -134,7 +144,10 @@ def is_india_eligible(location: str, company_city: str, eco: str) -> bool:
     low = (location or "").lower()
     if any(k in low for k in ("india", "bengaluru", "bangalore", "delhi", "ncr", "gurugram", "gurgaon", "noida", "mumbai", "hyderabad", "pune", "chennai", "jaipur", "ahmedabad", "remote", "anywhere", "worldwide")):
         return True
-    return "yc india" in eco.lower() or "shark tank" in eco.lower() or company_city in ("Bengaluru", "Delhi NCR", "Mumbai", "Hyderabad", "Pune", "Chennai")
+    eco_low = eco.lower()
+    if any(k in eco_low for k in ("yc india", "shark tank", "wtfund", "super founders", "pitch to get rich", "rainmatter", "surge")):
+        return True
+    return company_city in ("Bengaluru", "Delhi NCR", "Mumbai", "Hyderabad", "Pune", "Chennai")
 
 
 def extract_comp_india(text: str, ashby_comp: Any = None) -> str:
@@ -285,6 +298,90 @@ def fetch_lever_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> l
     return out
 
 
+def fetch_keka_india(board: dict[str, Any], fetch_json: Any = _fetch_json, fetch_text: Any = _fetch_text) -> list[dict[str, str]]:
+    slug = str(board.get("slug") or "").strip()
+    if not slug:
+        return []
+    portal_html = fetch_text(f"https://{slug}.keka.com/careers/")
+    if "TenantNotFound" in portal_html:
+        return []
+    m = _KEKA_TENANT_RE.search(portal_html)
+    if not m:
+        return []
+    tenant_id = m.group(1)
+    data = fetch_json(f"https://{slug}.keka.com/careers/api/embedjobs/default/active/{tenant_id}")
+    out: list[dict[str, str]] = []
+    for job in (data if isinstance(data, list) else []):
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("title") or "")).strip()
+        jid = job.get("id")
+        if not title or not jid:
+            continue
+        link = f"https://{slug}.keka.com/careers/jobdetails/{jid}"
+        locs = job.get("jobLocations") or []
+        loc_parts = []
+        is_remote = False
+        for item in locs:
+            if isinstance(item, dict):
+                if item.get("isRemote"):
+                    is_remote = True
+                city_n = str(item.get("city") or item.get("name") or "").strip()
+                if city_n:
+                    loc_parts.append(city_n)
+            elif isinstance(item, str) and item.strip():
+                loc_parts.append(item.strip())
+        loc = ", ".join(dict.fromkeys(loc_parts)) or ("Remote, India" if is_remote else str(board.get("city") or "India"))
+        desc = f"{job.get('excerpt') or ''} {job.get('description') or ''}"
+        comp = extract_comp_india(desc)
+        sr = job.get("salaryRange")
+        if not comp and isinstance(sr, dict) and sr.get("min"):
+            lo, hi = sr.get("min"), sr.get("max") or sr.get("min")
+            comp = f"₹{lo}–{hi}" if hi != lo else f"₹{lo}"
+        mode = "Remote" if is_remote else (str(job.get("jobType") or "") if str(job.get("jobType") or "") in ("Hybrid", "Remote") else "")
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("publishedOn")), "Keka", comp, mode_override=mode))
+    return out
+
+
+def fetch_rainmatter_portfolio(cfg: dict[str, Any], fetch_text: Any = _fetch_text) -> list[dict[str, Any]]:
+    if not cfg.get("enabled", True):
+        return []
+    url = str(cfg.get("portfolio_url") or "https://rainmatter.com/portfolio/").strip()
+    raw = fetch_text(url)
+    skip_hosts = ("rainmatter.com", "zerodha.com", "twitter.com", "x.com", "linkedin.com", "youtube.com", "instagram.com", "facebook.com")
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for href, inner in _HTML_LINK_RE.findall(raw):
+        low_href = href.lower()
+        if any(h in low_href for h in skip_hosts):
+            continue
+        name = re.sub(r"\s+", " ", _strip_html(inner)).strip()
+        if not name or len(name) < 2 or len(name) > 48:
+            continue
+        key = name.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(
+            {
+                "Company": name,
+                "Ecosystem": "Zerodha Rainmatter",
+                "Batch / Round": "Rainmatter Portfolio",
+                "Stage": "Seed / Growth",
+                "VC Backers": "Zerodha Rainmatter",
+                "Team Size": "N/A",
+                "Size Tier": "Seed / Early",
+                "City Hub": "Bengaluru",
+                "Industry": "Fintech / Climate / Health",
+                "One-Liner": "Backed by Zerodha Rainmatter (long-term patient capital for Indian founders)",
+                "ATS Source": "Direct Careers",
+                "Website": href,
+                "Career Link": href,
+            }
+        )
+    return out
+
+
 def _domain_stem(website: str) -> str:
     try:
         host = urllib.parse.urlparse(website).netloc.lower().lstrip("www.")
@@ -427,9 +524,17 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
         * [("Greenhouse", fetch_greenhouse_india, b) for b in cfg.get("greenhouse_boards", [])],
         * [("Lever", fetch_lever_india, b) for b in cfg.get("lever_boards", [])],
     ]
-    for ats, _, b in board_specs:
+    keka_specs = [("Keka", fetch_keka_india, b) for b in cfg.get("keka_boards", [])]
+    for ats, _, b in [*board_specs, *keka_specs]:
         slug = b["slug"]
-        d_url = f"https://jobs.ashbyhq.com/{slug}" if ats == "Ashby" else (f"https://boards.greenhouse.io/{slug}" if ats == "Greenhouse" else f"https://jobs.lever.co/{slug}")
+        if ats == "Ashby":
+            d_url = f"https://jobs.ashbyhq.com/{slug}"
+        elif ats == "Greenhouse":
+            d_url = f"https://boards.greenhouse.io/{slug}"
+        elif ats == "Lever":
+            d_url = f"https://jobs.lever.co/{slug}"
+        else:
+            d_url = f"https://{slug}.keka.com/careers/"
         curated_dir.append(
             {
                 "Company": b["organization"],
@@ -440,7 +545,7 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
                 "Team Size": str(b.get("team_size") or "N/A"),
                 "Size Tier": classify_size_tier(b.get("team_size")),
                 "City Hub": b.get("city") or "Bengaluru",
-                "Industry": "AI / Fintech / SaaS",
+                "Industry": b.get("industry") or "AI / Fintech / SaaS",
                 "One-Liner": b.get("one_liner") or "",
                 "ATS Source": ats,
                 "Website": b.get("website") or "",
@@ -461,14 +566,16 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
                 "City Hub": cs.get("city") or "Delhi NCR",
                 "Industry": cs.get("industry") or "D2C / Tech",
                 "One-Liner": cs.get("one_liner") or "",
-                "ATS Source": "Keka / Zoho / Freshteam" if any(k in cs.get("career_url", "") for k in ("keka", "zohorecruit", "freshteam")) else "Direct Careers",
+                "ATS Source": "Direct Careers",
                 "Website": cs.get("website") or "",
                 "Career Link": cs.get("career_url") or cs.get("website") or "",
             }
         )
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         futs = {pool.submit(fn, b, fetch_json=fetch_json): f"{ats}:{b['slug']}" for ats, fn, b in board_specs}
+        for ats, fn, b in keka_specs:
+            futs[pool.submit(fn, b, fetch_json=fetch_json, fetch_text=fetch_text)] = f"{ats}:{b['slug']}"
         for fut, tag in futs.items():
             try:
                 jobs.extend(fut.result())
@@ -481,6 +588,12 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError) as exc:
         yc_dir = []
         warnings.append(f"yc_india: {exc}")
+
+    try:
+        rm_dir = fetch_rainmatter_portfolio(cfg.get("rainmatter") or {}, fetch_text=fetch_text)
+    except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+        rm_dir = []
+        warnings.append(f"rainmatter: {exc}")
 
     funding_news = fetch_india_funding_rss(cfg.get("funding_rss") or [], fetch_text=fetch_text)
 
@@ -503,7 +616,7 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
 
     seen_orgs: set[str] = set()
     merged_dir: list[dict[str, Any]] = []
-    for d in [*curated_dir, *yc_dir]:
+    for d in [*curated_dir, *yc_dir, *rm_dir]:
         key = d["Company"].strip().lower()
         if key in seen_orgs:
             continue

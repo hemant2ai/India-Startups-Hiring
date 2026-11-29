@@ -155,7 +155,7 @@ def update_readme(
 
     stats_md = (
         f"- **Last Auto-Sync:** `{payload['generated_at']}`\n"
-        f"- **Tracked Indian Startups:** `{len(startups)}` startups (**{ecos.get('Shark Tank India', 0)}** Shark Tank • **{ecos.get('YC India', 0)}** YC India • Peak XV / Accel / Lightspeed / Z47)\n"
+        f"- **Tracked Indian Startups:** `{len(startups)}` startups (**{payload['pitch_shows_count']}** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **{ecos.get('YC India', 0)}** YC India • **{payload['rainmatter_count']}** Rainmatter • Peak XV / Accel / Lightspeed)\n"
         f"- **Live Open Indian Roles:** `{len(jobs)}` active roles (**{payload['founding_count']}** Founding Builders ≤15/Title)\n"
         f"- **Top Hubs:** " + ", ".join(f"{k} (`{v}`)" for k, v in cities.most_common(5)) + "\n"
         f"- **Top Role Tracks:** " + ", ".join(f"{k} (`{v}`)" for k, v in tracks.most_common(5))
@@ -245,6 +245,12 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
         "founding_count": sum(1 for j in enriched_jobs if j["is_founding_builder"]),
         "salary_disclosed_count": sum(1 for j in enriched_jobs if j["salary_disclosed"]),
         "shark_tank_count": sum(1 for s in startups if s.get("Ecosystem") == "Shark Tank India"),
+        "pitch_shows_count": sum(
+            1
+            for s in startups
+            if s.get("Ecosystem") in ("Shark Tank India", "WTFund (≤25)", "Bharat Ke Super Founders", "Pitch To Get Rich")
+        ),
+        "rainmatter_count": sum(1 for s in startups if s.get("Ecosystem") == "Zerodha Rainmatter"),
         "yc_india_count": sum(1 for s in startups if "YC" in str(s.get("Ecosystem", ""))),
         "city_counts": dict(Counter(j.get("City Hub", "") for j in jobs)),
         "track_counts": dict(Counter(j.get("Role Track", "") for j in jobs)),

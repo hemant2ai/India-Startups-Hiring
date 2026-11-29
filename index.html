@@ -120,8 +120,8 @@
 <div class="container">
   <header>
     <div>
-      <h1>India Startups Hiring — Seed, Series A, YC &amp; Shark Tank</h1>
-      <p class="subtitle">Auto-updated Indian startups radar across <strong>Peak XV Surge</strong>, <strong>Accel</strong>, <strong>Lightspeed</strong>, <strong>YC India (55+ startups)</strong> &amp; <strong>Shark Tank India</strong> companies across Bengaluru, Delhi NCR, Mumbai, Hyderabad, Pune &amp; Remote India.</p>
+      <h1>India Startups Hiring — Seed, Series A, Shows &amp; VCs</h1>
+      <p class="subtitle">Auto-updated Indian startups radar across <strong>Peak XV Surge</strong>, <strong>Zerodha Rainmatter</strong>, <strong>Accel</strong>, <strong>YC India</strong>, <strong>Shark Tank India</strong>, <strong>WTFund (≤25)</strong>, <strong>Bharat Ke Super Founders</strong> &amp; <strong>Pitch To Get Rich</strong>.</p>
     </div>
     <div class="header-actions">
       <button class="btn" id="btn-share-link">Share Filter Link</button>
@@ -138,14 +138,14 @@
     <div class="kpi-card"><div class="kpi-label">Tracked Indian Startups</div><div class="kpi-value" id="kpi-startups">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Seed / Series A Roles (≤100)</div><div class="kpi-value" style="color:var(--accent)" id="kpi-seed">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Founding Builders (≤15 / Title)</div><div class="kpi-value" style="color:var(--purple)" id="kpi-founding">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Shark Tank India Cos.</div><div class="kpi-value" style="color:var(--saffron)" id="kpi-shark">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Pitch Shows (Shark Tank / WTFund / BKSF / PTGR)</div><div class="kpi-value" style="color:var(--saffron)" id="kpi-shark">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Total Live Roles (Incl. Unicorns)</div><div class="kpi-value" style="color:var(--green)" id="kpi-jobs">—</div></div>
     <div class="kpi-card"><div class="kpi-label">My Pipeline (Saved / Active)</div><div class="kpi-value" id="kpi-tracker">0 / 0</div></div>
   </section>
 
   <nav class="tabs">
     <button class="tab-btn active" data-tab="jobs">Live India Startup Roles</button>
-    <button class="tab-btn" data-tab="startups">Startups Directory (Shark Tank + YC India)</button>
+    <button class="tab-btn" data-tab="startups">Startups Directory (Shows, Rainmatter &amp; YC)</button>
     <button class="tab-btn" data-tab="news">Indian Funding News (Entrackr / Inc42 / YourStory)</button>
     <button class="tab-btn" data-tab="esop">INR CTC In-Hand &amp; Indian ESOP Trap Auditor</button>
     <button class="tab-btn" data-tab="outreach">Founder Outreach &amp; Pipeline Backup</button>
@@ -162,17 +162,19 @@
       <button class="chip" data-chip="hydmum">Mumbai / Pune / Hyd</button>
       <button class="chip" data-chip="remote">Remote India</button>
       <button class="chip" data-chip="yc">YC India</button>
+      <button class="chip" data-chip="d2c">Shark Tank &amp; D2C Ops</button>
       <button class="chip" data-chip="vc">Peak XV / Accel / Lightspeed</button>
       <button class="chip" data-chip="ai">AI / ML &amp; Agents</button>
       <button class="chip" data-chip="oss">OSS PR Backdoor</button>
     </div>
 
     <div class="controls">
-      <input type="search" id="f-search" placeholder="Search Sarvam, Composio, FamPay, CRED, Groww, SDE, AI..." />
+      <input type="search" id="f-search" placeholder="Search Snitch, Plane, Sarvam, Composio, TrueFoundry, SDE, Marketplace..." />
       <select id="f-city"><option value="">All Indian Cities</option></select>
       <select id="f-track"><option value="">All Role Tracks</option></select>
       <select id="f-eco">
         <option value="">All Investors / Ecosystems</option>
+        <option value="Shark Tank">Shark Tank India</option>
         <option value="YC">YC India</option>
         <option value="Peak XV">Peak XV / Surge</option>
         <option value="Accel">Accel</option>
@@ -227,23 +229,22 @@
     </div>
   </section>
 
-  <!-- TAB 2: DIRECTORY (INCLUDING SHARK TANK INDIA) -->
+  <!-- TAB 2: DIRECTORY (SHOWS, RAINMATTER, YC INDIA & VCs) -->
   <section id="tab-startups" class="panel">
     <div class="chips" id="dir-chips">
       <button class="chip active" data-eco="">All Tracked Startups</button>
-      <button class="chip" data-eco="Shark Tank India">Shark Tank India &amp; Judge Cos.</button>
-      <button class="chip" data-eco="YC India">YC India Alumni &amp; New Batches</button>
-      <button class="chip" data-eco="VC">Peak XV / Accel / Z47 / Lightspeed</button>
+      <button class="chip" data-eco="Shark Tank India">Shark Tank India</button>
+      <button class="chip" data-eco="WTFund (≤25)">WTFund (≤25 Founders)</button>
+      <button class="chip" data-eco="Bharat Ke Super Founders">Bharat Ke Super Founders</button>
+      <button class="chip" data-eco="Pitch To Get Rich">Pitch To Get Rich</button>
+      <button class="chip" data-eco="Zerodha Rainmatter">Zerodha Rainmatter</button>
+      <button class="chip" data-eco="YC India">YC India</button>
+      <button class="chip" data-eco="VC">Peak XV / Accel / VCs</button>
     </div>
     <div class="controls" style="grid-template-columns:2fr 1fr 1fr">
-      <input type="search" id="s-search" placeholder="Search Lenskart, STAGE, SUGAR, CarDekho, Sarvam, Atomicwork, Rocketlane..." />
+      <input type="search" id="s-search" placeholder="Search Snitch, WTFund, Aloe Ecell, Rainmatter, Fold, Sarvam, Plane..." />
       <select id="s-city">
         <option value="">All Cities</option>
-        <option value="Bengaluru">Bengaluru</option>
-        <option value="Delhi NCR">Delhi NCR / Gurugram</option>
-        <option value="Mumbai">Mumbai</option>
-        <option value="Pune">Pune</option>
-        <option value="Chennai">Chennai</option>
       </select>
       <select id="s-open">
         <option value="">All Career Portals</option>
@@ -445,6 +446,7 @@ function applyJobFilters() {
     if (activeChip === "remote" && j["Work Mode"] !== "Remote") return false;
     if (activeChip === "founding" && !j.is_founding_builder && j["Role Track"] !== "Founding Engineer") return false;
     if (activeChip === "yc" && !`${j.Ecosystem} ${j["VC Backers"]}`.toLowerCase().includes("yc")) return false;
+    if (activeChip === "d2c" && !`${j.Ecosystem} ${j["Role Track"]}`.toLowerCase().includes("shark") && j["Role Track"] !== "D2C & Marketplace Ops") return false;
     if (activeChip === "vc" && !/(peak xv|accel|lightspeed|elevation|matrix|blume|tiger)/i.test(j["VC Backers"])) return false;
     if (activeChip === "ai" && j["Role Track"] !== "AI / ML & Agents") return false;
     if (activeChip === "oss" && !(j["OSS Repo"] || "").trim()) return false;
@@ -508,31 +510,33 @@ function applyStartupFilters() {
   const q = document.getElementById("s-search").value.trim().toLowerCase();
   const city = document.getElementById("s-city").value;
   const open = document.getElementById("s-open").value;
+  const showCohorts = ["Shark Tank India", "WTFund (≤25)", "Bharat Ke Super Founders", "Pitch To Get Rich", "Zerodha Rainmatter"];
   filteredStartups = (hub.startups || []).filter(s => {
-    if (dirEco === "Shark Tank India" && s.Ecosystem !== "Shark Tank India") return false;
-    if (dirEco === "YC India" && s.Ecosystem !== "YC India") return false;
-    if (dirEco === "VC" && ["Shark Tank India","YC India"].includes(s.Ecosystem)) return false;
+    if (dirEco === "VC" && [...showCohorts, "YC India", "Scaleup / YC Alumni"].includes(s.Ecosystem)) return false;
+    else if (dirEco && dirEco !== "VC" && s.Ecosystem !== dirEco) return false;
     if (city && s["City Hub"] !== city) return false;
     if (open === "live" && Number(s["Open Roles"] || 0) <= 0) return false;
-    if (q && !`${s.Company} ${s.Ecosystem} ${s["VC Backers"]} ${s["One-Liner"]} ${s["City Hub"]}`.toLowerCase().includes(q)) return false;
+    if (q && !`${s.Company} ${s.Ecosystem} ${s["VC Backers"]} ${s["One-Liner"]} ${s["City Hub"]} ${s["Batch / Round"]}`.toLowerCase().includes(q)) return false;
     return true;
   });
   sPage = 1; renderStartups();
 }
 
 function renderStartups() {
-  document.getElementById("s-count").textContent = `Showing ${filteredStartups.length} tracked Indian startups (including Shark Tank India & YC India)`;
+  document.getElementById("s-count").textContent = `Showing ${filteredStartups.length} tracked Indian startups (Shows, Rainmatter, YC India & VCs)`;
   const totalP = Math.max(1, Math.ceil(filteredStartups.length / PAGE_SIZE));
   if (sPage > totalP) sPage = totalP;
   const rows = filteredStartups.slice((sPage - 1) * PAGE_SIZE, sPage * PAGE_SIZE);
 
   document.getElementById("startups-tbody").innerHTML = rows.map(s => {
     const cnt = Number(s["Open Roles"] || 0);
-    const ecoCls = s.Ecosystem === "Shark Tank India" ? "p-shark" : (s.Ecosystem === "YC India" ? "p-green" : "p-ai");
+    const showList = ["Shark Tank India", "WTFund (≤25)", "Bharat Ke Super Founders", "Pitch To Get Rich"];
+    const ecoCls = showList.includes(s.Ecosystem) ? "p-shark" : (s.Ecosystem.includes("YC") || s.Ecosystem.includes("Rainmatter") ? "p-green" : "p-ai");
+    const linkBadge = s.link_status === "broken" ? ` <span class="pill p-red">Dead Link</span>` : "";
     return `
       <tr>
         <td><strong>${esc(s.Company)}</strong><span class="small-sub">${esc(s.Industry)}</span></td>
-        <td><span class="pill ${ecoCls}">${esc(s.Ecosystem)}</span></td>
+        <td><span class="pill ${ecoCls}">${esc(s.Ecosystem)}</span>${linkBadge}</td>
         <td><strong>${esc(s["Batch / Round"])}</strong><span class="small-sub">${esc(s.Stage)}</span></td>
         <td>${esc(s["VC Backers"])}</td>
         <td><strong>${esc(s["City Hub"])}</strong><span class="small-sub">Team: ${esc(s["Team Size"])}</span></td>
@@ -667,7 +671,7 @@ fetch("data/india_startups_hub.json")
     document.getElementById("kpi-startups").textContent = d.total_startups || 0;
     document.getElementById("kpi-seed").textContent = d.seed_jobs_count || 0;
     document.getElementById("kpi-founding").textContent = d.founding_count || 0;
-    document.getElementById("kpi-shark").textContent = d.shark_tank_count || 0;
+    document.getElementById("kpi-shark").textContent = d.pitch_shows_count || d.shark_tank_count || 0;
     document.getElementById("kpi-jobs").textContent = d.total_jobs || 0;
     document.getElementById("last-updated").textContent = `Synced ${(d.generated_at || "").slice(0, 10)}`;
     if (d.link_health?.total_urls) {
@@ -676,10 +680,12 @@ fetch("data/india_startups_hub.json")
     }
     const citySel = document.getElementById("f-city");
     Object.keys(d.city_counts || {}).sort().forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = `${c} (${d.city_counts[c]})`; citySel.appendChild(o); });
+    const sCitySel = document.getElementById("s-city");
+    [...new Set((d.startups || []).map(s => s["City Hub"]).filter(Boolean))].sort().forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; sCitySel.appendChild(o); });
     const trkSel = document.getElementById("f-track");
     Object.keys(d.track_counts || {}).sort().forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = `${t} (${d.track_counts[t]})`; trkSel.appendChild(o); });
     const outSel = document.getElementById("out-startup");
-    (d.startups || []).slice(0, 50).forEach((s, idx) => { const o = document.createElement("option"); o.value = idx; o.textContent = `${s.Company} (${s.Ecosystem} • ${s["City Hub"]})`; outSel.appendChild(o); });
+    (d.startups || []).forEach((s, idx) => { const o = document.createElement("option"); o.value = idx; o.textContent = `${s.Company} (${s.Ecosystem} • ${s["City Hub"]})`; outSel.appendChild(o); });
 
     document.getElementById("news-list").innerHTML = (d.funding_news || []).map(n => `
       <div style="padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px">
