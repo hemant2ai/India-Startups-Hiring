@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-11-30T05:45:45Z`
+- **Last Auto-Sync:** `2026-11-30T18:05:22Z`
 - **Tracked Indian Startups:** `141` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **45** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `400` active roles (**7** New < 48h • **9** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`305`), Delhi NCR (`34`), US / Global Hub (`33`), Mumbai (`12`), Remote India (`9`)
-- **Top Role Tracks:** Generalist / Ops (`119`), GTM & Growth (`89`), Systems & Infra (`56`), Operations & People (`44`), Product Management (`25`)
+- **Live Open Indian Roles:** `398` active roles (**17** New < 48h • **9** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`301`), Delhi NCR (`35`), US / Global Hub (`33`), Mumbai (`14`), Remote India (`8`)
+- **Top Role Tracks:** Generalist / Ops (`119`), GTM & Growth (`92`), Systems & Infra (`54`), Operations & People (`43`), Product Management (`25`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -78,6 +78,12 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Cardboard** | Senior Applied ML Engineer, Evals & Data | Bengaluru (Onsite) | `AI / ML & Agents` | YC India (Y Combinator) | 8 | [Apply](https://jobs.ashbyhq.com/cardboard/2aa3c489-f09e-4b92-b338-67dc86feec7d) |
 | **Cardboard** | Backend Engineer | Bengaluru (Onsite) | `Systems & Infra` | YC India (Y Combinator) | 8 | [Apply](https://jobs.ashbyhq.com/cardboard/71a37ec3-d1df-4769-b018-a1c8f986bc1f) |
 | **Cardboard** | Founding Design Engineer | Bengaluru (Onsite) | `Founding Engineer` | YC India (Y Combinator) | 8 | [Apply](https://jobs.ashbyhq.com/cardboard/8ef0724c-e8f8-48ca-9f11-e21096b7474c) |
+| **Sarvam AI** | Client Representative - BFSI | Mumbai (Onsite) | `Generalist / Ops` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/a3c04966-50c2-4893-b3ab-f87bf4266438) |
+| **Sarvam AI** | Product Marketing Manager (Health & Education) | Bengaluru (Onsite) | `GTM & Growth` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/1226ba7f-50ec-4eb9-914e-dc034af52070) |
+| **Bureau** | Sales Lead (NBFC) | Mumbai (Onsite) | `GTM & Growth` | VC / Fintech (Sorenson / Quona / Blume) | 95 | [Apply](https://jobs.ashbyhq.com/bureau/fbb139a4-6cf1-42d9-99d6-1efafedebefd) |
+| **Bureau** | Sales Support Executive | Mumbai (Onsite) | `GTM & Growth` | VC / Fintech (Sorenson / Quona / Blume) | 95 | [Apply](https://jobs.ashbyhq.com/bureau/a0a110d0-efce-4058-908a-f02b3e24f8a9) |
+| **TartanHQ** | Digital Marketing Manager | Delhi NCR (Onsite) | `GTM & Growth` | VC / Fintech (500 Global / InfoEdge) | 45 | [Apply](https://tartanhq.keka.com/careers/jobdetails/98486) |
+| **TartanHQ** | Enterprise Sales Manager | Delhi NCR (Onsite) | `GTM & Growth` | VC / Fintech (500 Global / InfoEdge) | 45 | [Apply](https://tartanhq.keka.com/careers/jobdetails/98484) |
 | **SigNoz** | Product Manager, Open Source Growth | Bengaluru (Remote) | `GTM & Growth` | YC India (Y Combinator / Nexus) | 45 | [Apply](https://jobs.ashbyhq.com/SigNoz/aa9c8222-2660-4318-9940-d0b9823d8d91) |
 | **SigNoz** | Growth Engineer, Open Source | Bengaluru (Onsite) | `GTM & Growth` | YC India (Y Combinator / Nexus) | 45 | [Apply](https://jobs.ashbyhq.com/SigNoz/19c0a105-ac7d-445c-bc31-0af3294c694d) |
 | **Bolna AI** | Senior Product Engineer, Backend | Bengaluru (Onsite) | `Systems & Infra` | YC India (Y Combinator) | 21 | [Apply](https://jobs.ashbyhq.com/bolna/a95b26d8-00d6-496f-a9b3-290d09273de7) |
@@ -85,7 +91,6 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Bolna AI** | Product Engineer, Voice AI | Bengaluru (Onsite) | `Product & Full-Stack` | YC India (Y Combinator) | 21 | [Apply](https://jobs.ashbyhq.com/bolna/dae9d4f0-fcef-478d-a774-86e80eb437ac) |
 | **Plane** | Product Marketing Manager | Hyderabad (Onsite) | `GTM & Growth` | Peak XV Surge (Peak XV Surge / OSS) | 75 | [Apply](https://jobs.ashbyhq.com/plane/87708d0c-0494-4c11-bbc9-b0cf277457c4) |
 | **SigNoz** | Product Marketing Manager | Bengaluru (Onsite) | `GTM & Growth` | YC India (Y Combinator / Nexus) | 45 | [Apply](https://jobs.ashbyhq.com/SigNoz/fb49f781-4538-45f2-9dde-b9f6c63e6f52) |
-| **FamPay** | Backend Engineering Intern | Bengaluru (Onsite) | `Systems & Infra` | YC India (Y Combinator / Peak XV / Elevation) | 85 | [Apply](https://jobs.lever.co/fampay/cf014ef0-218a-4041-a238-ff91c7b9a5bc) |
 | **TartanHQ** | Digital Marketing Manager | Delhi NCR (Onsite) | `GTM & Growth` | VC / Fintech (500 Global / InfoEdge) | 45 | [Apply](https://tartanhq.keka.com/careers/jobdetails/98111) |
 | **TartanHQ** | Motion Graphic Designer | Delhi NCR (Onsite) | `Design & UX` | VC / Fintech (500 Global / InfoEdge) | 45 | [Apply](https://tartanhq.keka.com/careers/jobdetails/98108) |
 | **Bolna AI** | IT & Compliance  Operations | Bengaluru (Onsite) | `Operations & People` | YC India (Y Combinator) | 21 | [Apply](https://jobs.ashbyhq.com/bolna/2ceb7349-ccd0-46b8-957c-03321846cf59) |
@@ -94,13 +99,8 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Sarvam AI** | Deployment Strategist I (DS-1) | Mumbai (Onsite) | `Generalist / Ops` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/9d8a0c6b-c391-46bf-960d-1b733f999863) |
 | **Sarvam AI** | Deployment Strategist II (DS-2) | Mumbai (Onsite) | `Generalist / Ops` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/0e02db36-768a-4d16-9a54-a8eee10eb2c1) |
 | **Plane** | Senior Content Marketer | Hyderabad (Onsite) | `Generalist / Ops` | Peak XV Surge (Peak XV Surge / OSS) | 75 | [Apply](https://jobs.ashbyhq.com/plane/3585f481-3dac-4a62-adaf-9d8641c9b740) |
-| **Sarvam AI** | Product Manager | Bengaluru (Onsite) | `Product Management` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/c4bb3b2c-7608-4d57-8761-650b4222ac13) |
-| **Bureau** | Customer Success Manager | Mumbai (Onsite) | `GTM & Growth` | VC / Fintech (Sorenson / Quona / Blume) | 95 | [Apply](https://jobs.ashbyhq.com/bureau/8cfe9f9d-a037-417b-a1a0-1092faffad9f) |
-| **Bureau** | Customer Success Manager | Bengaluru (Onsite) | `GTM & Growth` | VC / Fintech (Sorenson / Quona / Blume) | 95 | [Apply](https://jobs.ashbyhq.com/bureau/10ffcd88-373c-43c9-a726-d064fc426360) |
-| **Rivia.AI** | Marketing Lead | Bengaluru (Onsite) | `GTM & Growth` | YC India (Y Combinator India) | 5 | [Apply](https://jobs.ashbyhq.com/rivia/a6feb488-fd61-4528-8aad-6a8b55fc7ec4) |
-| **Composio** | Recruiting Coordinator | Bengaluru (Onsite) | `Operations & People` | VC / AI (Elevation / Lightspeed) | 28 | [Apply](https://jobs.ashbyhq.com/composio/d8a65f6f-9efa-484b-9c53-a338d9dced6a) |
 
-*Showing 30 of 400 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 398 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
