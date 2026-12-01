@@ -1,55 +1,48 @@
 {
-  "generated_at": "2026-11-30T18:05:22Z",
-  "as_of_date": "2026-11-30",
+  "generated_at": "2026-12-01T13:47:12Z",
+  "as_of_date": "2026-12-01",
   "total_startups": 141,
-  "total_jobs": 398,
-  "new_jobs_count": 17,
-  "hiring_spikes_count": 2,
+  "total_jobs": 402,
+  "new_jobs_count": 27,
+  "hiring_spikes_count": 1,
   "hiring_spikes": [
     {
-      "Company": "Sarvam AI",
-      "Ecosystem": "VC / AI",
-      "Open Roles": 37,
-      "delta": 2
-    },
-    {
-      "Company": "CRED",
-      "Ecosystem": "Scaleup / Fintech",
-      "Open Roles": 12,
-      "delta": 2
+      "Company": "Meesho",
+      "Ecosystem": "Scaleup / YC Alumni",
+      "Open Roles": 65,
+      "delta": 5
     }
   ],
-  "seed_jobs_count": 205,
+  "seed_jobs_count": 206,
   "founding_count": 9,
-  "salary_disclosed_count": 41,
+  "salary_disclosed_count": 42,
   "shark_tank_count": 15,
   "pitch_shows_count": 26,
   "rainmatter_count": 38,
   "yc_india_count": 54,
   "city_counts": {
-    "Bengaluru": 301,
-    "Mumbai": 14,
-    "Delhi NCR": 35,
+    "Bengaluru": 309,
+    "Mumbai": 13,
+    "Delhi NCR": 34,
     "Hyderabad": 5,
     "Remote India": 8,
-    "US / Global Hub": 33,
-    "Chennai": 1,
+    "US / Global Hub": 32,
     "Gujarat": 1
   },
   "track_counts": {
     "AI / ML & Agents": 23,
     "Product & Full-Stack": 19,
-    "Systems & Infra": 54,
+    "Systems & Infra": 55,
     "Founding Engineer": 1,
-    "Generalist / Ops": 119,
     "GTM & Growth": 92,
-    "Design & UX": 9,
-    "Operations & People": 43,
-    "Product Management": 25,
+    "Generalist / Ops": 120,
+    "Design & UX": 10,
+    "Operations & People": 45,
+    "Product Management": 24,
     "D2C & Marketplace Ops": 13
   },
   "link_health": {
-    "checked_at": "2026-11-30T18:05:22Z",
+    "checked_at": "2026-12-01T13:47:12Z",
     "total_urls": 88,
     "summary": {
       "ok": 82,
@@ -91,9 +84,9 @@
       "ATS Source": "Lever",
       "Website": "https://www.meesho.io",
       "Career Link": "https://jobs.lever.co/meesho",
-      "Open Roles": "60",
-      "link_status": "unreachable",
-      "hiring_delta": -3
+      "Open Roles": "65",
+      "link_status": "ok",
+      "hiring_delta": 5
     },
     {
       "Company": "Sarvam AI",
@@ -109,9 +102,9 @@
       "ATS Source": "Ashby",
       "Website": "https://www.sarvam.ai",
       "Career Link": "https://jobs.ashbyhq.com/sarvam",
-      "Open Roles": "37",
+      "Open Roles": "38",
       "link_status": "ok",
-      "hiring_delta": 2
+      "hiring_delta": 1
     },
     {
       "Company": "Plane",
@@ -147,24 +140,6 @@
       "Career Link": "https://jobs.ashbyhq.com/composio",
       "Open Roles": "29",
       "link_status": "ok",
-      "hiring_delta": -1
-    },
-    {
-      "Company": "Razorpay",
-      "Ecosystem": "Scaleup / Fintech",
-      "Batch / Round": "YC W15",
-      "Stage": "Unicorn / Scaleup",
-      "VC Backers": "YC / Peak XV / Tiger",
-      "Team Size": "2500",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "City Hub": "Bengaluru",
-      "Industry": "AI / Fintech / SaaS",
-      "One-Liner": "India's full-stack payments & neo-banking API infrastructure",
-      "ATS Source": "Greenhouse",
-      "Website": "https://razorpay.com/jobs/",
-      "Career Link": "https://boards.greenhouse.io/razorpaysoftwareprivatelimited",
-      "Open Roles": "22",
-      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -184,6 +159,24 @@
       "Open Roles": "21",
       "link_status": "ok",
       "hiring_delta": 0
+    },
+    {
+      "Company": "Razorpay",
+      "Ecosystem": "Scaleup / Fintech",
+      "Batch / Round": "YC W15",
+      "Stage": "Unicorn / Scaleup",
+      "VC Backers": "YC / Peak XV / Tiger",
+      "Team Size": "2500",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "City Hub": "Bengaluru",
+      "Industry": "AI / Fintech / SaaS",
+      "One-Liner": "India's full-stack payments & neo-banking API infrastructure",
+      "ATS Source": "Greenhouse",
+      "Website": "https://razorpay.com/jobs/",
+      "Career Link": "https://boards.greenhouse.io/razorpaysoftwareprivatelimited",
+      "Open Roles": "21",
+      "link_status": "ok",
+      "hiring_delta": -1
     },
     {
       "Company": "Slice",
@@ -217,7 +210,7 @@
       "ATS Source": "Ashby",
       "Website": "https://bureau.id",
       "Career Link": "https://jobs.ashbyhq.com/bureau",
-      "Open Roles": "18",
+      "Open Roles": "19",
       "link_status": "ok",
       "hiring_delta": 1
     },
@@ -273,7 +266,7 @@
       "Career Link": "https://jobs.lever.co/fampay",
       "Open Roles": "12",
       "link_status": "ok",
-      "hiring_delta": -1
+      "hiring_delta": 0
     },
     {
       "Company": "CRED",
@@ -290,8 +283,8 @@
       "Website": "https://cred.club",
       "Career Link": "https://jobs.lever.co/cred",
       "Open Roles": "12",
-      "link_status": "ok",
-      "hiring_delta": 2
+      "link_status": "unreachable",
+      "hiring_delta": 0
     },
     {
       "Company": "Rivia.AI",
@@ -366,24 +359,6 @@
       "hiring_delta": 0
     },
     {
-      "Company": "Fi Money",
-      "Ecosystem": "Scaleup / Fintech",
-      "Batch / Round": "Series C",
-      "Stage": "Series B/C",
-      "VC Backers": "Peak XV / Ribbit",
-      "Team Size": "220",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "City Hub": "Bengaluru",
-      "Industry": "AI / Fintech / SaaS",
-      "One-Liner": "Neo-banking & personal wealth app for salaried India",
-      "ATS Source": "Lever",
-      "Website": "https://fi.money",
-      "Career Link": "https://jobs.lever.co/fi",
-      "Open Roles": "8",
-      "link_status": "ok",
-      "hiring_delta": -1
-    },
-    {
       "Company": "Cardboard",
       "Ecosystem": "YC India",
       "Batch / Round": "YC W26",
@@ -402,6 +377,24 @@
       "hiring_delta": 0
     },
     {
+      "Company": "Fi Money",
+      "Ecosystem": "Scaleup / Fintech",
+      "Batch / Round": "Series C",
+      "Stage": "Series B/C",
+      "VC Backers": "Peak XV / Ribbit",
+      "Team Size": "220",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "City Hub": "Bengaluru",
+      "Industry": "AI / Fintech / SaaS",
+      "One-Liner": "Neo-banking & personal wealth app for salaried India",
+      "ATS Source": "Lever",
+      "Website": "https://fi.money",
+      "Career Link": "https://jobs.lever.co/fi",
+      "Open Roles": "7",
+      "link_status": "ok",
+      "hiring_delta": -1
+    },
+    {
       "Company": "TartanHQ",
       "Ecosystem": "VC / Fintech",
       "Batch / Round": "Seed ($4.5M)",
@@ -415,7 +408,7 @@
       "ATS Source": "Keka",
       "Website": "https://www.tartanhq.com",
       "Career Link": "https://tartanhq.keka.com/careers/",
-      "Open Roles": "5",
+      "Open Roles": "4",
       "link_status": "ok",
       "hiring_delta": -1
     },
@@ -2844,6 +2837,60 @@
     },
     {
       "Company": "Sarvam AI",
+      "Role/Title": "Agent Solutions Lead",
+      "Role Track": "GTM & Growth",
+      "Ecosystem": "VC / AI",
+      "Stage": "Series A",
+      "Batch / Round": "Series A ($41M)",
+      "VC Backers": "Peak XV / Lightspeed",
+      "Team Size": "65",
+      "Size Tier": "Series A/B (31–100)",
+      "Founding Signal": "Series A/B (31–100)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Est. ₹15–32 LPA + ESOPs",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://jobs.ashbyhq.com/sarvam/de6cc1ef-2adb-4629-b100-1a78cdf4e6ea",
+      "Source": "Ashby",
+      "is_founding_builder": false,
+      "is_seed_stage": true,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Bureau",
+      "Role/Title": "Lead",
+      "Role Track": "Generalist / Ops",
+      "Ecosystem": "VC / Fintech",
+      "Stage": "Series B",
+      "Batch / Round": "Series B",
+      "VC Backers": "Sorenson / Quona / Blume",
+      "Team Size": "95",
+      "Size Tier": "Series A/B (31–100)",
+      "Founding Signal": "Series A/B (31–100)",
+      "Salary / ESOPs": "ESOPs / Equity Listed",
+      "Stage Benchmark": "Est. ₹15–32 LPA + ESOPs",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Phillipines",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://jobs.ashbyhq.com/bureau/43aa2243-f8b5-4c0f-8d02-07b2b0e8bfea",
+      "Source": "Ashby",
+      "is_founding_builder": false,
+      "is_seed_stage": true,
+      "salary_disclosed": true,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Sarvam AI",
       "Role/Title": "Client Representative - BFSI",
       "Role Track": "Generalist / Ops",
       "Ecosystem": "VC / AI",
@@ -2867,7 +2914,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T18:05:22Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -2894,7 +2941,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T18:05:22Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -3195,33 +3242,6 @@
     },
     {
       "Company": "TartanHQ",
-      "Role/Title": "Digital Marketing Manager",
-      "Role Track": "GTM & Growth",
-      "Ecosystem": "VC / Fintech",
-      "Stage": "Seed / Pre-Series A",
-      "Batch / Round": "Seed ($4.5M)",
-      "VC Backers": "500 Global / InfoEdge",
-      "Team Size": "45",
-      "Size Tier": "Series A/B (31–100)",
-      "Founding Signal": "Series A/B (31–100)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Est. ₹15–32 LPA + ESOPs",
-      "OSS Repo": "",
-      "City Hub": "Delhi NCR",
-      "Location": "Gurugram",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-11-26",
-      "Application Link": "https://tartanhq.keka.com/careers/jobdetails/98111",
-      "Source": "Keka",
-      "is_founding_builder": false,
-      "is_seed_stage": true,
-      "salary_disclosed": false,
-      "first_seen": "2026-11-26T00:00:00Z",
-      "is_new_today": false,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "TartanHQ",
       "Role/Title": "Motion Graphic Designer",
       "Role Track": "Design & UX",
       "Ecosystem": "VC / Fintech",
@@ -3353,7 +3373,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-24T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -3380,7 +3400,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-24T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Plane",
@@ -3434,7 +3454,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-19T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -3650,7 +3670,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-13T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "TrueFoundry",
@@ -3731,7 +3751,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-11T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bolna AI",
@@ -4109,7 +4129,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-04T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bolna AI",
@@ -4217,7 +4237,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-03T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -4244,7 +4264,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-03T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bolna AI",
@@ -4460,7 +4480,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-29T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "FamPay",
@@ -4514,7 +4534,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-26T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "FamPay",
@@ -4568,7 +4588,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-23T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -4757,7 +4777,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-13T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "SigNoz",
@@ -4892,7 +4912,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-06T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -4919,7 +4939,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-06T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Plane",
@@ -5486,7 +5506,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-09-08T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Composio",
@@ -5621,7 +5641,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-25T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "SigNoz",
@@ -5702,7 +5722,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-19T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Plane",
@@ -6539,7 +6559,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-10T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -6566,7 +6586,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-10T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -6755,7 +6775,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-07-05T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bolna AI",
@@ -6917,7 +6937,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-06-29T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -6944,7 +6964,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-06-26T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "SigNoz",
@@ -7133,7 +7153,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-06-03T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Composio",
@@ -7241,7 +7261,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-05-21T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Composio",
@@ -7322,7 +7342,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-05-19T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7349,7 +7369,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-05-12T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Composio",
@@ -7403,7 +7423,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-05-07T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Composio",
@@ -7565,7 +7585,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7592,7 +7612,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7619,7 +7639,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7646,7 +7666,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7673,7 +7693,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7700,7 +7720,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7727,7 +7747,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7754,7 +7774,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Composio",
@@ -8136,6 +8156,60 @@
     },
     {
       "Company": "Razorpay",
+      "Role/Title": "Analyst, Financial Operations",
+      "Role Track": "Operations & People",
+      "Ecosystem": "Scaleup / Fintech",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "YC W15",
+      "VC Backers": "YC / Peak XV / Tiger",
+      "Team Size": "2500",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759115005",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Razorpay",
+      "Role/Title": "Manager, Key Accounts",
+      "Role Track": "Generalist / Ops",
+      "Ecosystem": "Scaleup / Fintech",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "YC W15",
+      "VC Backers": "YC / Peak XV / Tiger",
+      "Team Size": "2500",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759451005",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Razorpay",
       "Role/Title": "Senior Associate, New Initiatives Sales",
       "Role Track": "GTM & Growth",
       "Ecosystem": "Scaleup / Fintech",
@@ -8151,7 +8225,7 @@
       "City Hub": "Bengaluru",
       "Location": "Bengaluru",
       "Work Mode": "Onsite",
-      "Posted Date": "2026-11-30",
+      "Posted Date": "2026-12-01",
       "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4757682005",
       "Source": "Greenhouse",
       "is_founding_builder": false,
@@ -8160,6 +8234,114 @@
       "first_seen": "2026-11-30T18:05:22Z",
       "is_new_today": true,
       "is_hiring_spike": false
+    },
+    {
+      "Company": "Meesho",
+      "Role/Title": "Assistant Manager Finance – Logistics Intelligence",
+      "Role Track": "Operations & People",
+      "Ecosystem": "Scaleup / YC Alumni",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "YC S16",
+      "VC Backers": "Elevation / Peak XV / SoftBank",
+      "Team Size": "2000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bangalore, Karnataka",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://jobs.lever.co/meesho/c676855d-db95-4dc4-b832-009eee03b19a",
+      "Source": "Lever",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Meesho",
+      "Role/Title": "Cluster Head -Last Mile -Mumbai",
+      "Role Track": "Generalist / Ops",
+      "Ecosystem": "Scaleup / YC Alumni",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "YC S16",
+      "VC Backers": "Elevation / Peak XV / SoftBank",
+      "Team Size": "2000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Nagpur, Maharashtra",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://jobs.lever.co/meesho/a546643a-d392-43f2-9b29-db7adbedc318",
+      "Source": "Lever",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Meesho",
+      "Role/Title": "Manager- M&A",
+      "Role Track": "Generalist / Ops",
+      "Ecosystem": "Scaleup / YC Alumni",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "YC S16",
+      "VC Backers": "Elevation / Peak XV / SoftBank",
+      "Team Size": "2000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bangalore, Karnataka",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://jobs.lever.co/meesho/ad655bf5-ca64-456f-a7b5-7ce88216b32f",
+      "Source": "Lever",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Meesho",
+      "Role/Title": "Senior Visual Designer",
+      "Role Track": "Design & UX",
+      "Ecosystem": "Scaleup / YC Alumni",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "YC S16",
+      "VC Backers": "Elevation / Peak XV / SoftBank",
+      "Team Size": "2000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bangalore, Karnataka",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://jobs.lever.co/meesho/7c026d69-35b8-47f9-81c6-0c548cd0c962",
+      "Source": "Lever",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
     },
     {
       "Company": "Razorpay",
@@ -8267,7 +8449,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-27T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Slurrp Farm",
@@ -8935,33 +9117,6 @@
       "Location": "Bengaluru",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-25",
-      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4715389005",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-11-25T00:00:00Z",
-      "is_new_today": false,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Razorpay",
-      "Role/Title": "Product Manager II",
-      "Role Track": "Product Management",
-      "Ecosystem": "Scaleup / Fintech",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "YC W15",
-      "VC Backers": "YC / Peak XV / Tiger",
-      "Team Size": "2500",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
-      "Location": "Bengaluru",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-11-25",
       "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4751768005",
       "Source": "Greenhouse",
       "is_founding_builder": false,
@@ -9023,7 +9178,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T18:05:22Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Meesho",
@@ -9050,7 +9205,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-24T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9077,7 +9232,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-24T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9104,7 +9259,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-24T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -9212,7 +9367,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-23T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Razorpay",
@@ -9374,7 +9529,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Meesho",
@@ -9401,7 +9556,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9428,7 +9583,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9455,7 +9610,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9482,7 +9637,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9509,7 +9664,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9536,7 +9691,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9563,7 +9718,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9590,7 +9745,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Slurrp Farm",
@@ -9698,7 +9853,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-17T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Groww",
@@ -9779,7 +9934,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-16T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9806,7 +9961,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-13T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9833,7 +9988,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-13T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -9860,7 +10015,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-12T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Fi Money",
@@ -9995,7 +10150,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-06T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Observe.AI",
@@ -10076,7 +10231,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-05T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Fi Money",
@@ -10130,7 +10285,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-04T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -10157,7 +10312,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-04T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Slurrp Farm",
@@ -10211,7 +10366,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-03T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Observe.AI",
@@ -10265,7 +10420,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-02T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -10373,7 +10528,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-30T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Razorpay",
@@ -10593,33 +10748,6 @@
     },
     {
       "Company": "Razorpay",
-      "Role/Title": "Group Manager, Banking Alliance",
-      "Role Track": "Generalist / Ops",
-      "Ecosystem": "Scaleup / Fintech",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "YC W15",
-      "VC Backers": "YC / Peak XV / Tiger",
-      "Team Size": "2500",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Mumbai",
-      "Location": "Mumbai",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-10-19",
-      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4740737005",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-10-19T00:00:00Z",
-      "is_new_today": false,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Razorpay",
       "Role/Title": "Lead Database Administrator",
       "Role Track": "Operations & People",
       "Ecosystem": "Scaleup / Fintech",
@@ -10778,7 +10906,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-14T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -10805,7 +10933,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-14T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -10832,7 +10960,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-14T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Razorpay",
@@ -10862,33 +10990,6 @@
       "is_hiring_spike": false
     },
     {
-      "Company": "Fi Money",
-      "Role/Title": "Director of Product Design",
-      "Role Track": "Generalist / Ops",
-      "Ecosystem": "Scaleup / Fintech",
-      "Stage": "Series B/C",
-      "Batch / Round": "Series C",
-      "VC Backers": "Peak XV / Ribbit",
-      "Team Size": "220",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "US / Global Hub",
-      "Location": "New York, NY",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-10-13",
-      "Application Link": "https://jobs.lever.co/fi/edc1f23b-2292-47fd-8852-95e2b89817dd",
-      "Source": "Lever",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-10-13T00:00:00Z",
-      "is_new_today": false,
-      "is_hiring_spike": false
-    },
-    {
       "Company": "Groww",
       "Role/Title": "Finance Content Creator",
       "Role Track": "Operations & People",
@@ -10907,33 +11008,6 @@
       "Work Mode": "Onsite",
       "Posted Date": "2026-10-09",
       "Application Link": "https://job-boards.eu.greenhouse.io/groww/jobs/5000706101",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-10-09T00:00:00Z",
-      "is_new_today": false,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Razorpay",
-      "Role/Title": "Analyst, Banking Alliances",
-      "Role Track": "Generalist / Ops",
-      "Ecosystem": "Scaleup / Fintech",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "YC W15",
-      "VC Backers": "YC / Peak XV / Tiger",
-      "Team Size": "2500",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Chennai",
-      "Location": "Chennai",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-10-09",
-      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4741226005",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -11075,7 +11149,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-06T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -11102,7 +11176,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-05T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -11129,7 +11203,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-05T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Slurrp Farm",
@@ -11183,7 +11257,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-01T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Razorpay",
@@ -11264,7 +11338,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-09-25T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "CRED",
@@ -11291,7 +11365,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T05:45:45Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Meesho",
@@ -11318,7 +11392,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-09-23T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -11345,7 +11419,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-09-23T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Slurrp Farm",
@@ -11480,7 +11554,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-09-12T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Observe.AI",
@@ -11561,7 +11635,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-09-08T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Slurrp Farm",
@@ -11615,7 +11689,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-31T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "CRED",
@@ -11642,7 +11716,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T05:45:45Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "CRED",
@@ -11669,7 +11743,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T05:45:45Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "CRED",
@@ -11696,7 +11770,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T05:45:45Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "CRED",
@@ -11723,7 +11797,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T05:45:45Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "CRED",
@@ -11750,7 +11824,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T05:45:45Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Meesho",
@@ -11777,7 +11851,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -12047,7 +12121,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-04T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -12155,7 +12229,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-07-09T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -12182,7 +12256,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-07-03T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -12236,7 +12310,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-06-29T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Slurrp Farm",
@@ -12344,33 +12418,6 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-30T18:05:22Z",
       "is_new_today": true,
-      "is_hiring_spike": true
-    },
-    {
-      "Company": "Meesho",
-      "Role/Title": "Instructional Designer- ValMo Training",
-      "Role Track": "Generalist / Ops",
-      "Ecosystem": "Scaleup / YC Alumni",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "YC S16",
-      "VC Backers": "Elevation / Peak XV / SoftBank",
-      "Team Size": "2000",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
-      "Location": "Bangalore, Karnataka",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-06-19",
-      "Application Link": "https://jobs.lever.co/meesho/3826c751-3f51-4f36-8c75-d2d65f172214",
-      "Source": "Lever",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-06-19T00:00:00Z",
-      "is_new_today": false,
       "is_hiring_spike": false
     },
     {
@@ -12398,7 +12445,34 @@
       "salary_disclosed": false,
       "first_seen": "2026-06-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Meesho",
+      "Role/Title": "Software Development Engineer III DevOps",
+      "Role Track": "Systems & Infra",
+      "Ecosystem": "Scaleup / YC Alumni",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "YC S16",
+      "VC Backers": "Elevation / Peak XV / SoftBank",
+      "Team Size": "2000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Est. ₹28–60+ LPA (Scaleup CTC)",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bangalore, Karnataka",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-06-08",
+      "Application Link": "https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7",
+      "Source": "Lever",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -12425,7 +12499,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-05-21T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -12452,7 +12526,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-05-21T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -12614,7 +12688,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-05-12T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -12641,7 +12715,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-05-11T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -12749,7 +12823,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-04-10T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -12830,7 +12904,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-02-25T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -12857,7 +12931,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-02-12T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -12884,7 +12958,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-02-11T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -13019,7 +13093,7 @@
       "salary_disclosed": false,
       "first_seen": "2025-11-04T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -13046,7 +13120,7 @@
       "salary_disclosed": false,
       "first_seen": "2025-09-15T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -13073,7 +13147,7 @@
       "salary_disclosed": false,
       "first_seen": "2025-09-11T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -13100,7 +13174,7 @@
       "salary_disclosed": false,
       "first_seen": "2025-09-08T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -13127,7 +13201,7 @@
       "salary_disclosed": false,
       "first_seen": "2025-08-21T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Snitch (Shark Tank S2)",
@@ -13212,6 +13286,33 @@
     },
     {
       "Company": "Meesho",
+      "Role/Title": "Software Development Engineer III Data",
+      "Role Track": "Generalist / Ops",
+      "Ecosystem": "Scaleup / YC Alumni",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "YC S16",
+      "VC Backers": "Elevation / Peak XV / SoftBank",
+      "Team Size": "2000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bangalore, Karnataka",
+      "Work Mode": "Onsite",
+      "Posted Date": "2025-08-04",
+      "Application Link": "https://jobs.lever.co/meesho/7bb1de7e-8756-412b-8c71-0ba40863edc8",
+      "Source": "Lever",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-01T13:47:12Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Meesho",
       "Role/Title": "Associate Director - Business Finance",
       "Role Track": "Operations & People",
       "Ecosystem": "Scaleup / YC Alumni",
@@ -13235,7 +13336,7 @@
       "salary_disclosed": false,
       "first_seen": "2025-02-27T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -13262,7 +13363,7 @@
       "salary_disclosed": false,
       "first_seen": "2024-08-26T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -13289,7 +13390,7 @@
       "salary_disclosed": false,
       "first_seen": "2024-08-20T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -13316,7 +13417,7 @@
       "salary_disclosed": false,
       "first_seen": "2024-04-29T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     },
     {
       "Company": "Meesho",
@@ -13343,10 +13444,164 @@
       "salary_disclosed": false,
       "first_seen": "2023-11-10T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": false
+      "is_hiring_spike": true
     }
   ],
   "funding_news": [
+    {
+      "source": "Entrackr",
+      "company_hint": "Soket AI",
+      "amount_label": "$27Mn",
+      "round_stage": "Seed",
+      "title": "Soket AI raises $27 Mn seed round",
+      "summary": "Bengaluru-based artificial intelligence startup Soket AI has raised $27 million (around Rs 249 crore) in a seed funding round, combining government-backed support under the IndiaAI Mission with investments from Bajaj Fin",
+      "link": "https://entrackr.com/news/soket-ai-raises-27-mn-seed-round-12856725",
+      "published": "Tue, 01 Dec 2026 16:23",
+      "ats_status": "Pre-ATS Cold-Pitch Window",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "AI / SaaS",
+      "predicted_roles": [
+        "Founding Engineer",
+        "Full-Stack Builder",
+        "Founder's Office",
+        "First GTM Hire"
+      ],
+      "prep_focus": "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders.",
+      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
+    },
+    {
+      "source": "Entrackr",
+      "company_hint": "QUA",
+      "amount_label": "Rs7Cr",
+      "round_stage": "Seed",
+      "title": "QUA raises Rs 7 Cr in seed round led by Spotlight Strategic Partners",
+      "summary": "Delhi-based premium contemporary fashion brand QUA has raised Rs 7 crore in a seed funding round led by Spotlight Strategic Partners.  \n  Spotlight Strategic Partners invested Rs 5 crore, while ITI Growth Opportunities F",
+      "link": "https://entrackr.com/snippets/qua-raises-rs-7-cr-in-seed-round-led-by-spotlight-strategic-partners-12856291",
+      "published": "Tue, 01 Dec 2026 14:42",
+      "ats_status": "Pre-ATS Cold-Pitch Window",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "D2C / Retail",
+      "predicted_roles": [
+        "Founding Engineer",
+        "Full-Stack Builder",
+        "Founder's Office",
+        "First GTM Hire"
+      ],
+      "prep_focus": "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders.",
+      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
+    },
+    {
+      "source": "Entrackr",
+      "company_hint": "",
+      "amount_label": "Rs166",
+      "round_stage": "IPO",
+      "title": "FabHotels parent Travelstack to open IPO on December 4; sets price band at Rs 166-175",
+      "summary": "Travelstack Tech, the parent company of budget hotel chain FabHotels and corporate travel platform TravelPlus, will open its initial public offering (IPO) on December 4. The company has also fixed a price band of Rs 166-",
+      "link": "https://entrackr.com/news/fabhotels-parent-travelstack-to-open-ipo-on-december-4-sets-price-band-at-rs-166-175-12856205",
+      "published": "Tue, 01 Dec 2026 14:14",
+      "ats_status": "Market Signal",
+      "event_type": "IPO / Public Track",
+      "risk_signal": "Liquidity Signal",
+      "sector": "Indian Tech Startup",
+      "predicted_roles": [
+        "Finance Controller",
+        "Compliance / Legal",
+        "Security / SOC2",
+        "Staff Platform Infra"
+      ],
+      "prep_focus": "Expect mature engineering bars, compliance audits & possible near-term ESOP liquidity windows.",
+      "hiring_window": "Pre-IPO Governance Hiring"
+    },
+    {
+      "source": "Entrackr",
+      "company_hint": "",
+      "amount_label": "$3Mn",
+      "round_stage": "Series A",
+      "title": "Navam Capital leads $3 Mn Series A round in NeuralGarage",
+      "summary": "NeuralGarage, building proprietary AI models for the global Media & Entertainment industry, has raised $3 million in Series A funding round led by Navam Capital along with participation from existing investor Exfinity Ve",
+      "link": "https://entrackr.com/snippets/navam-capital-leads-3-mn-series-a-round-in-neuralgarage-12855751",
+      "published": "Tue, 01 Dec 2026 12:19",
+      "ats_status": "Market Signal",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "AI / SaaS",
+      "predicted_roles": [
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
+      ],
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to AI / SaaS.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+    },
+    {
+      "source": "Entrackr",
+      "company_hint": "Away AI",
+      "amount_label": "$1.1Mn",
+      "round_stage": "Seed",
+      "title": "Away AI raises $1.1 Mn seed round led by IndiaQuotient",
+      "summary": "AI-powered travel booking platform Away AI has raised $1.1 million in a seed funding round led by IndiaQuotient.   \n  The proceeds will be used to expand its network of over 500 online and offline travel partners, streng",
+      "link": "https://entrackr.com/snippets/away-ai-raises-11-mn-seed-round-led-by-indiaquotient-12855630",
+      "published": "Tue, 01 Dec 2026 11:57",
+      "ats_status": "Pre-ATS Cold-Pitch Window",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "AI / SaaS",
+      "predicted_roles": [
+        "Retail Expansion Mgr",
+        "Marketplace Ops",
+        "Supply Chain",
+        "Store Analytics"
+      ],
+      "prep_focus": "Prep D2C inventory turns, city expansion playbooks, quick-commerce & omnichannel ops metrics.",
+      "hiring_window": "Active Expansion Hiring (2–4 wks)"
+    },
+    {
+      "source": "Entrackr",
+      "company_hint": "",
+      "amount_label": "$857Mn",
+      "round_stage": "",
+      "title": "Indian startup funding rebounds 26% to $857 Mn in November",
+      "summary": "Indian startups raised $857 million in November, a 26.4% month-on-month increase following a sharp 47.5% decline in October, despite deal activity falling to 73 from 108 in the previous month. The month saw four large fu",
+      "link": "https://entrackr.com/report/indian-startup-funding-rebounds-26-to-857-mn-in-november-12855566",
+      "published": "Tue, 01 Dec 2026 11:48",
+      "ats_status": "Market Signal",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "AI / SaaS",
+      "predicted_roles": [
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
+      ],
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to AI / SaaS.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+    },
+    {
+      "source": "Entrackr",
+      "company_hint": "Ambak",
+      "amount_label": "$15Mn",
+      "round_stage": "",
+      "title": "Home loan distribution startup Ambak raises $15 Mn led by Z47 and Quona Capital",
+      "summary": "Gurugram-based home loan distribution startup       Ambak has raised $15 million in a funding round co-led by Z47 and Quona Capital, with participation from existing backers Peak XV Partners, AdvantEdge VC, and DeVC.   \n",
+      "link": "https://entrackr.com/news/home-loan-distribution-startup-ambak-raises-15-mn-led-by-z47-and-quona-capital-12855227",
+      "published": "Tue, 01 Dec 2026 10:03",
+      "ats_status": "Pre-ATS Cold-Pitch Window",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "Indian Tech Startup",
+      "predicted_roles": [
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
+      ],
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to Ambak.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+    },
     {
       "source": "Entrackr",
       "company_hint": "",
@@ -13520,36 +13775,14 @@
       "hiring_window": "Wait / Verify Runway"
     },
     {
-      "source": "Entrackr",
+      "source": "Inc42",
       "company_hint": "",
-      "amount_label": "Rs400Cr",
-      "round_stage": "",
-      "title": "Foxtale’s income nearly doubles to Rs 400 Cr in FY26; losses narrow 10%",
-      "summary": "India’s skincare and beauty market has become increasingly competitive, with homegrown brands such as Minimalist, Innovist, Sugar Cosmetics and Foxtale vying for a larger share of the market. While some brands have manag",
-      "link": "https://entrackr.com/fintrackr/foxtales-income-nearly-doubles-to-rs-400-cr-in-fy26-losses-narrow-10-12844924",
-      "published": "Fri, 27 Nov 2026 14:00",
-      "ats_status": "Market Signal",
-      "event_type": "Revenue Growth",
-      "risk_signal": "Positive / Capital",
-      "sector": "D2C / Retail",
-      "predicted_roles": [
-        "Senior Backend / Infra",
-        "AI / Data Engineer",
-        "Product Manager",
-        "Growth / GTM Lead"
-      ],
-      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to D2C / Retail.",
-      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
-    },
-    {
-      "source": "Entrackr",
-      "company_hint": "",
-      "amount_label": "$15Mn",
-      "round_stage": "Series A",
-      "title": "Decoding: Henfruit founder retains 58.08% stake after $15 Mn Series A",
-      "summary": "Branded egg company Henfruit has raised Rs 143.5 crore ($15 million) in its Series A round at a valuation of around Rs 494 crore ($54 million). While the company has not disclosed the complete details of the transaction,",
-      "link": "https://entrackr.com/exclusive/decoding-henfruit-founder-retains-5808-stake-after-15-mn-series-a-12844932",
-      "published": "Fri, 27 Nov 2026 11:15",
+      "amount_label": "",
+      "round_stage": "Shark Tank",
+      "title": "OZiva’s Aarti Gill Joins Shark Tank India Season 6 As A Judge",
+      "summary": "OZiva’s cofounder Aarti Gill is set to join the sixth season of Shark Tank India as a judge or ‘shark’…",
+      "link": "https://inc42.com/buzz/ozivas-aarti-gill-joins-shark-tank-india-season-6-as-a-judge/",
+      "published": "Tue, 01 Dec 2026 13:30",
       "ats_status": "Market Signal",
       "event_type": "Funding Round",
       "risk_signal": "Positive / Capital",
@@ -13564,106 +13797,40 @@
       "hiring_window": "Series A/Growth Hiring (2–6 wks)"
     },
     {
-      "source": "Entrackr",
+      "source": "Inc42",
       "company_hint": "",
-      "amount_label": "Rs105",
-      "round_stage": "IPO",
-      "title": "FirstCry-backed Swara Baby Products fixes Rs 105-111 price band for Rs 800 Cr IPO",
-      "summary": "FirstCry-backed Swara Baby Products has fixed the price band for its initial public offering (IPO) at Rs 105-111 per share. The company will open its Rs 800 crore IPO for subscription on December 2.  \n  The issue compris",
-      "link": "https://entrackr.com/news/firstcry-backed-swara-baby-products-fixes-rs-105-111-price-band-for-rs-800-cr-ipo-12844862",
-      "published": "Fri, 27 Nov 2026 10:54",
+      "amount_label": "$16Mn",
+      "round_stage": "",
+      "title": "Ixana Nets $16 Mn To Build A New Wireless Layer For Wearables",
+      "summary": "Semiconductor startup Ixana, which is building human body-based wireless communication chips, says that it has raised $16 Mn in equity…",
+      "link": "https://inc42.com/buzz/ixana-nets-16-mn-to-build-a-new-wireless-layer-for-wearables/",
+      "published": "Tue, 01 Dec 2026 12:54",
       "ats_status": "Market Signal",
-      "event_type": "IPO / Public Track",
-      "risk_signal": "Liquidity Signal",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
       "sector": "Indian Tech Startup",
       "predicted_roles": [
-        "Finance Controller",
-        "Compliance / Legal",
-        "Security / SOC2",
-        "Staff Platform Infra"
-      ],
-      "prep_focus": "Expect mature engineering bars, compliance audits & possible near-term ESOP liquidity windows.",
-      "hiring_window": "Pre-IPO Governance Hiring"
-    },
-    {
-      "source": "Entrackr",
-      "company_hint": "Namma Yatri",
-      "amount_label": "Rs27.25Cr",
-      "round_stage": "",
-      "title": "Exclusive: Namma Yatri raises Rs 27.25 Cr led by Michael & Susan Dell Foundation",
-      "summary": "Google-backed ride-hailing platform Namma Yatri has raised Rs 27.25 crore in an ongoing pre-Series A funding round led by new investor Michael & Susan Dell Foundation, with participation from Narayana Hrudayalaya Limited",
-      "link": "https://entrackr.com/exclusive/exclusive-namma-yatri-raises-rs-2725-cr-led-by-michael-susan-dell-foundation-12844724",
-      "published": "Fri, 27 Nov 2026 09:58",
-      "ats_status": "Pre-ATS Cold-Pitch Window",
-      "event_type": "Funding Round",
-      "risk_signal": "Positive / Capital",
-      "sector": "Mobility / Logistics",
-      "predicted_roles": [
-        "Founding Engineer",
-        "Full-Stack Builder",
-        "Founder's Office",
-        "First GTM Hire"
-      ],
-      "prep_focus": "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders.",
-      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
-    },
-    {
-      "source": "Entrackr",
-      "company_hint": "",
-      "amount_label": "Rs262Cr",
-      "round_stage": "",
-      "title": "Norwest Venture Partners sells 2.15% stake in Amagi for Rs 262 Cr through block deal",
-      "summary": "Global investment firm Norwest Venture Partners has offloaded a 2.15% stake in SaaS company Amagi through a block deal worth Rs 262.44 crore.   \n  According to exchange data, Norwest Venture Partners X Mauritius sold 47.",
-      "link": "https://entrackr.com/news/norwest-venture-partners-sells-215-stake-in-amagi-for-rs-262-cr-through-block-deal-12844123",
-      "published": "Thu, 26 Nov 2026 22:22",
-      "ats_status": "Market Signal",
-      "event_type": "Funding Round",
-      "risk_signal": "Positive / Capital",
-      "sector": "AI / SaaS",
-      "predicted_roles": [
         "Senior Backend / Infra",
         "AI / Data Engineer",
         "Product Manager",
         "Growth / GTM Lead"
       ],
-      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to AI / SaaS.",
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to Indian Tech Startup.",
       "hiring_window": "Series A/Growth Hiring (2–6 wks)"
     },
     {
-      "source": "Entrackr",
+      "source": "Inc42",
       "company_hint": "",
-      "amount_label": "Rs37.5Cr",
+      "amount_label": "",
       "round_stage": "",
-      "title": "Namma Yatri's revenue grows 89% to Rs 37.5 Cr in FY26; losses narrow 15%",
-      "summary": "Namma Yatri entered the ride-hailing market in 2022 as an auto-rickshaw booking platform. It adopted a different approach in a segment dominated by Uber, Rapido and Ola. The Bengaluru-based company reported an 89.4% year",
-      "link": "https://entrackr.com/fintrackr/namma-yatris-revenue-grows-89-to-rs-375-cr-in-fy26-losses-narrow-15-12842953",
-      "published": "Thu, 26 Nov 2026 14:25",
+      "title": "Mobile Retailers’ Body Raises Alarm Over Smartphone Price Hikes, Used Chips",
+      "summary": "Amid a slowdown in smart device sales, the All India Mobile Retailers Association (AIMRA) has raised concerns over sharp price…",
+      "link": "https://inc42.com/buzz/mobile-retailers-body-raises-alarm-over-smartphone-price-hikes-used-chips/",
+      "published": "Tue, 01 Dec 2026 10:08",
       "ats_status": "Market Signal",
-      "event_type": "Revenue Growth",
-      "risk_signal": "Positive / Capital",
-      "sector": "Mobility / Logistics",
-      "predicted_roles": [
-        "Senior Backend / Infra",
-        "AI / Data Engineer",
-        "Product Manager",
-        "Growth / GTM Lead"
-      ],
-      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to Mobility / Logistics.",
-      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
-    },
-    {
-      "source": "Entrackr",
-      "company_hint": "GIVA",
-      "amount_label": "Rs90Cr",
-      "round_stage": "",
-      "title": "GIVA raises Rs 90 Cr from BlackSoil for retail expansion",
-      "summary": "Jewellery brand GIVA has raised Rs 90 crore in debt financing from alternative credit platform BlackSoil, its second fundraise in November.  \n  The latest financing comes shortly after GIVA raised over    $100 million   ",
-      "link": "https://entrackr.com/news/giva-raises-rs-90-cr-from-blacksoil-for-retail-expansion-12842327",
-      "published": "Thu, 26 Nov 2026 11:09",
-      "ats_status": "Pre-ATS Cold-Pitch Window",
       "event_type": "Funding Round",
       "risk_signal": "Positive / Capital",
-      "sector": "D2C / Retail",
+      "sector": "Indian Tech Startup",
       "predicted_roles": [
         "Retail Expansion Mgr",
         "Marketplace Ops",
@@ -13676,12 +13843,78 @@
     {
       "source": "Inc42",
       "company_hint": "",
-      "amount_label": "$14Mn",
+      "amount_label": "$27Mn",
+      "round_stage": "Seed",
+      "title": "Soket AI Closes $27 Mn Seed Round, Targets 120 Bn Parameter Model",
+      "summary": "Bengaluru-based AI startup Soket AI has closed a $27 Mn (about ₹249 Cr) seed funding round, including government support under…",
+      "link": "https://inc42.com/buzz/soket-ai-closes-27-mn-seed-round-targets-120-bn-parameter-model/",
+      "published": "Tue, 01 Dec 2026 08:57",
+      "ats_status": "Market Signal",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "AI / SaaS",
+      "predicted_roles": [
+        "Founding Engineer",
+        "Full-Stack Builder",
+        "Founder's Office",
+        "First GTM Hire"
+      ],
+      "prep_focus": "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders.",
+      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
+    },
+    {
+      "source": "Inc42",
+      "company_hint": "",
+      "amount_label": "₹166",
+      "round_stage": "IPO",
+      "title": "FabHotels Parent Travelstack’s IPO To Open On December 4, Price Band Set At ₹166–175",
+      "summary": "FabHotels parent Travelstack Tech has set a price band of ₹166 to ₹175 per share for its IPO, which will…",
+      "link": "https://inc42.com/buzz/fabhotels-parent-travelstacks-ipo-to-open-on-december-4-price-band-set-at-%e2%82%b9166-175/",
+      "published": "Tue, 01 Dec 2026 07:51",
+      "ats_status": "Market Signal",
+      "event_type": "IPO / Public Track",
+      "risk_signal": "Liquidity Signal",
+      "sector": "Indian Tech Startup",
+      "predicted_roles": [
+        "Finance Controller",
+        "Compliance / Legal",
+        "Security / SOC2",
+        "Staff Platform Infra"
+      ],
+      "prep_focus": "Expect mature engineering bars, compliance audits & possible near-term ESOP liquidity windows.",
+      "hiring_window": "Pre-IPO Governance Hiring"
+    },
+    {
+      "source": "Inc42",
+      "company_hint": "",
+      "amount_label": "$15Mn",
       "round_stage": "",
-      "title": "Ripik.ai Raises $14 Mn To Bring AI Intelligence To Factory Floors",
-      "summary": "Ripik.ai, a Delhi NCR-based physical AI startup, has raised $14 Mn (about ₹130 Cr) in Series B round led by…",
-      "link": "https://inc42.com/buzz/ripik-ai-raises-14-mn-to-bring-ai-intelligence-to-factory-floors/",
-      "published": "Mon, 30 Nov 2026 09:24",
+      "title": "Home Loan Marketplace Ambak Raises $15 Mn To Expand Into Five New Cities",
+      "summary": "Home loan marketplace Ambak has raised $15 Mn (about ₹138 Cr) in a Series A funding round co-led by Z47…",
+      "link": "https://inc42.com/buzz/home-loan-marketplace-ambak-raises-15-mn-to-expand-into-five-new-cities-home-loan-marketplace-ambak-has-raised-15-mn-in-a-series-a-round-co-led-by-z47-and-quona-capital/",
+      "published": "Tue, 01 Dec 2026 06:09",
+      "ats_status": "Market Signal",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "Indian Tech Startup",
+      "predicted_roles": [
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
+      ],
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to Indian Tech Startup.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+    },
+    {
+      "source": "Inc42",
+      "company_hint": "",
+      "amount_label": "$3Mn",
+      "round_stage": "",
+      "title": "NeuralGarage Raises $3 Mn To Take Its AI Video Models To Global Studios",
+      "summary": "Generative AI startup NeuralGarage has raised $3 Mn (about ₹27.5 Cr) in a Series A funding round led by Navam…",
+      "link": "https://inc42.com/buzz/neuralgarage-raises-3-mn-to-take-its-ai-video-models-to-global-studios/",
+      "published": "Tue, 01 Dec 2026 05:30",
       "ats_status": "Market Signal",
       "event_type": "Funding Round",
       "risk_signal": "Positive / Capital",
@@ -13698,161 +13931,125 @@
     {
       "source": "Inc42",
       "company_hint": "",
-      "amount_label": "",
+      "amount_label": "₹800Cr",
       "round_stage": "",
-      "title": "Accel-Backed Vibe Coding Startup Rocket To Shut Down On December 31",
-      "summary": "Accel-backed vibe coding startup Rocket will shut down operations on December 31 following the collapse of a proposed funding round…",
-      "link": "https://inc42.com/buzz/accel-backed-vibe-coding-startup-rocket-to-shut-down-on-december-31/",
-      "published": "Mon, 30 Nov 2026 05:13",
-      "ats_status": "Market Signal",
-      "event_type": "Layoff / Caution",
-      "risk_signal": "Caution / Risk",
-      "sector": "Indian Tech Startup",
-      "predicted_roles": [
-        "Verify Runway First",
-        "Core Revenue / Profitability Roles"
-      ],
-      "prep_focus": "Check burn rate, recent restructuring & profitability trajectory before investing interview prep.",
-      "hiring_window": "Wait / Verify Runway"
-    },
-    {
-      "source": "Inc42",
-      "company_hint": "",
-      "amount_label": "$75Mn",
-      "round_stage": "",
-      "title": "CoinDCX Cofounder’s Astrobase Raises $75 Mn To Build Reusable Rockets",
-      "summary": "Bengaluru-based spacetech startup Astrobase Space Technologies has raised $75 Mn (about ₹700 Cr) in a Series A funding round led…",
-      "link": "https://inc42.com/buzz/coindcx-cofounders-astrobase-raises-75-mn-to-build-reusable-rockets/",
-      "published": "Mon, 30 Nov 2026 04:13",
+      "title": "SIDBI Anchors Capria Ventures’ ₹800 Cr Fund",
+      "summary": "AI-focused VC firm Capria Ventures has secured an anchor commitment from the Startup India Fund of Funds 2.0, managed by…",
+      "link": "https://inc42.com/buzz/sidbi-anchors-capria-ventures-%e2%82%b9800-cr-fund/",
+      "published": "Tue, 01 Dec 2026 00:30",
       "ats_status": "Market Signal",
       "event_type": "Funding Round",
       "risk_signal": "Positive / Capital",
-      "sector": "Aero / EV / Hardware",
-      "predicted_roles": [
-        "Embedded / Firmware",
-        "Controls / Robotics",
-        "Mechanical / CAD",
-        "Test Systems Eng"
-      ],
-      "prep_focus": "Showcase hardware/firmware telemetry projects, simulation benchmarks & real-world testing proof.",
-      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
-    },
-    {
-      "source": "Inc42",
-      "company_hint": "",
-      "amount_label": "",
-      "round_stage": "",
-      "title": "The Agentic Commerce Catch-22, Weekly Funding Rundown & More",
-      "summary": "Two Sides Of The Agentic Commerce Coin The agentic commerce era is here. From ordering groceries to booking tickets, AI…",
-      "link": "https://inc42.com/buzz/the-agentic-commerce-catch-22-weekly-funding-rundown-more/",
-      "published": "Mon, 30 Nov 2026 02:30",
-      "ats_status": "Market Signal",
-      "event_type": "Weekly Digest",
-      "risk_signal": "Market Digest",
-      "sector": "Ecosystem Macro",
-      "predicted_roles": [
-        "Track Newly Funded Cos.",
-        "Cold-Pitch Seed Founders"
-      ],
-      "prep_focus": "Spot newly backed startups inside the weekly report and reach out 2–6 weeks before ATS boards go live.",
-      "hiring_window": "Weekly Macro Signal"
-    },
-    {
-      "source": "Inc42",
-      "company_hint": "",
-      "amount_label": "",
-      "round_stage": "IPO",
-      "title": "Indian Startup IPO Tracker 2026",
-      "summary": "Dalal Street emerged as a founder’s paradise in 2025, with 18 Indian startups listing on the bourses and collectively mopping…",
-      "link": "https://inc42.com/features/indian-startup-ipo-tracker-2026/",
-      "published": "Sun, 29 Nov 2026 00:22",
-      "ats_status": "Market Signal",
-      "event_type": "IPO / Public Track",
-      "risk_signal": "Liquidity Signal",
-      "sector": "Indian Tech Startup",
-      "predicted_roles": [
-        "Finance Controller",
-        "Compliance / Legal",
-        "Security / SOC2",
-        "Staff Platform Infra"
-      ],
-      "prep_focus": "Expect mature engineering bars, compliance audits & possible near-term ESOP liquidity windows.",
-      "hiring_window": "Pre-IPO Governance Hiring"
-    },
-    {
-      "source": "YourStory",
-      "company_hint": "",
-      "amount_label": "",
-      "round_stage": "",
-      "title": "Lovable’s Indian rival to shut down; IKEA plans to double India production in 5 years",
-      "summary": "The Surat-based startup, backed by Salesforce Ventures, Accel, and others, has raised $25.2 million across six rounds. Rocket.new users can keep building apps through December 5 and export their projects before the platf",
-      "link": "https://yourstory.com/2026/11/lovables-indian-rival-to-shut-down-ikea-double-india-production",
-      "published": "Mon, 30 Nov 2026 03:22",
-      "ats_status": "Market Signal",
-      "event_type": "Layoff / Caution",
-      "risk_signal": "Caution / Risk",
-      "sector": "Indian Tech Startup",
-      "predicted_roles": [
-        "Verify Runway First",
-        "Core Revenue / Profitability Roles"
-      ],
-      "prep_focus": "Check burn rate, recent restructuring & profitability trajectory before investing interview prep.",
-      "hiring_window": "Wait / Verify Runway"
-    },
-    {
-      "source": "YourStory",
-      "company_hint": "",
-      "amount_label": "Rs820cr",
-      "round_stage": "",
-      "title": "US medtech major Intuitive picks TN for first India manufacturing unit, to invest over Rs 820 cr",
-      "summary": "The project is expected to generate high-value employment opportunities in specialised fields such as robotics, precision engineering and advanced medical device manufacturing.",
-      "link": "https://yourstory.com/2026/11/us-medtech-major-intuitive-picks-tn-first-india-manufacturing-unit",
-      "published": "Mon, 30 Nov 2026 12:39",
-      "ats_status": "Market Signal",
-      "event_type": "Funding Round",
-      "risk_signal": "Positive / Capital",
-      "sector": "Aero / EV / Hardware",
-      "predicted_roles": [
-        "Embedded / Firmware",
-        "Controls / Robotics",
-        "Mechanical / CAD",
-        "Test Systems Eng"
-      ],
-      "prep_focus": "Showcase hardware/firmware telemetry projects, simulation benchmarks & real-world testing proof.",
-      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
-    },
-    {
-      "source": "YourStory",
-      "company_hint": "",
-      "amount_label": "",
-      "round_stage": "",
-      "title": "AI app builder Rocket.new to shut down on December 31",
-      "summary": "The Surat-based startup, backed by Salesforce Ventures, Accel, and others, has raised $25.2 million across six rounds. Rocket.new users can keep building apps through December 5 and export their projects before the platf",
-      "link": "https://yourstory.com/2026/11/ai-app-builder-rocketnew-to-shut-down-december-31",
-      "published": "Sun, 29 Nov 2026 12:05",
-      "ats_status": "Market Signal",
-      "event_type": "Layoff / Caution",
-      "risk_signal": "Caution / Risk",
       "sector": "AI / SaaS",
       "predicted_roles": [
-        "Verify Runway First",
-        "Core Revenue / Profitability Roles"
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
       ],
-      "prep_focus": "Check burn rate, recent restructuring & profitability trajectory before investing interview prep.",
-      "hiring_window": "Wait / Verify Runway"
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to AI / SaaS.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
     },
     {
       "source": "YourStory",
-      "company_hint": "Ripik.ai",
-      "amount_label": "$14M",
+      "company_hint": "",
+      "amount_label": "",
       "round_stage": "",
-      "title": "Physical AI startup Ripik.ai raises $14M led by Gaja Capital",
-      "summary": "Ripik.ai will use the fresh capital to strengthen its proprietary Vision AI models, extend the platform beyond vision into a comprehensive Asset Command Center spanning digital twins and robotics, and expand its customer",
-      "link": "https://yourstory.com/2026/11/physical-ai-startup-ripikai-raises-14-million-led-by-gaja-capital",
-      "published": "Mon, 30 Nov 2026 07:09",
+      "title": "HireForCare: How two fathers built a special-needs care startup",
+      "summary": "Founded by Rajat Vij and Ram Niwas, HireForCare connects families with specialised caregivers and therapists. After appearing on Shark Tank India Season 4, the startup expanded its services with physical therapy centres ",
+      "link": "https://yourstory.com/2026/12/hireforcare-how-two-fathers-built-a-special-needs-care-startup",
+      "published": "Tue, 01 Dec 2026 11:08",
+      "ats_status": "Market Signal",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "Indian Tech Startup",
+      "predicted_roles": [
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
+      ],
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to Indian Tech Startup.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+    },
+    {
+      "source": "YourStory",
+      "company_hint": "Ambak",
+      "amount_label": "$15M",
+      "round_stage": "Series A",
+      "title": "Ambak raises $15M in Series A led by Z47 and Quona Capital",
+      "summary": "The Gurugram-based startup said it will use the fresh capital to expand into construction finance and business loans, develop affordable loan products with lenders, strengthen its AI-led operations and enter five new cit",
+      "link": "https://yourstory.com/2026/12/ambak-raises-15-million-series-a-to-digitise-indias-home-loan-journey",
+      "published": "Tue, 01 Dec 2026 04:42",
       "ats_status": "Pre-ATS Cold-Pitch Window",
       "event_type": "Funding Round",
       "risk_signal": "Positive / Capital",
+      "sector": "AI / SaaS",
+      "predicted_roles": [
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
+      ],
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to Ambak.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+    },
+    {
+      "source": "YourStory",
+      "company_hint": "",
+      "amount_label": "Rs800Cr",
+      "round_stage": "",
+      "title": "Startup India Fund of Funds 2.0 to be anchor investor in Capria Ventures Rs 800 Cr Fund III",
+      "summary": "Capria Ventures has already invested in 9 AI led deeptech startups as it aims to back companies that have an impact on core sectors of the economy.",
+      "link": "https://yourstory.com/2026/12/startup-india-fund-of-funds-20-to-be-anchor-investor-in-capria-ventures-rs-800-cr-fund-iii",
+      "published": "Tue, 01 Dec 2026 08:00",
+      "ats_status": "Market Signal",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "AI / SaaS",
+      "predicted_roles": [
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
+      ],
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to AI / SaaS.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+    },
+    {
+      "source": "YourStory",
+      "company_hint": "SoketAI",
+      "amount_label": "$27M",
+      "round_stage": "Seed",
+      "title": "SoketAI raises $27M in seed round led by govt’s IndiaAI Mission",
+      "summary": "SoketAI launched its open weight model EKA-1, a 26 billion parameter foundation model that has the ability to understand over 100 languages, including Indian, global and programming languages.",
+      "link": "https://yourstory.com/2026/12/soketai-raises-27-million-seed-round-govt-india-ai-mission",
+      "published": "Tue, 01 Dec 2026 09:41",
+      "ats_status": "Pre-ATS Cold-Pitch Window",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "Indian Tech Startup",
+      "predicted_roles": [
+        "Founding Engineer",
+        "Full-Stack Builder",
+        "Founder's Office",
+        "First GTM Hire"
+      ],
+      "prep_focus": "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders.",
+      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
+    },
+    {
+      "source": "YourStory",
+      "company_hint": "Exovolt Energy",
+      "amount_label": "",
+      "round_stage": "",
+      "title": "Exovolt Energy acquires majority stake in Austrian-based my-PV",
+      "summary": "Through its European operations, Exovolt will be able to offer the market additional products and services, such as energy management and battery energy solutions.",
+      "link": "https://yourstory.com/2026/12/exovolt-energy-acquires-majority-stake-austrian-based-my-pv",
+      "published": "Tue, 01 Dec 2026 09:10",
+      "ats_status": "Pre-ATS Cold-Pitch Window",
+      "event_type": "Acquisition",
+      "risk_signal": "M&A Integration",
       "sector": "Aero / EV / Hardware",
       "predicted_roles": [
         "Embedded / Firmware",
@@ -13865,54 +14062,96 @@
     },
     {
       "source": "YourStory",
-      "company_hint": "Astrobase Space Technologies",
-      "amount_label": "$75M",
-      "round_stage": "Series A",
-      "title": "Astrobase Space Technologies raises $75M in Series A led by Peak XV",
-      "summary": "Astrobase will use the funds to develop its first flight vehicle, test its EVEREST rocket engine and build manufacturing and testing facilities.",
-      "link": "https://yourstory.com/2026/11/astrobase-space-technologies-raises-75m-series-a-led-by-peak-xv",
-      "published": "Mon, 30 Nov 2026 05:06",
+      "company_hint": "Ixana",
+      "amount_label": "$16M",
+      "round_stage": "",
+      "title": "Ixana raises $16M to power the next generation of AI wearables",
+      "summary": "The semiconductor startup is developing low-energy wireless chips that enable continuous data transfer between AI wearables and smartphones.",
+      "link": "https://yourstory.com/2026/12/ixana-raises-16m-to-power-the-next-generation-of-ai-wearables",
+      "published": "Tue, 01 Dec 2026 11:33",
       "ats_status": "Pre-ATS Cold-Pitch Window",
       "event_type": "Funding Round",
       "risk_signal": "Positive / Capital",
-      "sector": "Aero / EV / Hardware",
+      "sector": "AI / SaaS",
       "predicted_roles": [
-        "Embedded / Firmware",
-        "Controls / Robotics",
-        "Mechanical / CAD",
-        "Test Systems Eng"
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
       ],
-      "prep_focus": "Showcase hardware/firmware telemetry projects, simulation benchmarks & real-world testing proof.",
-      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to Ixana.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
     }
   ],
   "funding_patterns": {
-    "total_signals": 23,
-    "pre_ats_window_count": 8,
+    "total_signals": 28,
+    "pre_ats_window_count": 12,
     "ipo_liquidity_count": 3,
-    "caution_count": 4,
+    "caution_count": 1,
     "event_counts": {
-      "Revenue Growth": 3,
-      "Acquisition": 1,
-      "Funding Round": 12,
+      "Funding Round": 21,
       "IPO / Public Track": 3,
-      "Layoff / Caution": 4
+      "Revenue Growth": 1,
+      "Acquisition": 2,
+      "Layoff / Caution": 1
     },
     "sector_patterns": [
       {
+        "sector": "AI / SaaS",
+        "signal_count": 11,
+        "companies": [
+          "Soket AI",
+          "Away AI",
+          "Ambak",
+          "Ixana"
+        ],
+        "amounts": [
+          "$27Mn",
+          "$3Mn",
+          "$1.1Mn",
+          "$857Mn"
+        ],
+        "top_roles": [
+          "Founding Engineer",
+          "Full-Stack Builder",
+          "Founder's Office",
+          "First GTM Hire"
+        ],
+        "prep_focus": "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders."
+      },
+      {
+        "sector": "Indian Tech Startup",
+        "signal_count": 10,
+        "companies": [
+          "Ambak",
+          "SoketAI"
+        ],
+        "amounts": [
+          "Rs166",
+          "$15Mn",
+          "Rs700Cr",
+          "$16Mn"
+        ],
+        "top_roles": [
+          "Finance Controller",
+          "Compliance / Legal",
+          "Security / SOC2",
+          "Staff Platform Infra"
+        ],
+        "prep_focus": "Expect mature engineering bars, compliance audits & possible near-term ESOP liquidity windows."
+      },
+      {
         "sector": "Aero / EV / Hardware",
-        "signal_count": 7,
+        "signal_count": 4,
         "companies": [
           "Ripik.ai",
           "Astrobase",
           "Battery Smart",
-          "Astrobase Space Technologies"
+          "Exovolt Energy"
         ],
         "amounts": [
           "$14Mn",
-          "$75Mn",
-          "Rs820cr",
-          "$14M"
+          "$75Mn"
         ],
         "top_roles": [
           "Embedded / Firmware",
@@ -13923,50 +14162,15 @@
         "prep_focus": "Showcase hardware/firmware telemetry projects, simulation benchmarks & real-world testing proof."
       },
       {
-        "sector": "Indian Tech Startup",
-        "signal_count": 6,
-        "companies": [],
-        "amounts": [
-          "Rs700Cr",
-          "$15Mn",
-          "Rs105"
-        ],
-        "top_roles": [
-          "Senior Backend / Infra",
-          "AI / Data Engineer",
-          "Product Manager",
-          "Growth / GTM Lead"
-        ],
-        "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to Indian Tech Startup."
-      },
-      {
-        "sector": "AI / SaaS",
-        "signal_count": 4,
-        "companies": [],
-        "amounts": [
-          "Rs120Cr",
-          "Rs262Cr",
-          "$14Mn"
-        ],
-        "top_roles": [
-          "Senior Backend / Infra",
-          "AI / Data Engineer",
-          "Product Manager",
-          "Growth / GTM Lead"
-        ],
-        "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to AI / SaaS."
-      },
-      {
         "sector": "D2C / Retail",
-        "signal_count": 3,
+        "signal_count": 2,
         "companies": [
-          "Marico",
-          "GIVA"
+          "QUA",
+          "Marico"
         ],
         "amounts": [
-          "Rs113.65Cr",
-          "Rs400Cr",
-          "Rs90Cr"
+          "Rs7Cr",
+          "Rs113.65Cr"
         ],
         "top_roles": [
           "Founding Engineer",
@@ -13978,41 +14182,35 @@
       },
       {
         "sector": "Mobility / Logistics",
-        "signal_count": 3,
-        "companies": [
-          "Namma Yatri"
-        ],
+        "signal_count": 1,
+        "companies": [],
         "amounts": [
-          "Rs52Cr",
-          "Rs27.25Cr",
-          "Rs37.5Cr"
+          "Rs52Cr"
         ],
         "top_roles": [
           "Verify Runway First",
-          "Core Revenue / Profitability Roles",
-          "Founding Engineer",
-          "Full-Stack Builder"
+          "Core Revenue / Profitability Roles"
         ],
         "prep_focus": "Check burn rate, recent restructuring & profitability trajectory before investing interview prep."
       }
     ],
     "insights": [
       {
-        "title": "Top Signal Wave: Aero / EV / Hardware (7 recent stories)",
+        "title": "Top Signal Wave: AI / SaaS (11 recent stories)",
         "tag": "Sector Trend",
         "tone": "green",
-        "detail": "Expected next demand: Embedded / Firmware, Controls / Robotics, Mechanical / CAD. Prep angle: Showcase hardware/firmware telemetry projects, simulation benchmarks & real-world testing proof."
+        "detail": "Expected next demand: Founding Engineer, Full-Stack Builder, Founder's Office. Prep angle: High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders."
       },
       {
-        "title": "Pre-ATS Cold-Pitch Window: 8 Newly Active Startups",
+        "title": "Pre-ATS Cold-Pitch Window: 12 Newly Active Startups",
         "tag": "Early Mover",
         "tone": "saffron",
-        "detail": "Including 10 Rupee/Seed stage signals — founders typically take 2–6 weeks before publishing ATS roles. Pitch directly in Week 1."
+        "detail": "Including 11 Rupee/Seed stage signals — founders typically take 2–6 weeks before publishing ATS roles. Pitch directly in Week 1."
       },
       {
-        "title": "Liquidity & Risk Split: 3 IPO/Buyback vs 4 Caution Alerts",
+        "title": "Liquidity & Risk Split: 3 IPO/Buyback vs 1 Caution Alerts",
         "tag": "Risk Radar",
-        "tone": "red",
+        "tone": "found",
         "detail": "Pre-IPO conversions drive Finance, Legal, SOC2 Security & Staff Infra hiring with cleaner ESOP liquidity; always verify runway on caution-flagged cos."
       },
       {
