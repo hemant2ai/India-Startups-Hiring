@@ -156,7 +156,28 @@ def infer_experience_level(title: str, description: str = "") -> str:
     return "Early Career (1-3 yrs)"
 
 
-def infer_indian_city(location: str, fallback: str = "Bengaluru") -> tuple[str, str]:
+_NON_INDIA_LOC_RE = re.compile(
+    r"\b(united states|usa|u\.s\.a?|san francisco|new york|nyc|seattle|austin|boston|chicago|los angeles|california|texas|london|united kingdom|uk|singapore|dubai|uae|canada|toronto|vancouver|germany|berlin|europe|eu|australia|sydney|melbourne|japan|tokyo|emea|latam|north america|remote\s*[-–/(]\s*us|us\s+remote)\b",
+    re.I,
+)
+_INDIA_CITY_MAP = (
+    (("bengaluru", "bangalore"), "Bengaluru"),
+    (("gurgaon", "gurugram", "noida", "delhi", "ncr"), "Delhi NCR"),
+    (("mumbai", "thane", "navi mumbai"), "Mumbai"),
+    (("hyderabad",), "Hyderabad"),
+    (("pune",), "Pune"),
+    (("chennai",), "Chennai"),
+    (("jaipur",), "Jaipur"),
+    (("ahmedabad", "surat"), "Gujarat"),
+    (("kolkata",), "Kolkata"),
+    (("kochi",), "Kochi"),
+    (("indore",), "Indore"),
+    (("chandigarh",), "Chandigarh"),
+    (("coimbatore",), "Coimbatore"),
+)
+
+
+def infer_country_and_city(location: str, fallback: str = "") -> tuple[str, str, str]:
     loc = (location or "").strip()
     low = loc.lower()
     if any(k in low for k in ("remote", "anywhere", "work from home", "wfh", "distributed")):
@@ -166,39 +187,33 @@ def infer_indian_city(location: str, fallback: str = "Bengaluru") -> tuple[str, 
     else:
         mode = "Onsite"
 
-    if any(k in low for k in ("bengaluru", "bangalore")):
-        city = "Bengaluru"
-    elif any(k in low for k in ("gurgaon", "gurugram", "noida", "delhi", "ncr")):
-        city = "Delhi NCR"
-    elif any(k in low for k in ("mumbai", "thane", "navi mumbai")):
-        city = "Mumbai"
-    elif "hyderabad" in low:
-        city = "Hyderabad"
-    elif "pune" in low:
-        city = "Pune"
-    elif "chennai" in low:
-        city = "Chennai"
-    elif "jaipur" in low:
-        city = "Jaipur"
-    elif "ahmedabad" in low or "surat" in low:
-        city = "Gujarat"
-    elif "india" in low:
-        city = "Remote India" if mode == "Remote" else fallback
-    elif any(k in low for k in ("san francisco", "new york", "usa", "united states", "us ")):
-        city = "US / Global Hub"
-    else:
-        city = "Remote India" if mode == "Remote" else fallback
+    for keys, label in _INDIA_CITY_MAP:
+        if any(k in low for k in keys):
+            return "India", label, mode
+    if "india" in low or re.search(r",\s*in\b", low):
+        return "India", ("Remote India" if mode == "Remote" else (fallback or "India")), mode
+    if _NON_INDIA_LOC_RE.search(loc):
+        country = "US" if re.search(r"\b(united states|usa|u\.s\.a?|san francisco|new york|nyc|seattle|austin|boston|chicago|los angeles|california|texas|remote\s*[-–/(]\s*us|us\s+remote)\b", low) else "Global"
+        return country, "US / Global Hub", mode
+    return "", ("Remote (Unspecified)" if mode == "Remote" else (fallback or "Unspecified")), mode
+
+
+def infer_indian_city(location: str, fallback: str = "") -> tuple[str, str]:
+    _, city, mode = infer_country_and_city(location, fallback=fallback)
     return city, mode
 
 
-def is_india_eligible(location: str, company_city: str, eco: str) -> bool:
-    low = (location or "").lower()
-    if any(k in low for k in ("india", "bengaluru", "bangalore", "delhi", "ncr", "gurugram", "gurgaon", "noida", "mumbai", "hyderabad", "pune", "chennai", "jaipur", "ahmedabad", "remote", "anywhere", "worldwide")):
-        return True
-    eco_low = eco.lower()
-    if any(k in eco_low for k in ("yc india", "shark tank", "wtfund", "super founders", "pitch to get rich", "rainmatter", "surge")):
-        return True
-    return company_city in ("Bengaluru", "Delhi NCR", "Mumbai", "Hyderabad", "Pune", "Chennai")
+def is_india_eligible(location: str, company_city: str = "", eco: str = "") -> bool:
+    loc = (location or "").strip()
+    if loc:
+        country, _, _ = infer_country_and_city(loc)
+        return country == "India"
+    return company_city in {label for _, label in _INDIA_CITY_MAP}
+
+
+def _fmt_lpa(val: float) -> str:
+    lpa = val / 100_000.0
+    return f"{int(lpa)}" if abs(lpa - round(lpa)) < 0.05 else f"{lpa:.1f}"
 
 
 def extract_comp_india(text: str, ashby_comp: Any = None) -> str:
@@ -212,9 +227,16 @@ def extract_comp_india(text: str, ashby_comp: Any = None) -> str:
     if isinstance(ashby_comp, dict):
         for c in ashby_comp.get("summaryComponents") or []:
             if isinstance(c, dict) and str(c.get("compensationType") or "").lower() == "salary" and c.get("minValue"):
-                lo = int(c["minValue"]) // 1000
-                hi = int(c["maxValue"]) // 1000 if c.get("maxValue") else lo
-                sal_str = f"${lo}k–${hi}k" if hi > lo else f"${lo}k"
+                cur = str(c.get("currencyCode") or "USD").upper()
+                min_v = float(c["minValue"])
+                max_v = float(c["maxValue"]) if c.get("maxValue") else min_v
+                if cur == "INR":
+                    lo_s, hi_s = _fmt_lpa(min_v), _fmt_lpa(max_v)
+                    sal_str = f"₹{lo_s}–{hi_s} LPA" if hi_s != lo_s else f"₹{lo_s} LPA"
+                else:
+                    sym = {"USD": "$", "EUR": "€", "GBP": "£", "SGD": "S$"}.get(cur, f"{cur} ")
+                    lo, hi = int(min_v) // 1000, int(max_v) // 1000
+                    sal_str = f"{sym}{lo}k–{sym}{hi}k" if hi > lo else f"{sym}{lo}k"
                 break
     if not sal_str:
         for m in _SAL_USD_RE.finditer(plain):
@@ -235,34 +257,30 @@ def extract_comp_india(text: str, ashby_comp: Any = None) -> str:
 
 
 def estimate_stage_benchmark(row: dict[str, str]) -> str:
-    """Transparent Indian market cash+ESOP benchmark when JD omits numbers."""
-    tier = row.get("Size Tier", "")
-    track = row.get("Role Track", "")
-    is_eng = track in _ENG_TRACKS
-    if "True Founding" in tier:
-        return "Est. ₹18–35 LPA + 0.5–1.5% ESOPs" if is_eng else "Est. ₹12–22 LPA + ESOPs"
-    if "Early Seed" in tier:
-        return "Est. ₹20–40 LPA + 0.1–0.5% ESOPs" if is_eng else "Est. ₹14–25 LPA + ESOPs"
-    if "Series A/B" in tier:
-        return "Est. ₹25–50 LPA + ESOPs" if is_eng else "Est. ₹15–32 LPA + ESOPs"
-    return "Est. ₹28–60+ LPA (Scaleup CTC)" if is_eng else "Market CTC + Bonus"
+    """Do not fabricate salary or ESOP benchmarks when compensation is undisclosed."""
+    return ""
 
 
 def _parse_date(val: Any) -> str:
-    if isinstance(val, (int, float)):
+    if isinstance(val, (int, float)) and val > 0:
         ts = float(val) / 1000.0 if val > 1e11 else float(val)
         return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
     if isinstance(val, str):
         m = re.match(r"(\d{4}-\d{2}-\d{2})", val.strip())
         if m:
             return m.group(1)
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return "unknown"
 
 
 def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str, source: str, comp: str, mode_override: str = "", exp_hint: str = "") -> dict[str, str]:
     tsize = int(meta.get("team_size") or 0)
-    city, inferred_mode = infer_indian_city(loc, fallback=str(meta.get("city") or "Bengaluru"))
+    country, city, inferred_mode = infer_country_and_city(loc, fallback="")
+    if not country and source == "SmartRecruiters":
+        country = "India"
+        if city == "Unspecified":
+            city = str(meta.get("city") or "India")
     mode = mode_override or inferred_mode
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     row = {
         "Company": str(meta["organization"]),
         "Role/Title": title,
@@ -278,14 +296,17 @@ def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str,
         "Salary / ESOPs": comp,
         "Stage Benchmark": "",
         "OSS Repo": str(meta.get("github_repo") or ""),
+        "Country": country or "Unspecified",
         "City Hub": city,
         "Location": loc or city,
         "Work Mode": mode,
         "Posted Date": posted,
+        "Fetched At": now_iso,
+        "Last Verified": now_iso,
+        "Status": "active",
         "Application Link": link,
         "Source": source,
     }
-    row["Stage Benchmark"] = estimate_stage_benchmark(row)
     if row["Role Track"] == "Founding Engineer":
         row["Founding Signal"] = "Exact Founding Title"
     elif is_effective_founding(row):
@@ -328,7 +349,7 @@ def fetch_greenhouse_india(board: dict[str, Any], fetch_json: Any = _fetch_json)
         if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
             continue
         desc = str(job.get("content") or "")
-        out.append(_job_row(board, title, loc, link, _parse_date(job.get("updated_at") or job.get("first_published")), "Greenhouse", extract_comp_india(desc), exp_hint=desc))
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("first_published") or job.get("updated_at")), "Greenhouse", extract_comp_india(desc), exp_hint=desc))
     return out
 
 
@@ -509,26 +530,62 @@ def fetch_rainmatter_portfolio(cfg: dict[str, Any], fetch_text: Any = _fetch_tex
 
 def _domain_stem(website: str) -> str:
     try:
-        host = urllib.parse.urlparse(website).netloc.lower().lstrip("www.")
+        host = urllib.parse.urlparse(website).netloc.lower().removeprefix("www.")
         return re.sub(r"[^a-z0-9-]", "", host.split(".")[0])
     except Exception:
         return ""
 
 
+def _board_matches_company(board_name: str, target_org: str, website: str = "") -> bool:
+    """Verify an auto-probed ATS board actually belongs to the target company."""
+    b_norm = re.sub(r"[^a-z0-9]+", " ", (board_name or "").lower()).strip()
+    t_norm = re.sub(r"[^a-z0-9]+", " ", (target_org or "").lower()).strip()
+    stem = _domain_stem(website)
+    if not b_norm:
+        return len(re.sub(r"[^a-z0-9]", "", t_norm)) >= 4
+    t_tokens = {tok for tok in t_norm.split() if len(tok) >= 3 and tok not in ("inc", "labs", "tech", "india", "technologies", "private", "limited")}
+    if stem and len(stem) >= 4 and stem in b_norm.replace(" ", ""):
+        return True
+    if any(tok in b_norm for tok in t_tokens):
+        return True
+    return False
+
+
 def _probe_india_ats(meta: dict[str, Any], fetch_json: Any) -> tuple[str, str, list[dict[str, str]]]:
-    slugs = [s for s in (str(meta.get("slug") or ""), _domain_stem(str(meta.get("website") or ""))) if s]
+    slugs = [s for s in (str(meta.get("slug") or ""), _domain_stem(str(meta.get("website") or ""))) if len(s) >= 4]
+    target_org = str(meta.get("organization") or "")
+    website = str(meta.get("website") or "")
     for cand in list(dict.fromkeys(slugs)):
-        for ats, fn, burl in (
-            ("Ashby (Auto)", fetch_ashby_india, f"https://jobs.ashbyhq.com/{cand}"),
-            ("Greenhouse (Auto)", fetch_greenhouse_india, f"https://boards.greenhouse.io/{cand}"),
-            ("Lever (Auto)", fetch_lever_india, f"https://jobs.lever.co/{cand}"),
-        ):
-            try:
-                jobs = fn({**meta, "slug": cand}, fetch_json=fetch_json)
-                if jobs:
-                    return ats, burl, jobs
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
-                pass
+        try:
+            ashby_data = fetch_json(f"https://api.ashbyhq.com/posting-api/job-board/{cand}?includeCompensation=true")
+            org_name = str(((ashby_data.get("organization") or {}).get("name") if isinstance(ashby_data, dict) else "") or "")
+            if org_name and not _board_matches_company(org_name, target_org, website):
+                ashby_jobs = []
+            else:
+                ashby_jobs = fetch_ashby_india({**meta, "slug": cand}, fetch_json=lambda _u, _d=ashby_data: _d)
+            if ashby_jobs:
+                return "Ashby (Auto)", f"https://jobs.ashbyhq.com/{cand}", ashby_jobs
+        except Exception:
+            pass
+
+        try:
+            gh_meta = fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{cand}")
+            gh_name = str((gh_meta.get("name") if isinstance(gh_meta, dict) else "") or "")
+            if gh_name and not _board_matches_company(gh_name, target_org, website):
+                gh_jobs = []
+            else:
+                gh_jobs = fetch_greenhouse_india({**meta, "slug": cand}, fetch_json=fetch_json)
+            if gh_jobs:
+                return "Greenhouse (Auto)", f"https://boards.greenhouse.io/{cand}", gh_jobs
+        except Exception:
+            pass
+
+        try:
+            lv_jobs = fetch_lever_india({**meta, "slug": cand}, fetch_json=fetch_json)
+            if lv_jobs:
+                return "Lever (Auto)", f"https://jobs.lever.co/{cand}", lv_jobs
+        except Exception:
+            pass
     return "", "", []
 
 
@@ -893,26 +950,33 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
             }
         )
 
+    board_health: dict[str, Any] = {"ok": 0, "empty": 0, "failed": []}
     with ThreadPoolExecutor(max_workers=12) as pool:
         futs = {pool.submit(fn, b, fetch_json=fetch_json): f"{ats}:{b['slug']}" for ats, fn, b in board_specs}
         for ats, fn, b in keka_specs:
             futs[pool.submit(fn, b, fetch_json=fetch_json, fetch_text=fetch_text)] = f"{ats}:{b['slug']}"
         for fut, tag in futs.items():
             try:
-                jobs.extend(fut.result())
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError) as exc:
+                found_rows = fut.result()
+                jobs.extend(found_rows)
+                if found_rows:
+                    board_health["ok"] += 1
+                else:
+                    board_health["empty"] += 1
+            except Exception as exc:
                 warnings.append(f"{tag}: {exc}")
+                board_health["failed"].append({"board": tag, "error": str(exc)})
 
     try:
         yc_dir, yc_jobs = fetch_yc_india(cfg.get("yc_india") or {}, fetch_json=fetch_json)
         jobs.extend(yc_jobs)
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError) as exc:
+    except Exception as exc:
         yc_dir = []
         warnings.append(f"yc_india: {exc}")
 
     try:
         rm_dir = fetch_rainmatter_portfolio(cfg.get("rainmatter") or {}, fetch_text=fetch_text)
-    except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+    except Exception as exc:
         rm_dir = []
         warnings.append(f"rainmatter: {exc}")
 
@@ -944,8 +1008,8 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
                 "stage": it.get("round_stage") or "Seed / Growth",
                 "batch": f"{it.get('amount_label') or 'Funded'} {it.get('round_stage') or ''}".strip(),
                 "team_size": 0,
-                "city": "Bengaluru",
-                "website": f"https://{slug}.com" if slug else "",
+                "city": "",
+                "website": "",
             }
             ats, burl, found = _probe_india_ats(meta, fetch_json)
             if not found and hslug and hslug != slug:
@@ -985,9 +1049,9 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
         dedup_jobs.append(j)
     dedup_jobs.sort(
         key=lambda x: (
+            1 if x.get("Posted Date", "unknown") != "unknown" else 0,
+            x.get("Posted Date", "") if x.get("Posted Date", "unknown") != "unknown" else "",
             1 if is_effective_founding(x) else 0,
-            1 if "Scaleup" not in x.get("Size Tier", "") else 0,
-            x["Posted Date"],
         ),
         reverse=True,
     )
@@ -1017,5 +1081,6 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
         "jobs": dedup_jobs,
         "funding_news": funding_news,
         "funding_patterns": funding_patterns,
+        "board_health": board_health,
         "warnings": warnings,
     }

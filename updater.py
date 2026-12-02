@@ -57,10 +57,14 @@ JOB_FIELDS = [
     "Salary / ESOPs",
     "Stage Benchmark",
     "OSS Repo",
+    "Country",
     "City Hub",
     "Location",
     "Work Mode",
     "Posted Date",
+    "Fetched At",
+    "Last Verified",
+    "Status",
     "Application Link",
     "Source",
 ]
@@ -160,14 +164,21 @@ def update_velocity_history(
         except ValueError:
             pass
 
+    prev_active: set[str] = set(prev.get("active_urls") or prev_seen.keys())
+    cur_links: set[str] = set()
+    trusted_cutoff = cur_dt - timedelta(days=3)
+
     for j in jobs:
         lk = str(j.get("Application Link") or "").strip()
         if not lk:
             continue
+        cur_links.add(lk)
+        pdate = str(j.get("Posted Date") or "").strip()
+        has_valid_date = bool(re.match(r"^\d{4}-\d{2}-\d{2}$", pdate))
         if lk in prev_seen:
             fs = prev_seen[lk]
-        elif not has_prior and re.match(r"^\d{4}-\d{2}-\d{2}$", str(j.get("Posted Date") or "")):
-            fs = f"{j['Posted Date']}T00:00:00Z"
+        elif not has_prior and has_valid_date:
+            fs = f"{pdate}T00:00:00Z"
         else:
             fs = now_iso
         updated_seen[lk] = fs
@@ -175,7 +186,16 @@ def update_velocity_history(
             fs_dt = datetime.strptime(fs[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
         except ValueError:
             fs_dt = cur_dt
-        job_meta[lk] = {"first_seen": fs, "is_new_today": fs_dt >= cutoff_new}
+        is_recent_post = False
+        if has_valid_date:
+            try:
+                p_dt = datetime.strptime(pdate, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                is_recent_post = p_dt >= trusted_cutoff
+            except ValueError:
+                is_recent_post = False
+        job_meta[lk] = {"first_seen": fs, "is_new_today": is_recent_post and (fs_dt >= cutoff_new)}
+
+    removed_urls = sorted(prev_active - cur_links) if has_prior else []
 
     cur_counts: dict[str, int] = {}
     spikes: list[dict[str, Any]] = []
@@ -195,6 +215,9 @@ def update_velocity_history(
             {
                 "last_run_at": now_iso,
                 "job_first_seen": updated_seen,
+                "active_urls": sorted(cur_links),
+                "removed_count": len(removed_urls),
+                "recently_removed": removed_urls[:100],
                 "prev_company_counts": cur_counts,
             },
             indent=2,
@@ -274,6 +297,7 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
         jobs = synced["jobs"]
         funding_news = synced["funding_news"]
         funding_patterns = synced.get("funding_patterns") or {}
+        board_health = synced.get("board_health") or {}
         warnings = synced["warnings"]
     else:
         startups = load_csv(STARTUPS_CSV)
@@ -286,6 +310,7 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
                 prev = {}
         funding_news = prev.get("funding_news", [])
         funding_patterns = prev.get("funding_patterns", {})
+        board_health = {}
         warnings = []
 
     role_counts = Counter(j["Company"].strip().lower() for j in jobs)
@@ -351,6 +376,12 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
         "city_counts": dict(Counter(j.get("City Hub", "") for j in jobs)),
         "track_counts": dict(Counter(j.get("Role Track", "") for j in jobs)),
         "link_health": {"checked_at": lh.get("checked_at", ""), "total_urls": lh.get("total_urls", 0), "summary": lh.get("summary", {})},
+        "sync_health": {
+            "boards_ok": board_health.get("ok", 0),
+            "boards_empty": board_health.get("empty", 0),
+            "boards_failed": board_health.get("failed", []),
+            "warnings_count": len(warnings),
+        },
         "startups": startups,
         "jobs": enriched_jobs,
         "funding_news": funding_news,

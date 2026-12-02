@@ -28,7 +28,7 @@ class TestIndiaStartupsHub(unittest.TestCase):
         self.assertFalse(sync_india_startups.is_effective_founding({"Role Track": "Operations & People", "Team Size": "4"}))
         self.assertFalse(sync_india_startups.is_effective_founding({"Role Track": "Product Management", "Team Size": "8"}))
         self.assertFalse(sync_india_startups.is_effective_founding({"Role Track": "Design & UX", "Team Size": "5"}))
-        self.assertIn("ESOPs", sync_india_startups.estimate_stage_benchmark({"Size Tier": "True Founding (1–10)", "Role Track": "Systems & Infra"}))
+        self.assertEqual(sync_india_startups.estimate_stage_benchmark({"Size Tier": "True Founding (1–10)", "Role Track": "Systems & Infra"}), "")
 
         self.assertEqual(sync_india_startups.extract_comp_india("CTC: ₹24 - ₹36 LPA + ESOPs"), "₹24–36 LPA + ESOPs")
         self.assertEqual(sync_india_startups.extract_funding_meta("Smallest raises $4M Seed from 3One4"), ("Smallest", "$4M", "Seed"))
@@ -240,6 +240,67 @@ class TestIndiaStartupsHub(unittest.TestCase):
         self.assertEqual(sr[0]["Source"], "SmartRecruiters")
         self.assertEqual(sr[0]["City Hub"], "Hyderabad")
         self.assertEqual(sr[0]["Experience"], "Staff / Lead (6+ yrs)")
+
+    def test_batch1_trust_and_data_integrity(self) -> None:
+        # 1. Location & Remote-US isolation
+        self.assertEqual(sync_india_startups.infer_country_and_city("Remote - US"), ("US", "US / Global Hub", "Remote"))
+        self.assertFalse(sync_india_startups.is_india_eligible("Remote - US", "Bengaluru", "YC India"))
+        self.assertFalse(sync_india_startups.is_india_eligible("Anywhere", "Bengaluru", "VC / AI"))
+        self.assertFalse(sync_india_startups.is_india_eligible("San Francisco, CA", "Bengaluru", "YC India"))
+        self.assertTrue(sync_india_startups.is_india_eligible("Remote, India", "", ""))
+
+        # 2. Missing dates -> "unknown" and Greenhouse first_published priority
+        self.assertEqual(sync_india_startups._parse_date(None), "unknown")
+        self.assertEqual(sync_india_startups._parse_date("bad-date"), "unknown")
+        gh_jobs = sync_india_startups.fetch_greenhouse_india(
+            {"slug": "demo", "organization": "Demo", "city": "Bengaluru"},
+            fetch_json=lambda u: {"jobs": [{"title": "Backend Engineer", "absolute_url": "https://boards.greenhouse.io/demo/jobs/1", "location": {"name": "Bengaluru, India"}, "first_published": "2026-06-01T10:00:00Z", "updated_at": "2026-12-01T10:00:00Z"}]},
+        )
+        self.assertEqual(gh_jobs[0]["Posted Date"], "2026-06-01")
+        self.assertEqual(gh_jobs[0]["Country"], "India")
+        self.assertEqual(gh_jobs[0]["Status"], "active")
+
+        # 3. Ashby INR currency formatting (never $...k)
+        inr_comp = sync_india_startups.extract_comp_india(
+            "",
+            ashby_comp={"summaryComponents": [{"compensationType": "Salary", "currencyCode": "INR", "minValue": 2400000, "maxValue": 3600000}]},
+        )
+        self.assertEqual(inr_comp, "₹24–36 LPA")
+
+        # 4. www prefix bug & board ownership verification
+        self.assertEqual(sync_india_startups._domain_stem("https://wise.com"), "wise")
+        self.assertEqual(sync_india_startups._domain_stem("https://www.workable.com"), "workable")
+        ats, _, jobs = sync_india_startups._probe_india_ats(
+            {"slug": "wise", "organization": "WisePay India", "website": "https://wise.com", "city": "Bengaluru"},
+            fetch_json=lambda u: {"organization": {"name": "Unrelated Other Corp"}, "jobs": [{"title": "Eng", "jobUrl": "https://jobs.ashbyhq.com/wise/1", "location": "Bengaluru, India"}]} if "ashbyhq" in u else {},
+        )
+        self.assertEqual((ats, jobs), ("", []))
+
+        # 5. Untrusted/unknown dates never show NEW, and removed jobs are tracked
+        with tempfile.TemporaryDirectory() as tmp:
+            hist = Path(tmp) / "history.json"
+            t0 = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+            updater.update_velocity_history(
+                [{"Company": "Demo", "Open Roles": "1"}],
+                [{"Company": "Demo", "Posted Date": "2026-12-01", "Application Link": "https://demo/1"}],
+                history_path=hist,
+                now=t0,
+            )
+            t1 = t0 + timedelta(hours=12)
+            vel, _ = updater.update_velocity_history(
+                [{"Company": "Demo", "Open Roles": "2"}],
+                [
+                    {"Company": "Demo", "Posted Date": "unknown", "Application Link": "https://demo/unknown"},
+                    {"Company": "Demo", "Posted Date": "2026-10-01", "Application Link": "https://demo/stale"},
+                ],
+                history_path=hist,
+                now=t1,
+            )
+            self.assertFalse(vel["https://demo/unknown"]["is_new_today"])
+            self.assertFalse(vel["https://demo/stale"]["is_new_today"])
+            import json as _json
+            saved_h = _json.loads(hist.read_text(encoding="utf-8"))
+            self.assertEqual(saved_h["removed_count"], 1)
 
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():

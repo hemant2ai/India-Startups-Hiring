@@ -210,9 +210,9 @@
         <input type="checkbox" id="f-india" checked /> India-Only
       </label>
       <select id="f-sort">
+        <option value="newest">Sort: Newest Posted</option>
         <option value="founding">Sort: Founding Builders First</option>
         <option value="team">Sort: Smallest Team First</option>
-        <option value="newest">Sort: Newest Posted</option>
       </select>
     </div>
 
@@ -502,7 +502,7 @@ function syncUrl() {
   const p = new URLSearchParams();
   if (activeChip !== "all") p.set("chip", activeChip);
   const map = { q:"f-search", city:"f-city", track:"f-track", exp:"f-exp", eco:"f-eco", team:"f-team", mode:"f-mode", sort:"f-sort" };
-  Object.entries(map).forEach(([k, id]) => { const v = document.getElementById(id).value.trim(); if (v && v !== "0" && v !== "founding") p.set(k, v); });
+  Object.entries(map).forEach(([k, id]) => { const v = document.getElementById(id).value.trim(); if (v && v !== "0" && v !== "newest") p.set(k, v); });
   if (!document.getElementById("f-india").checked) p.set("global", "1");
   history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
 }
@@ -541,6 +541,7 @@ function applyJobFilters() {
 
   filteredJobs = (hub.jobs || []).filter(j => {
     const tnum = Number(j["Team Size"]) || 999;
+    if ((indiaOnly || activeChip === "india") && j["Country"] && j["Country"] !== "India") return false;
     if ((indiaOnly || activeChip === "india") && j["City Hub"] === "US / Global Hub") return false;
     if (activeChip === "fresher" && j["Experience"] !== "Intern / Fresher (0-1 yr)") return false;
     if (activeChip === "new" && !j.is_new_today) return false;
@@ -566,9 +567,14 @@ function applyJobFilters() {
     return true;
   });
 
+  const dateCmp = (a, b) => {
+    const da = a["Posted Date"] && a["Posted Date"] !== "unknown" ? a["Posted Date"] : "";
+    const db = b["Posted Date"] && b["Posted Date"] !== "unknown" ? b["Posted Date"] : "";
+    return db.localeCompare(da);
+  };
   if (sort === "team") filteredJobs.sort((a, b) => (Number(a["Team Size"]) || 999) - (Number(b["Team Size"]) || 999));
-  else if (sort === "newest") filteredJobs.sort((a, b) => (b["Posted Date"] || "").localeCompare(a["Posted Date"] || ""));
-  else filteredJobs.sort((a, b) => ((b.is_founding_builder ? 1 : 0) - (a.is_founding_builder ? 1 : 0)) || ((b.is_seed_stage ? 1 : 0) - (a.is_seed_stage ? 1 : 0)) || ((Number(a["Team Size"]) || 999) - (Number(b["Team Size"]) || 999)));
+  else if (sort === "founding") filteredJobs.sort((a, b) => ((b.is_founding_builder ? 1 : 0) - (a.is_founding_builder ? 1 : 0)) || ((b.is_seed_stage ? 1 : 0) - (a.is_seed_stage ? 1 : 0)) || dateCmp(a, b));
+  else filteredJobs.sort((a, b) => dateCmp(a, b) || ((b.is_founding_builder ? 1 : 0) - (a.is_founding_builder ? 1 : 0)));
 
   jPage = 1;
   syncUrl();
@@ -588,7 +594,7 @@ function renderJobs() {
     const founderSearch = `https://www.google.com/search?q=${encodeURIComponent(`site:linkedin.com/in ("Founder" OR "CTO") "${j.Company}"`)}`;
     const compTxt = j["Salary / ESOPs"]
       ? `<span style="color:#4ade80">${esc(j["Salary / ESOPs"])}</span>`
-      : `<span style="color:#98a9ce">${esc(j["Stage Benchmark"] || "Stage Benchmark")}</span>`;
+      : `<span style="color:#98a9ce">Not disclosed</span>`;
     const newBadge = j.is_new_today ? ` <span class="pill p-green">NEW</span>` : "";
     const spikeBadge = j.is_hiring_spike ? ` <span class="pill p-shark">Hiring Spike</span>` : "";
     return `
@@ -834,11 +840,11 @@ document.getElementById("btn-reset").onclick = () => {
   activeChip = "all"; document.querySelectorAll("#quick-chips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
   ["f-search","f-city","f-track","f-exp","f-eco","f-mode"].forEach(id => document.getElementById(id).value = "");
   document.getElementById("f-india").checked = true;
-  document.getElementById("f-team").value = "0"; document.getElementById("f-sort").value = "founding";
+  document.getElementById("f-team").value = "0"; document.getElementById("f-sort").value = "newest";
   applyJobFilters();
 };
 document.getElementById("btn-export-csv").onclick = () => {
-  const cols = ["Company","Role/Title","Role Track","Experience","Ecosystem","City Hub","Work Mode","Team Size","Salary / ESOPs","Application Link"];
+  const cols = ["Company","Role/Title","Role Track","Experience","Ecosystem","Country","City Hub","Work Mode","Team Size","Salary / ESOPs","Posted Date","Fetched At","Last Verified","Status","Application Link"];
   const lines = [cols.join(","), ...filteredJobs.map(j => cols.map(k => `"${String(j[k]??"").replace(/"/g,'""')}"`).join(","))];
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = "india_startup_jobs.csv"; a.click();
 };
