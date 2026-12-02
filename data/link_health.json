@@ -1,29 +1,13 @@
 {
-  "checked_at": "2026-12-02T13:36:54Z",
-  "total_urls": 95,
+  "checked_at": "2026-12-02T13:43:10Z",
+  "total_urls": 57,
   "summary": {
-    "ok": 88,
+    "ok": 51,
     "protected": 2,
     "broken": 1,
-    "unreachable": 4
+    "unreachable": 3
   },
   "urls": {
-    "https://bluetokaicoffee.com": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://blix.in": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://blostem.com/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/devrev": {
-      "status": "ok",
-      "code": 200
-    },
     "https://boards.greenhouse.io/razorpaysoftwareprivatelimited": {
       "status": "ok",
       "code": 200
@@ -32,19 +16,19 @@
       "status": "ok",
       "code": 200
     },
-    "https://boards.greenhouse.io/observeai": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/zscaler": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/rubrik": {
-      "status": "protected",
-      "code": 403
-    },
     "https://bharatkesuperfounders.com": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://blix.in": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/stage": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/observeai": {
       "status": "ok",
       "code": 200
     },
@@ -52,7 +36,27 @@
       "status": "ok",
       "code": 200
     },
-    "https://boards.greenhouse.io/porter": {
+    "https://boards.greenhouse.io/devrev": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/zscaler": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://bluetokaicoffee.com": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/rubrik": {
+      "status": "protected",
+      "code": 403
+    },
+    "https://jobs.ashbyhq.com/atlan": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/bolna": {
       "status": "ok",
       "code": 200
     },
@@ -64,25 +68,25 @@
       "status": "ok",
       "code": 200
     },
+    "https://jobs.ashbyhq.com/bureau": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/cardboard": {
+      "status": "ok",
+      "code": 200
+    },
     "https://careers.smartrecruiters.com/Freshworks": {
       "status": "ok",
       "code": 200
     },
-    "https://capitalmind.in": {
+    "https://boards.greenhouse.io/porter": {
       "status": "ok",
       "code": 200
     },
     "https://dmodot.in": {
       "status": "unreachable",
       "code": 0
-    },
-    "https://boards.greenhouse.io/stage": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://fi.money/": {
-      "status": "ok",
-      "code": 200
     },
     "https://careers.smartrecruiters.com/NielsenIQ": {
       "status": "ok",
@@ -92,19 +96,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://actlogica.com/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://castler.com/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://consciouschemist.com": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/atlan": {
+    "https://jobs.ashbyhq.com/smallest": {
       "status": "ok",
       "code": 200
     },
@@ -112,67 +104,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/cardboard": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/bolna": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/headout": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/bureau": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://indiagold.co/gold-loan": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/sarvam": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://careers.smartrecruiters.com/BoschGroup": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/signoz": {
-      "status": "ok",
-      "code": 200
-    },
     "https://jobs.ashbyhq.com/plane": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/smallest": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://investindus.com/nz": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.lever.co/fampay": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://joinditto.in/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.lever.co/meesho": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://indiadatahub.com/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://goalteller.com/": {
       "status": "ok",
       "code": 200
     },
@@ -180,51 +112,23 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.lever.co/fi": {
+    "https://jobs.ashbyhq.com/headout": {
       "status": "ok",
       "code": 200
     },
-    "https://goldenpi.com/": {
+    "https://jobs.ashbyhq.com/sarvam": {
       "status": "ok",
       "code": 200
     },
-    "https://fold.money/": {
+    "https://jobs.ashbyhq.com/signoz": {
       "status": "ok",
       "code": 200
     },
-    "https://perforacare.com": {
+    "https://consciouschemist.com": {
       "status": "ok",
       "code": 200
     },
-    "https://jupiter.money/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.lever.co/cred": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jupiter.money/careers/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://m2pfintech.com/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://quicko.com/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://philocaly.in": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://kalpi.ai/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://neysa.ai/": {
+    "https://jobs.lever.co/fampay": {
       "status": "ok",
       "code": 200
     },
@@ -232,11 +136,11 @@
       "status": "ok",
       "code": 200
     },
-    "https://rupeeflo.com": {
+    "https://skippi.in": {
       "status": "ok",
       "code": 200
     },
-    "https://skippi.in": {
+    "https://careers.smartrecruiters.com/BoschGroup": {
       "status": "ok",
       "code": 200
     },
@@ -248,11 +152,15 @@
       "status": "unreachable",
       "code": 0
     },
-    "https://pensionbox.in/": {
+    "https://jobs.lever.co/cred": {
       "status": "ok",
       "code": 200
     },
-    "https://valuenable.in/": {
+    "https://philocaly.in": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jupiter.money/careers/": {
       "status": "ok",
       "code": 200
     },
@@ -260,7 +168,15 @@
       "status": "ok",
       "code": 200
     },
-    "https://sensibull.com/": {
+    "https://perforacare.com": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://www.browserstack.com/careers": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://www.beyondsnack.in": {
       "status": "ok",
       "code": 200
     },
@@ -272,63 +188,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://snitch.keka.com/careers/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.browserstack.com/careers": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.assetplus.in/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://tartanhq.keka.com/careers/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://oneassure.in": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.cloudtailor.com": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.beyondsnack.in": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.cardekho.com": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://thefinancialist.co.in/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://primeinvestor.in": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.jodo.in/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.mprofit.in/": {
-      "status": "ok",
-      "code": 200
-    },
     "https://www.rocketlane.com": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.nullpointer.in/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.digio.in/": {
       "status": "ok",
       "code": 200
     },
@@ -336,31 +196,27 @@
       "status": "ok",
       "code": 200
     },
-    "https://www.hissa.com/": {
+    "https://www.cloudtailor.com": {
       "status": "ok",
       "code": 200
     },
-    "https://www.beyondirr.tech/": {
+    "https://snitch.keka.com/careers/": {
       "status": "ok",
       "code": 200
     },
-    "https://riainsurance.com/": {
+    "https://www.cardekho.com": {
       "status": "ok",
       "code": 200
     },
-    "https://www.card91.io/": {
+    "https://tartanhq.keka.com/careers/": {
       "status": "ok",
       "code": 200
     },
-    "https://www.tijorifinance.com/": {
+    "https://jobs.lever.co/meesho": {
       "status": "ok",
       "code": 200
     },
-    "https://www.procol.io/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.kambala.co.in/": {
+    "https://neysa.ai/": {
       "status": "ok",
       "code": 200
     },
@@ -368,23 +224,15 @@
       "status": "broken",
       "code": 404
     },
-    "https://www.streak.tech/": {
+    "https://www.cinnamonkitchen.in": {
       "status": "ok",
       "code": 200
     },
-    "https://www.smallcase.com/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.wintwealth.com/": {
+    "https://jobs.lever.co/fi": {
       "status": "ok",
       "code": 200
     },
     "https://getawhey.in": {
-      "status": "unreachable",
-      "code": 0
-    },
-    "https://www.cinnamonkitchen.in": {
       "status": "unreachable",
       "code": 0
     }
