@@ -88,6 +88,11 @@
     "enabled": true,
     "portfolio_url": "https://rainmatter.com/portfolio/"
   },
+  "vc_boards": [
+    { "vc_name": "3one4 Capital", "vc_backers": "3one4 Capital", "ecosystem": "3one4 Portfolio", "url": "https://3one4capital.getro.com/jobs" },
+    { "vc_name": "Elevation Capital", "vc_backers": "Elevation Capital", "ecosystem": "Elevation Portfolio", "url": "https://elevationcapital.getro.com/jobs" },
+    { "vc_name": "Accel", "vc_backers": "Accel", "ecosystem": "Accel Portfolio", "url": "https://jobs.accel.com/jobs" }
+  ],
   "funding_rss": [
     { "name": "Entrackr", "url": "https://entrackr.com/rss", "region": "India" },
     { "name": "Inc42", "url": "https://inc42.com/feed/", "region": "India" },

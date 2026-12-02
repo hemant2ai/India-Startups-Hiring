@@ -469,6 +469,63 @@ def fetch_smartrecruiters_india(board: dict[str, Any], fetch_json: Any = _fetch_
     return out
 
 
+_NEXT_DATA_RE = re.compile(r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', re.S | re.I)
+_GETRO_STAGE_MAP = {
+    "pre_seed": "Pre-Seed",
+    "seed": "Seed",
+    "series_a": "Series A",
+    "series_b": "Series B",
+    "series_c": "Series C",
+    "series_d": "Growth",
+    "growth": "Growth",
+    "ipo": "Unicorn / Scaleup",
+}
+
+
+def fetch_getro_vc_india(board: dict[str, Any], fetch_text: Any = _fetch_text) -> list[dict[str, str]]:
+    """Fetch India-eligible portfolio roles from Getro-powered VC job boards via SSR __NEXT_DATA__."""
+    url = str(board.get("url") or "").strip()
+    if not url:
+        return []
+    raw = fetch_text(url)
+    m = _NEXT_DATA_RE.search(raw)
+    if not m:
+        return []
+    data = json.loads(m.group(1))
+    found = (((data.get("props") or {}).get("pageProps") or {}).get("initialState") or {}).get("jobs", {}).get("found") or []
+    out: list[dict[str, str]] = []
+    vc_name = str(board.get("vc_name") or board.get("organization") or "Indian VC")
+    for job in found:
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("title") or "")).strip()
+        link = str(job.get("url") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        locs = job.get("locations") or []
+        loc = ", ".join(str(x).strip() for x in locs if str(x).strip()) if isinstance(locs, list) else str(locs or "")
+        if not is_india_eligible(loc):
+            continue
+        org = job.get("organization") if isinstance(job.get("organization"), dict) else {}
+        org_name = html.unescape(str(org.get("name") or "")).strip()
+        if not org_name:
+            continue
+        raw_stage = str(org.get("stage") or "").lower().strip()
+        stage = _GETRO_STAGE_MAP.get(raw_stage, "Seed / Growth")
+        meta = {
+            "organization": org_name,
+            "vc_backers": str(board.get("vc_backers") or vc_name),
+            "ecosystem": str(board.get("ecosystem") or f"VC Portfolio ({vc_name})"),
+            "stage": stage,
+            "batch": stage,
+            "team_size": 0,
+            "city": "",
+        }
+        posted = _parse_date(job.get("createdAt") or job.get("postedAt") or job.get("publishedAt"))
+        out.append(_job_row(meta, title, loc, link, posted, f"VC Board ({vc_name})", ""))
+    return out
+
+
 _RM_CARD_RE = re.compile(r'<li[^>]+class=["\'][^"\']*portfolio-card[^"\']*["\'][^>]*>(.*?)</li>', re.S | re.I)
 _RM_DESC_RE = re.compile(r'<p[^>]+class=["\'][^"\']*description[^"\']*["\'][^>]*>(.*?)</p>', re.S | re.I)
 _RM_CAT_RE = re.compile(r'/screenshots/([a-z0-9_-]+)/', re.I)
@@ -1002,6 +1059,19 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
     except Exception as exc:
         rm_dir = []
         warnings.append(f"rainmatter: {exc}")
+
+    for vb in cfg.get("vc_boards", []):
+        vname = str(vb.get("vc_name") or vb.get("url") or "vc_board")
+        try:
+            vjobs = fetch_getro_vc_india(vb, fetch_text=fetch_text)
+            jobs.extend(vjobs)
+            if vjobs:
+                board_health["ok"] += 1
+            else:
+                board_health["empty"] += 1
+        except Exception as exc:
+            warnings.append(f"VC:{vname}: {exc}")
+            board_health["failed"].append({"board": f"VC:{vname}", "error": str(exc)})
 
     funding_news = fetch_india_funding_rss(cfg.get("funding_rss") or [], fetch_text=fetch_text)
 

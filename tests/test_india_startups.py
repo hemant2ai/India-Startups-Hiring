@@ -336,6 +336,24 @@ class TestIndiaStartupsHub(unittest.TestCase):
             self.assertIn("Sarvam AI", filtered_digest)
             self.assertNotIn("Composio", filtered_digest)
 
+        getro_html = (
+            '<script id="__NEXT_DATA__" type="application/json">'
+            '{"props":{"pageProps":{"initialState":{"jobs":{"found":['
+            '{"title":"Solutions Engineer","url":"https://unboxrobotics.keka.com/careers/jobdetails/1","locations":["Pune, Maharashtra, India"],"organization":{"name":"Unbox Robotics","stage":"series_a"}},'
+            '{"title":"US Sales Lead","url":"https://example.com/us-job","locations":["San Francisco, CA"],"organization":{"name":"USCo","stage":"series_b"}}'
+            ']}}}}}</script>'
+        )
+        vc_jobs = sync_india_startups.fetch_getro_vc_india(
+            {"vc_name": "3one4 Capital", "url": "https://3one4capital.getro.com/jobs"},
+            fetch_text=lambda u: getro_html,
+        )
+        self.assertEqual(len(vc_jobs), 1)
+        self.assertEqual(vc_jobs[0]["Company"], "Unbox Robotics")
+        self.assertEqual(vc_jobs[0]["Stage"], "Series A")
+        self.assertEqual(vc_jobs[0]["City Hub"], "Pune")
+        self.assertEqual(vc_jobs[0]["Posted Date"], "unknown")
+        self.assertEqual(vc_jobs[0]["Source"], "VC Board (3one4 Capital)")
+
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():
             self.assertGreater(len(updater.load_csv(updater.STARTUPS_CSV)), 25)
