@@ -322,6 +322,20 @@ class TestIndiaStartupsHub(unittest.TestCase):
         self.assertEqual(rm[0]["Career Link"], "")
         self.assertEqual(rm[0]["Website"], "https://actlogica.com/")
 
+        with tempfile.TemporaryDirectory() as tmp:
+            fdir = Path(tmp) / "feeds"
+            sample_jobs = [
+                {"Company": "Sarvam AI", "Role/Title": "AI Engineer", "Role Track": "AI / ML & Agents", "Experience": "Early Career (1-3 yrs)", "City Hub": "Bengaluru", "Country": "India", "Work Mode": "Onsite", "Ecosystem": "VC / AI", "Stage": "Series A", "VC Backers": "Peak XV", "Team Size": "65", "Salary / ESOPs": "", "Posted Date": "2026-12-01", "Application Link": "https://jobs.ashbyhq.com/sarvam/1"},
+                {"Company": "Composio", "Role/Title": "Backend Intern", "Role Track": "Systems & Infra", "Experience": "Intern / Fresher (0-1 yr)", "City Hub": "Remote India", "Country": "India", "Work Mode": "Remote", "Ecosystem": "VC / AI", "Stage": "Seed", "VC Backers": "Elevation", "Team Size": "28", "Salary / ESOPs": "", "Posted Date": "2026-12-02", "Application Link": "https://jobs.ashbyhq.com/composio/2"},
+            ]
+            written = updater.generate_cohort_rss_feeds(sample_jobs, feeds_dir=fdir)
+            self.assertEqual(len(written), 8)
+            self.assertIn("Sarvam AI", (fdir / "ai-ml.xml").read_text(encoding="utf-8"))
+            self.assertIn("Backend Intern", (fdir / "fresher-intern.xml").read_text(encoding="utf-8"))
+            filtered_digest = notify_webhooks.build_digest({"as_of_date": "2026-12-02", "total_startups": 2, "shark_tank_count": 0, "jobs": sample_jobs}, city="Bengaluru")
+            self.assertIn("Sarvam AI", filtered_digest)
+            self.assertNotIn("Composio", filtered_digest)
+
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():
             self.assertGreater(len(updater.load_csv(updater.STARTUPS_CSV)), 25)

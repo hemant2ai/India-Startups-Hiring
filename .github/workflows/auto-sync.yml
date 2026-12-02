@@ -32,5 +32,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add India_Startups_Directory.csv India_Startup_Jobs.csv data/india_startups_hub.json data/history.json data/link_health.json assets/feed.xml README.md
+          git add India_Startups_Directory.csv India_Startup_Jobs.csv data/india_startups_hub.json data/history.json data/link_health.json assets/feed.xml assets/feeds/ README.md
           git diff --cached --quiet || (git commit -m "chore: auto-sync Indian startups & live roles" && git push)

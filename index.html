@@ -173,6 +173,7 @@
       <button class="chip" data-chip="ai">AI / ML &amp; Agents</button>
       <button class="chip" data-chip="oss">OSS PR Backdoor</button>
     </div>
+    <div class="chips" id="saved-searches-bar" style="display:none;margin-top:-2px"></div>
 
     <div class="controls">
       <input type="search" id="f-search" placeholder="Search Snitch, Plane, Sarvam, Composio, TrueFoundry, SDE, Marketplace..." />
@@ -222,6 +223,8 @@
       <div class="meta-actions">
         <span id="lh-pill" class="pill p-green" style="display:none"></span>
         <span id="last-updated"></span>
+        <a class="btn btn-sm" id="btn-rss-feed" href="assets/feed.xml" target="_blank">RSS Feed ↗</a>
+        <button class="btn btn-sm" id="btn-save-search">+ Save Search</button>
         <button class="btn btn-sm" id="btn-export-csv">Export Filtered CSV</button>
         <button class="btn btn-sm" id="btn-reset">Reset All</button>
       </div>
@@ -461,29 +464,42 @@ let cmpIds = [];
 const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 const roleKey = j => j["Application Link"] || `${j.Company}::${j["Role/Title"]}`;
 
-function getTrack() { try { return JSON.parse(localStorage.getItem(TRACKER_KEY) || "{}"); } catch { return {}; } }
+function getTrack() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TRACKER_KEY) || "{}");
+    const migrate = { Outreached: "Applied", Technical: "Interview" };
+    Object.values(raw).forEach(v => { if (v && migrate[v.stage]) v.stage = migrate[v.stage]; });
+    return raw;
+  } catch { return {}; }
+}
 function saveTrack(m) {
   localStorage.setItem(TRACKER_KEY, JSON.stringify(m));
   updateKpis(); renderJobs(); renderPipe();
 }
 function updateKpis() {
   const vals = Object.values(getTrack());
-  const act = vals.filter(v => ["Outreached","Technical","Offer"].includes(v.stage)).length;
+  const act = vals.filter(v => ["Applied","Interview","Offer"].includes(v.stage)).length;
   document.getElementById("kpi-tracker").textContent = `${vals.length} / ${act}`;
 }
 
 window.toggleSave = (k) => {
   const m = getTrack(), j = hub.jobs.find(x => roleKey(x) === k);
   if (m[k]) delete m[k];
-  else m[k] = { stage: "Saved", company: j?.Company || "", role: j?.["Role/Title"] || "", link: j?.["Application Link"] || "" };
+  else m[k] = { stage: "Saved", company: j?.Company || "", role: j?.["Role/Title"] || "", link: j?.["Application Link"] || "", followUp: "", notes: "" };
   saveTrack(m);
 };
 window.cycleStage = (k) => {
-  const stages = ["Outreached", "Technical", "Offer"];
+  const stages = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
   const m = getTrack(), j = hub.jobs.find(x => roleKey(x) === k);
-  const cur = m[k] || { stage: "", company: j?.Company || "", role: j?.["Role/Title"] || "", link: j?.["Application Link"] || "" };
+  const cur = m[k] || { stage: "Saved", company: j?.Company || "", role: j?.["Role/Title"] || "", link: j?.["Application Link"] || "", followUp: "", notes: "" };
   cur.stage = stages[(stages.indexOf(cur.stage) + 1) % stages.length];
   m[k] = cur; saveTrack(m);
+};
+window.updateTrackField = (k, field, val) => {
+  const m = getTrack();
+  if (!m[k]) return;
+  m[k][field] = val;
+  saveTrack(m);
 };
 window.toggleCmp = (k) => {
   const idx = cmpIds.indexOf(k);
@@ -582,7 +598,34 @@ function applyJobFilters() {
   renderJobs();
 }
 
+function updateRssPill() {
+  const city = document.getElementById("f-city").value;
+  const track = document.getElementById("f-track").value;
+  const exp = document.getElementById("f-exp").value;
+  let feed = "assets/feed.xml", label = "RSS Feed ↗";
+  if (activeChip === "ai" || track === "AI / ML & Agents") { feed = "assets/feeds/ai-ml.xml"; label = "AI/ML RSS ↗"; }
+  else if (activeChip === "fresher" || exp === "Intern / Fresher (0-1 yr)") { feed = "assets/feeds/fresher-intern.xml"; label = "Fresher RSS ↗"; }
+  else if (activeChip === "founding") { feed = "assets/feeds/founding-builders.xml"; label = "Founding RSS ↗"; }
+  else if (activeChip === "blr" || city === "Bengaluru") { feed = "assets/feeds/bengaluru.xml"; label = "Bengaluru RSS ↗"; }
+  else if (activeChip === "ncr" || city === "Delhi NCR") { feed = "assets/feeds/delhi-ncr.xml"; label = "Delhi NCR RSS ↗"; }
+  else if (activeChip === "remote") { feed = "assets/feeds/remote-india.xml"; label = "Remote India RSS ↗"; }
+  else if (activeChip === "seed") { feed = "assets/feeds/seed-series-a.xml"; label = "Seed/A RSS ↗"; }
+  else if (activeChip === "d2c") { feed = "assets/feeds/shark-tank-d2c.xml"; label = "Shark Tank RSS ↗"; }
+  const el = document.getElementById("btn-rss-feed");
+  if (el) { el.href = feed; el.textContent = label; }
+}
+
+function formatPostedBadge(posted) {
+  if (!posted || posted === "unknown") return `<span style="color:var(--muted)">Date unknown</span>`;
+  const dt = new Date(`${posted}T00:00:00Z`);
+  if (isNaN(dt.getTime())) return esc(posted);
+  const days = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+  const ageTxt = days === 0 ? "Posted today" : `Posted ${days}d ago`;
+  return days >= 30 ? `${ageTxt} <span class="pill p-amber">Open 30d+ (Verify)</span>` : ageTxt;
+}
+
 function renderJobs() {
+  updateRssPill();
   const trMap = getTrack();
   document.getElementById("result-count").textContent = `Showing ${filteredJobs.length} of ${(hub.jobs || []).length} live Indian roles`;
   const totalP = Math.max(1, Math.ceil(filteredJobs.length / PAGE_SIZE));
@@ -598,18 +641,19 @@ function renderJobs() {
       : `<span style="color:#98a9ce">Not disclosed</span>`;
     const newBadge = j.is_new_today ? ` <span class="pill p-green">NEW</span>` : "";
     const spikeBadge = j.is_hiring_spike ? ` <span class="pill p-shark">Hiring Spike</span>` : "";
+    const ageHtml = formatPostedBadge(j["Posted Date"]);
     return `
       <tr>
         <td><strong>${esc(j.Company)}</strong>${spikeBadge}<span class="small-sub">${esc(j.Source)} ${j["OSS Repo"] ? `• <a href="${esc(j["OSS Repo"])}" target="_blank" style="color:#86efac">GitHub PR ↗</a>` : ""}</span></td>
-        <td><strong>${esc(j["Role/Title"])}</strong>${newBadge}<span class="small-sub">${esc(j["Posted Date"])} • <a href="${founderSearch}" target="_blank" style="color:var(--saffron)">Find Founders ↗</a></span></td>
-        <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span><span class="small-sub">${esc(j["Experience"] || "Early Career (1-3 yrs)")}${j.is_founding_builder ? ` • <span style="color:#e9d5ff">${esc(j["Founding Signal"])}</span>` : ""}</span></td>
-        <td><strong>${esc(j["City Hub"])}</strong><span class="small-sub">${esc(j["Work Mode"])} • ${esc(j.Location)}</span></td>
+        <td><strong>${esc(j["Role/Title"])}</strong>${newBadge}<span class="small-sub">${ageHtml} • <a href="${founderSearch}" target="_blank" style="color:var(--saffron)">Find Founders ↗</a></span></td>
+        <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span><span class="small-sub">${esc(j["Experience"] || "Unspecified")}${j.is_founding_builder ? ` • <span style="color:#e9d5ff">${esc(j["Founding Signal"])}</span>` : ""}</span></td>
+        <td><strong>${esc(j["City Hub"])}</strong><span class="small-sub">${esc(j["Work Mode"])} • ${esc(j["Country"] || "India")}</span></td>
         <td><span class="pill ${j.is_seed_stage ? "p-green" : "p-gray"}">${esc(j.Ecosystem)}</span><span class="small-sub">${esc(j["Batch / Round"])} • ${esc(j["VC Backers"])}</span></td>
         <td><strong>Team: ${esc(j["Team Size"])}</strong><span class="small-sub">${compTxt}</span></td>
         <td style="white-space:nowrap">
           <button class="btn btn-sm ${isC ? "btn-cmp" : ""}" onclick="toggleCmp('${esc(k)}')">${isC ? "Comparing" : "+ Cmp"}</button>
           <button class="btn btn-sm ${st.stage ? "btn-saved" : ""}" onclick="toggleSave('${esc(k)}')">${st.stage ? "Saved" : "Save"}</button>
-          <button class="btn btn-sm ${["Outreached","Technical","Offer"].includes(st.stage) ? "btn-stage" : ""}" onclick="cycleStage('${esc(k)}')">${esc(["Outreached","Technical","Offer"].includes(st.stage) ? st.stage : "Track")}</button>
+          <button class="btn btn-sm ${["Applied","Interview","Offer"].includes(st.stage) ? "btn-stage" : ""}" onclick="cycleStage('${esc(k)}')">${esc(st.stage || "Track")}</button>
           <a class="btn btn-primary btn-sm" href="${esc(j["Application Link"])}" target="_blank">Apply</a>
         </td>
       </tr>`;
@@ -790,14 +834,97 @@ window.pitchFromNews = (idx) => {
     `Would love to contribute from Day 1 — happy to send a tailored demo or jump on a 15-min call.\n\nRegards,\n${me.split("—")[0].trim()}`;
 };
 
+const SAVED_KEY = "india_startups_saved_searches_v1";
+function getSavedSearches() { try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch { return []; } }
+function matchSavedJobs(sv) {
+  return (hub.jobs || []).filter(j => {
+    if (sv.indiaOnly && j["Country"] && j["Country"] !== "India") return false;
+    if (sv.city && j["City Hub"] !== sv.city) return false;
+    if (sv.track && j["Role Track"] !== sv.track) return false;
+    if (sv.exp && j["Experience"] !== sv.exp) return false;
+    if (sv.mode && j["Work Mode"] !== sv.mode) return false;
+    if (sv.q && !`${j.Company} ${j["Role/Title"]} ${j["City Hub"]} ${j["VC Backers"]} ${j.Ecosystem}`.toLowerCase().includes(sv.q.toLowerCase())) return false;
+    return true;
+  });
+}
+function renderSavedSearches() {
+  const bar = document.getElementById("saved-searches-bar");
+  const list = getSavedSearches();
+  if (!list.length) { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  bar.style.display = "flex";
+  bar.innerHTML = `<span style="font-size:0.76rem;color:var(--muted);align-self:center">Saved Searches:</span>` + list.map((sv, idx) => {
+    const matches = matchSavedJobs(sv);
+    const seen = new Set(sv.seenLinks || []);
+    const newCnt = matches.filter(m => !seen.has(m["Application Link"])).length;
+    const badge = newCnt > 0 ? ` <span class="pill p-green">+${newCnt} new</span>` : "";
+    return `<span class="chip" style="display:inline-flex;align-items:center;gap:6px"><span onclick="applySavedSearch(${idx})">${esc(sv.name)}${badge}</span><strong onclick="deleteSavedSearch(${idx})" style="opacity:0.7;cursor:pointer">×</strong></span>`;
+  }).join("");
+}
+window.applySavedSearch = (idx) => {
+  const list = getSavedSearches(); const sv = list[idx]; if (!sv) return;
+  document.getElementById("f-search").value = sv.q || "";
+  document.getElementById("f-city").value = sv.city || "";
+  document.getElementById("f-track").value = sv.track || "";
+  document.getElementById("f-exp").value = sv.exp || "";
+  document.getElementById("f-mode").value = sv.mode || "";
+  document.getElementById("f-india").checked = sv.indiaOnly !== false;
+  sv.seenLinks = matchSavedJobs(sv).map(j => j["Application Link"]);
+  localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+  applyJobFilters();
+  renderSavedSearches();
+};
+window.deleteSavedSearch = (idx) => {
+  const list = getSavedSearches(); list.splice(idx, 1);
+  localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+  renderSavedSearches();
+};
+document.getElementById("btn-save-search").onclick = () => {
+  const sv = {
+    q: document.getElementById("f-search").value.trim(),
+    city: document.getElementById("f-city").value,
+    track: document.getElementById("f-track").value,
+    exp: document.getElementById("f-exp").value,
+    mode: document.getElementById("f-mode").value,
+    indiaOnly: document.getElementById("f-india").checked,
+  };
+  const labelParts = [sv.track, sv.exp, sv.city, sv.mode, sv.q].filter(Boolean);
+  const name = prompt("Name this saved search:", labelParts.join(" • ") || "All India Roles");
+  if (!name) return;
+  sv.name = name.trim();
+  sv.seenLinks = matchSavedJobs(sv).map(j => j["Application Link"]);
+  const list = getSavedSearches(); list.push(sv);
+  localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+  renderSavedSearches();
+};
+
 function renderPipe() {
   const entries = Object.entries(getTrack());
   document.getElementById("pipe-cnt").textContent = entries.length;
-  document.getElementById("pipe-list").innerHTML = entries.length ? entries.map(([k, v]) => `
-    <div style="padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <div><strong>${esc(v.company)}</strong> — ${esc(v.role)} <span class="pill p-green">${esc(v.stage)}</span></div>
-      <a class="btn btn-sm" href="${esc(v.link)}" target="_blank">Open</a>
-    </div>`).join("") : `<p class="small-sub">Click <strong>Save</strong> or <strong>Track</strong> on any Indian role in Tab 1.</p>`;
+  const activeSet = new Set((hub.jobs || []).map(j => roleKey(j)));
+  const removedSet = new Set(hub.recently_removed || []);
+  const today = new Date().toISOString().slice(0, 10);
+  const stages = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
+  document.getElementById("pipe-list").innerHTML = entries.length ? entries.map(([k, v]) => {
+    const isRemoved = removedSet.has(k) || ((hub.jobs || []).length > 0 && !activeSet.has(k));
+    const remBadge = isRemoved ? `<span class="pill p-red">Removed from ATS</span>` : "";
+    const due = v.followUp && v.followUp <= today && !["Offer", "Rejected"].includes(v.stage);
+    const dueBadge = due ? `<span class="pill p-amber">Follow-up Due!</span>` : "";
+    const opts = stages.map(s => `<option value="${s}" ${v.stage === s ? "selected" : ""}>${s}</option>`).join("");
+    return `
+    <div style="padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div><strong>${esc(v.company)}</strong> — ${esc(v.role)} ${remBadge} ${dueBadge}</div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <select style="width:auto;padding:4px 8px;font-size:0.76rem" onchange="updateTrackField('${esc(k)}','stage',this.value)">${opts}</select>
+          <a class="btn btn-sm" href="${esc(v.link)}" target="_blank">Open</a>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label style="font-size:0.74rem;color:var(--muted)">Follow-up: <input type="date" value="${esc(v.followUp || "")}" onchange="updateTrackField('${esc(k)}','followUp',this.value)" style="width:auto;padding:3px 6px;font-size:0.74rem"></label>
+        <input type="text" placeholder="Notes (recruiter, round, CTC)..." value="${esc(v.notes || "")}" onchange="updateTrackField('${esc(k)}','notes',this.value)" style="flex:1;min-width:160px;padding:4px 8px;font-size:0.75rem">
+      </div>
+    </div>`;
+  }).join("") : `<p class="small-sub">Click <strong>Save</strong> or <strong>Track</strong> on any Indian role in Tab 1.</p>`;
 }
 
 document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
@@ -882,7 +1009,9 @@ fetch("data/india_startups_hub.json")
 
     loadUrl();
     applyJobFilters();
+    renderSavedSearches();
     applyStartupFilters();
+    renderPipe();
     updateOutreach();
   }).catch(() => {});
 

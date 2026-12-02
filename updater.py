@@ -91,18 +91,25 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) -> 
             w.writerow({k: r.get(k, "") for k in fieldnames})
 
 
-def generate_rss_feed(jobs: list[dict[str, str]], rss_path: Path = RSS_PATH, *, max_items: int = 50) -> Path:
+def generate_rss_feed(
+    jobs: list[dict[str, str]],
+    rss_path: Path = RSS_PATH,
+    *,
+    max_items: int = 50,
+    channel_title: str = "India Startups Hiring — Seed, Series A, YC India & Shark Tank",
+    channel_desc: str = "Auto-updated Indian startup jobs across Peak XV, Accel, Lightspeed, YC India & Shark Tank India.",
+) -> Path:
     now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
     featured = sorted(
         jobs,
-        key=lambda j: (1 if is_effective_founding(j) else 0, j.get("Posted Date", "")),
+        key=lambda j: (1 if j.get("Posted Date", "unknown") != "unknown" else 0, j.get("Posted Date", "") if j.get("Posted Date", "unknown") != "unknown" else "", 1 if is_effective_founding(j) else 0),
         reverse=True,
     )[:max_items]
     items_xml: list[str] = []
     for j in featured:
         title = xml_escape(f"[{j['Company']} • {j['City Hub']}] {j['Role/Title']}")
         desc = xml_escape(
-            f"Ecosystem: {j['Ecosystem']} | Backers: {j['VC Backers']} | Team: {j['Team Size']} | Comp: {j['Salary / ESOPs'] or 'INR / ESOPs'}"
+            f"Ecosystem: {j['Ecosystem']} | Backers: {j['VC Backers']} | Exp: {j.get('Experience', 'Unspecified')} | Posted: {j.get('Posted Date', 'unknown')} | Comp: {j['Salary / ESOPs'] or 'Not disclosed'}"
         )
         guid = xml_escape(f"{j['Company']}::{j['Role/Title']}::{j['Application Link']}")
         items_xml.append(
@@ -116,9 +123,9 @@ def generate_rss_feed(jobs: list[dict[str, str]], rss_path: Path = RSS_PATH, *, 
         )
     rss = (
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n'
-        "    <title>India Startups Hiring — Seed, Series A, YC India &amp; Shark Tank</title>\n"
+        f"    <title>{xml_escape(channel_title)}</title>\n"
         "    <link>https://hemant2ai.github.io/India-Startups-Hiring/</link>\n"
-        "    <description>Auto-updated Indian startup jobs across Peak XV, Accel, Lightspeed, YC India &amp; Shark Tank India.</description>\n"
+        f"    <description>{xml_escape(channel_desc)}</description>\n"
         f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
         + "\n".join(items_xml)
         + "\n  </channel>\n</rss>\n"
@@ -126,6 +133,34 @@ def generate_rss_feed(jobs: list[dict[str, str]], rss_path: Path = RSS_PATH, *, 
     rss_path.parent.mkdir(parents=True, exist_ok=True)
     rss_path.write_text(rss, encoding="utf-8")
     return rss_path
+
+
+def generate_cohort_rss_feeds(jobs: list[dict[str, str]], feeds_dir: Path | None = None) -> list[str]:
+    """Pre-generate static per-filter RSS feeds for GitHub Pages subscribers."""
+    out_dir = feeds_dir or (RSS_PATH.parent / "feeds")
+    cohorts: list[tuple[str, str, list[dict[str, str]]]] = [
+        ("ai-ml.xml", "AI / ML & Agents Roles — India Startups", [j for j in jobs if j.get("Role Track") == "AI / ML & Agents"]),
+        ("fresher-intern.xml", "Intern & Fresher (0-1 yr) Roles — India Startups", [j for j in jobs if j.get("Experience") == "Intern / Fresher (0-1 yr)"]),
+        ("founding-builders.xml", "Founding Builders (<=15 / Title) — India Startups", [j for j in jobs if is_effective_founding(j)]),
+        ("bengaluru.xml", "Bengaluru Roles — India Startups", [j for j in jobs if j.get("City Hub") == "Bengaluru"]),
+        ("delhi-ncr.xml", "Delhi NCR Roles — India Startups", [j for j in jobs if j.get("City Hub") == "Delhi NCR"]),
+        ("remote-india.xml", "Remote India Roles — India Startups", [j for j in jobs if j.get("Work Mode") == "Remote" and j.get("Country") == "India"]),
+        (
+            "seed-series-a.xml",
+            "Seed & Series A Roles — India Startups",
+            [
+                j for j in jobs
+                if any(k in str(j.get("Stage", "")).lower() for k in ("pre-seed", "seed", "series a", "pre-series a"))
+                and not any(k in str(j.get("Stage", "")).lower() for k in ("scaleup", "unicorn", "series b", "series c", "growth", "public"))
+            ],
+        ),
+        ("shark-tank-d2c.xml", "Shark Tank & D2C Ops Roles — India Startups", [j for j in jobs if "shark" in str(j.get("Ecosystem", "")).lower() or j.get("Role Track") == "D2C & Marketplace Ops"]),
+    ]
+    written: list[str] = []
+    for fname, title, subset in cohorts:
+        generate_rss_feed(subset, out_dir / fname, channel_title=title, channel_desc=f"Auto-updated RSS feed: {title}")
+        written.append(fname)
+    return written
 
 
 def update_velocity_history(
@@ -341,6 +376,12 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
 
     job_vel, hiring_spikes = update_velocity_history(startups, jobs)
     spike_cos = {s["Company"].strip().lower() for s in hiring_spikes}
+    recently_removed: list[str] = []
+    if HISTORY_PATH.exists():
+        try:
+            recently_removed = json.loads(HISTORY_PATH.read_text(encoding="utf-8")).get("recently_removed", [])
+        except json.JSONDecodeError:
+            recently_removed = []
 
     enriched_jobs = [
         {
@@ -387,12 +428,15 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
         },
         "startups": startups,
         "jobs": enriched_jobs,
+        "recently_removed": recently_removed,
+        "removed_count": len(recently_removed),
         "funding_news": funding_news,
         "funding_patterns": funding_patterns,
     }
     JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
     JSON_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     generate_rss_feed(jobs)
+    generate_cohort_rss_feeds(jobs)
     update_readme(startups, jobs, payload)
     payload["warnings"] = warnings
     return payload
