@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-02T13:36:54Z",
+  "last_run_at": "2026-12-02T13:40:52Z",
   "job_first_seen": {
     "https://jobs.ashbyhq.com/rivia/66567ab7-1783-4d2e-9c38-4cfdacfbad6b": "2026-10-28T00:00:00Z",
     "https://jobs.ashbyhq.com/SigNoz/aa9c8222-2660-4318-9940-d0b9823d8d91": "2026-11-28T00:00:00Z",
@@ -581,6 +581,7 @@
     "https://snitch.keka.com/careers/jobdetails/53594": "2026-12-02T13:34:32Z",
     "https://snitch.keka.com/careers/jobdetails/49484": "2026-12-02T13:34:32Z",
     "https://snitch.keka.com/careers/jobdetails/34504": "2026-12-02T13:34:32Z",
+    "https://www.kkr.com/careers/career-opportunities/post?gh_jid=6275183004": "2026-12-02T13:40:52Z",
     "https://jobs.ashbyhq.com/cardboard/a18a5b6c-8b4a-4418-be14-55235744313f": "2026-10-03T00:00:00Z",
     "https://jobs.ashbyhq.com/SigNoz/99c1da52-efab-4ba4-b401-e07d88a65270": "2026-10-01T00:00:00Z",
     "https://jobs.lever.co/fampay/9b8d4eaa-cd29-4aec-8dcc-a33fd78d5657": "2026-10-01T00:00:00Z",
@@ -1103,6 +1104,7 @@
     "https://www.kkr.com/careers/career-opportunities/post?gh_jid=6264868004",
     "https://www.kkr.com/careers/career-opportunities/post?gh_jid=6264951004",
     "https://www.kkr.com/careers/career-opportunities/post?gh_jid=6272347004",
+    "https://www.kkr.com/careers/career-opportunities/post?gh_jid=6275183004",
     "https://www.observe.ai/position?gh_jid=5153312008",
     "https://www.observe.ai/position?gh_jid=5409244008",
     "https://www.observe.ai/position?gh_jid=5444783008",
@@ -1148,7 +1150,7 @@
   "recently_removed": [],
   "prev_company_counts": {
     "snitch (shark tank s2)": 35,
-    "stage (shark tank s2)": 19,
+    "stage (shark tank s2)": 20,
     "sarvam ai": 35,
     "rubrik india": 35,
     "zscaler india": 35,

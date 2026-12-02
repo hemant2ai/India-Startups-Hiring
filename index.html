@@ -205,6 +205,7 @@
         <option value="Early Career (1-3 yrs)">Early Career (1-3 yrs)</option>
         <option value="Mid-Senior (3-6 yrs)">Mid-Senior (3-6 yrs)</option>
         <option value="Staff / Lead (6+ yrs)">Staff / Lead (6+ yrs)</option>
+        <option value="Unspecified">Experience Unspecified</option>
       </select>
       <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--muted);cursor:pointer;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card)">
         <input type="checkbox" id="f-india" checked /> India-Only
@@ -658,7 +659,7 @@ function renderStartups() {
         <td style="max-width:270px;font-size:0.78rem">${esc(s["One-Liner"])}</td>
         <td style="white-space:nowrap">
           ${cnt > 0 ? `<button class="btn btn-sm btn-stage" onclick="jumpStartup('${esc(s.Company)}')">${cnt} Live Roles</button>` : ""}
-          <a class="btn btn-primary btn-sm" href="${esc(s["Career Link"])}" target="_blank">Careers ↗</a>
+          ${s["Career Link"] ? `<a class="btn btn-primary btn-sm" href="${esc(s["Career Link"])}" target="_blank">Careers ↗</a>` : (s["Website"] ? `<a class="btn btn-sm" href="${esc(s["Website"])}" target="_blank">Website ↗</a>` : "")}
         </td>
       </tr>`;
   }).join("");

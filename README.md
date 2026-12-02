@@ -13,18 +13,18 @@
 
 </div>
 
-Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian Seed & Series A startups** backed by **Peak XV Surge, Accel, Lightspeed, Z47 (Matrix), Elevation, Blume, YC India (55+ startups)** alongside **Shark Tank India** consumer & tech brands — auto-updated every **6 hours**.
+Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian startups (Seed to Growth)** backed by **Peak XV Surge, Accel, Lightspeed, Z47 (Matrix), Elevation, Blume, YC India, and Zerodha Rainmatter** alongside **Shark Tank India** consumer/tech brands and select **India Tech GCCs** — auto-updated every **6 hours** with Seed/Series A and Experience filters.
 
 ---
 
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-02T13:36:54Z`
+- **Last Auto-Sync:** `2026-12-02T13:40:52Z`
 - **Tracked Indian Startups:** `150` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **45** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `480` active roles (**95** New < 48h • **5** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`302`), Delhi NCR (`51`), India (`33`), Mumbai (`32`), Chennai (`22`)
-- **Top Role Tracks:** Generalist / Ops (`190`), GTM & Growth (`81`), Systems & Infra (`65`), Operations & People (`43`), Product & Full-Stack (`27`)
+- **Live Open Indian Roles:** `481` active roles (**96** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`302`), Delhi NCR (`52`), India (`33`), Mumbai (`32`), Chennai (`22`)
+- **Top Role Tracks:** Generalist / Ops (`117`), GTM & Growth (`87`), Systems & Infra (`77`), Operations & People (`71`), Product & Full-Stack (`53`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -33,7 +33,7 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 1. **Live Indian ATS Feeds (`sync_india_startups.py`):** Syncs open roles directly from **Ashby, Greenhouse, Lever & Keka** across **Sarvam AI, Composio, Cardboard, Bolna AI, Smallest.ai, Plane, SigNoz, Bureau, TrueFoundry, Snitch, Slurrp Farm, TartanHQ, FamPay, CRED, Meesho, Razorpay, Groww** plus auto-probing all **YC India** companies and **Zerodha Rainmatter**.
 2. **`New < 48h` & Hiring Velocity Tracking (`data/history.json`):** Highlights newly added roles (`NEW`) and startups ramping up headcount (`Hiring Spike`) so candidates apply first instead of chasing months-old postings.
 3. **Pitch Shows & Seed Cohorts Directory:** Dedicated filters for **Shark Tank India**, **WTFund (≤25 Founders)**, **Bharat Ke Super Founders**, **Pitch To Get Rich**, **Zerodha Rainmatter**, and **YC India**.
-4. **Funding Patterns & Pre-ATS Role Predictor (`Entrackr`, `Inc42`, `YourStory`):** Aggregates live sector capital waves, **Pre-ATS 2–6 week cold-pitch windows**, predicted upcoming roles, `IPO / ESOP Liquidity` tracks, and `Layoff / Caution` risk alerts.
+4. **Funding News & Sector Signals (`Entrackr`, `Inc42`, `YourStory`):** Aggregates live Indian funding news into sector summaries, `IPO / ESOP Liquidity` tracks, and general ecosystem updates (for research only; always verify primary company sources).
 5. **INR CTC In-Hand & Indian ESOP Trap Auditor (`index.html` Tab 4):** Exposes **`10/20/30/40` backloaded vesting cliffs**, **90-day post-exit exercise lock-ins**, and true monthly cash take-home.
 6. **Soft-404 Cleaned (`link_checker.py`):** Catches blank Keka shells (`TenantNotFound.html`), dead Freshteam domains, and Zoho error pages that return false HTTP 200s.
 
@@ -73,20 +73,22 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Sarvam AI** | SDE3, GRC | Bengaluru (Onsite) | `Product & Full-Stack` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/b0ece9d4-b18a-4847-aa25-7b7b05982961) |
 | **Sarvam AI** | Staff Engineer, Security Architecture | Bengaluru (Onsite) | `Systems & Infra` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/15f54391-eff9-4775-9846-76449ec615b4) |
 | **Sarvam AI** | SDE2, IT Security | Bengaluru (Onsite) | `Systems & Infra` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/717a3d3c-29b0-4d3e-b8f3-6cec938c0c87) |
+| **STAGE (Shark Tank S2)** | Fund Controller - Credit Fund Controllership - Associate | Delhi NCR (Onsite) | `Operations & People` | Shark Tank India (Peyush / Aman / Namita + Blume) | 85 | [Apply](https://www.kkr.com/careers/career-opportunities/post?gh_jid=6275183004) |
 | **Razorpay** | Analyst, Business Operations | Bengaluru (Onsite) | `Operations & People` | Scaleup / Fintech (YC / Peak XV / Tiger) | 2500 | [Apply](https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759109005) |
-| **Razorpay** | Senior Associate, Emerging Business | Bengaluru (Onsite) | `Generalist / Ops` | Scaleup / Fintech (YC / Peak XV / Tiger) | 2500 | [Apply](https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759467005) |
 | **Razorpay** | Senior Associate, Emerging Business | Bengaluru (Onsite) | `Generalist / Ops` | Scaleup / Fintech (YC / Peak XV / Tiger) | 2500 | [Apply](https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759910005) |
-| **Zscaler India** | Customer Support Associate I | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Public Cloud Security) | 1500 | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5263575007) |
-| **Bosch India** | 2026/03: HW Developer (PS-DC Projects) | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164776278) |
+| **Razorpay** | Senior Associate, Emerging Business | Bengaluru (Onsite) | `Generalist / Ops` | Scaleup / Fintech (YC / Peak XV / Tiger) | 2500 | [Apply](https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759467005) |
+| **Zscaler India** | Customer Support Associate I | Bengaluru (Onsite) | `GTM & Growth` | India Tech GCC (Public Cloud Security) | 1500 | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5263575007) |
+| **Meesho** | Trainee - Recruitment Coordinator | Bengaluru (Onsite) | `Operations & People` | Scaleup / YC Alumni (Elevation / Peak XV / SoftBank) | 2000 | [Apply](https://jobs.lever.co/meesho/4699e2bb-8067-46dd-8be7-e8f94e5b476c) |
+| **Bosch India** | 2026/03: HW Developer (PS-DC Projects) | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164776278) |
 | **Bosch India** | Strategy Lead | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164739915) |
 | **Bosch India** | End User Computing Expert | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164729789) |
 | **Bosch India** | Senior Hyper Automation (RPA, AI, ML) Developer/Engineer | Bengaluru (Onsite) | `AI / ML & Agents` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164729109) |
 | **Bosch India** | Senior Mechanical Design Engineer - Steering Systems | Coimbatore (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164726049) |
 | **Bosch India** | IN_RBAI_Mechanical Process expert _Mechanical Process (Final Assembly) | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164723119) |
 | **Bosch India** | Process Associate | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164722249) |
-| **Bosch India** | SO_Cloud_Devops_Engineer_SME_2026 | Pune (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164718928) |
+| **Bosch India** | SO_Cloud_Devops_Engineer_SME_2026 | Pune (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164718928) |
 | **Bosch India** | Quality management methods | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164717239) |
-| **Bosch India** | Senior Storage Engineer (NetApp Specialist) | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164671256) |
+| **Bosch India** | Senior Storage Engineer (NetApp Specialist) | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164671256) |
 | **NielsenIQ India** | Principal Data Operations Analyst - IV | Bengaluru (Onsite) | `Operations & People` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164787269) |
 | **NielsenIQ India** | Research Associate | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164776070) |
 | **NielsenIQ India** | Senior Research Executive - CS Industry Insights | Mumbai (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164775800) |
@@ -94,13 +96,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **NielsenIQ India** | Charting Associate | Delhi NCR (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164759111) |
 | **NielsenIQ India** | Senior Coding Specialist | Delhi NCR (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164742989) |
 | **NielsenIQ India** | Translation Coordinator Specialist (Night Shift) | Delhi NCR (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164742749) |
-| **NielsenIQ India** | Senior Site Reliability Engineer | Chennai (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164734229) |
+| **NielsenIQ India** | Senior Site Reliability Engineer | Chennai (Onsite) | `Systems & Infra` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164734229) |
 | **NielsenIQ India** | Software Engineer - Fullstack (Java AND React) | Pune (Onsite) | `Product & Full-Stack` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164726999) |
-| **NielsenIQ India** | Senior Software Test Engineer (Java, Selenium/ Playwright) | Chennai (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164723729) |
-| **NielsenIQ India** | eData Governance | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164722809) |
-| **Meesho** | Trainee - Recruitment Coordinator | Bengaluru (Onsite) | `Generalist / Ops` | Scaleup / YC Alumni (Y Combinator India) | 1450 | [Apply](https://jobs.lever.co/meesho/4699e2bb-8067-46dd-8be7-e8f94e5b476c) |
+| **NielsenIQ India** | Senior Software Test Engineer (Java, Selenium/ Playwright) | Chennai (Onsite) | `Product & Full-Stack` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000164723729) |
 
-*Showing 30 of 480 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 481 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 

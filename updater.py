@@ -346,7 +346,10 @@ def run_update(*, sync_network: bool = True, check_links: bool = False) -> dict[
         {
             **j,
             "is_founding_builder": is_effective_founding(j),
-            "is_seed_stage": "Scaleup" not in j.get("Size Tier", "") and "Scaleup" not in j.get("Stage", ""),
+            "is_seed_stage": (
+                any(k in str(j.get("Stage", "")).lower() for k in ("pre-seed", "seed", "series a", "pre-series a"))
+                and not any(k in str(j.get("Stage", "")).lower() for k in ("scaleup", "unicorn", "series b", "series c", "growth", "public"))
+            ),
             "salary_disclosed": bool((j.get("Salary / ESOPs") or "").strip()),
             "first_seen": (job_vel.get(j.get("Application Link", "")) or {}).get("first_seen", j.get("Posted Date", "")),
             "is_new_today": bool((job_vel.get(j.get("Application Link", "")) or {}).get("is_new_today", False)),

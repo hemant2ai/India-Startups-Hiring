@@ -164,11 +164,12 @@ class TestIndiaStartupsHub(unittest.TestCase):
         self.assertEqual(aero["sector"], "Aero / EV / Hardware")
         self.assertTrue(aero["prep_focus"])
 
-        layoff = sync_india_startups.classify_funding_signal(
-            "Startup X announces layoffs amid restructuring",
-            "100 employees laid off to cut burn",
+        news_item = sync_india_startups.classify_funding_signal(
+            "Startup X announces restructuring update",
+            "100 employees impacted in reorganization",
         )
-        self.assertEqual(layoff["risk_signal"], "Caution / Risk")
+        self.assertEqual(news_item["event_type"], "Ecosystem News")
+        self.assertEqual(news_item["risk_signal"], "News Update (Unverified)")
 
         patterns = sync_india_startups.compute_funding_patterns(
             [
@@ -301,6 +302,25 @@ class TestIndiaStartupsHub(unittest.TestCase):
             import json as _json
             saved_h = _json.loads(hist.read_text(encoding="utf-8"))
             self.assertEqual(saved_h["removed_count"], 1)
+
+        self.assertEqual(sync_india_startups.infer_experience_level("Product Engineer"), "Unspecified")
+        self.assertEqual(sync_india_startups.classify_role_track("Solutions Architect"), "GTM & Growth")
+        self.assertEqual(sync_india_startups.classify_role_track("Developer Advocate"), "GTM & Growth")
+        self.assertEqual(sync_india_startups.classify_role_track("Forward Deployed Engineer"), "GTM & Growth")
+        self.assertEqual(sync_india_startups.classify_role_track("Software Developer"), "Product & Full-Stack")
+        self.assertEqual(sync_india_startups.classify_role_track("Data Analyst"), "Systems & Infra")
+
+        rm_html = (
+            '<ul><li class="portfolio-card"><img src="/screenshots/fintech/actlogica.webp"/>'
+            '<h5 class="title"><a href="https://actlogica.com/" class="link">Actlogica</a></h5>'
+            '<p class="description">Scalable tech infra for wealth managers.</p></li></ul>'
+        )
+        rm = sync_india_startups.fetch_rainmatter_portfolio({"enabled": True}, fetch_text=lambda u: rm_html)
+        self.assertEqual(len(rm), 1)
+        self.assertEqual(rm[0]["Industry"], "Fintech")
+        self.assertEqual(rm[0]["One-Liner"], "Scalable tech infra for wealth managers.")
+        self.assertEqual(rm[0]["Career Link"], "")
+        self.assertEqual(rm[0]["Website"], "https://actlogica.com/")
 
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():

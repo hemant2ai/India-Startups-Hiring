@@ -60,45 +60,25 @@ def classify_size_tier(team_size: int | None) -> str:
     return "Scaleup / Unicorn (100+)"
 
 
+_TRACK_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("Operations & People", re.compile(r"\b(recruit\w*|talent|people\s+ops|hr\b|hrbp|human\s+resources|operations|ops\b|chief\s+of\s+staff|finance|controller|account\w*|tax\b|audit\w*|payroll|legal|counsel|compliance|admin\w*|executive\s+assistant|office\s+manager|procurement|facility|vendor)\b", re.I)),
+    ("D2C & Marketplace Ops", re.compile(r"\b(marketplace|supply\s+chain|warehouse|merchandising|inventory|fulfillment|logistics|retail\s+ops|category|catalog|sourcing|store\s+manager|city\s+launch|fleet)\b", re.I)),
+    ("GTM & Growth", re.compile(r"\b(partnership\w*|gtm|growth|sales|account\s+(?:executive|manager)|bdr|sdr|business\s+development|customer\s+(?:success|support|experience|engineer)|technical\s+support|solutions\s+(?:architect|engineer|consultant)|forward\s+deployed|deployment\s+(?:engineer|strategist|lead|specialist)|implementation\s+(?:engineer|specialist|manager)|marketing|devrel|developer\s+advocate|brand|content|copywriter|social\s+media|seo|community|communications|revops|revenue\s+operations|presales|pre-sales)\b", re.I)),
+    ("Product Management", re.compile(r"\b(product\s+manager|associate\s+product|group\s+product|program\s+manager|project\s+manager|product\s+owner|product\s+analyst|apm\b|tpm\b|scrum\s+master)\b", re.I)),
+    ("Design & UX", re.compile(r"\b(ui/ux|ux\s+design\w*|ui\s+design\w*|product\s+design\w*|visual\s+design\w*|graphic\s+design\w*|founding\s+design\w*|brand\s+design\w*|motion\s+design\w*|video\s+editor|design\s+lead|illustrator)\b", re.I)),
+    ("Founding Engineer", re.compile(r"\b(founding\b|0\s*to\s*1|0-to-1|employee\s*#?1|first\s+engineer)\b", re.I)),
+    ("AI / ML & Agents", re.compile(r"\b(ai|ml|machine\s+learning|deep\s+learning|llm|genai|agent\w*|research\s+scientist|inference|applied\s+scientist|data\s+scientist|nlp|computer\s+vision|mlops)\b", re.I)),
+    ("Systems & Infra", re.compile(r"\b(systems?|distributed|rust|kernel|infra\w*|platform|sre|devops|devsecops|cloud|kubernetes|network\w*|security|cyber\w*|appsec|backend|back-end|member\s+of\s+technical\s+staff|data\s+engineer\w*|analytics\s+engineer\w*|data\s+analyst|business\s+analyst|bi\s+analyst|database|dba|embedded|firmware|hardware|site\s+reliability)\b", re.I)),
+    ("Product & Full-Stack", re.compile(r"\b(full[\s-]?stack|front[\s-]?end|frontend|product\s+engineer|design\s+engineer|software\s+engineer|software\s+developer|sde[\s-]?[1234i]*|ios|android|mobile|flutter|react|typescript|node\.?js|python|java\b|golang|qa\b|sdet|test\s+engineer|automation\s+engineer|engineer|developer)\b", re.I)),
+)
+
+
 def classify_role_track(title: str) -> str:
-    """Strictly separate Ops/D2C/GTM/PM/Design from engineering Founding Builders."""
-    t = (title or "").lower()
-    if any(
-        k in t
-        for k in (
-            "recruiter", "recruiting", "talent", "people ", "hr ", "human resources",
-            "operations", "chief of staff", "finance", "controller", "accounting", "legal", "counsel", "admin",
-        )
-    ):
-        return "Operations & People"
-    if any(
-        k in t
-        for k in (
-            "marketplace", "supply chain", "warehouse", "procurement", "merchandising",
-            "inventory", "fulfillment", "logistics", "retail ops", "category", "catalog", "sourcing",
-        )
-    ):
-        return "D2C & Marketplace Ops"
-    if any(
-        k in t
-        for k in (
-            "partnership", "gtm", "growth", "sales", "account executive", "bdr", "sdr",
-            "customer success", "solutions", "marketing", "devrel", "developer advocate", "brand",
-        )
-    ):
-        return "GTM & Growth"
-    if any(k in t for k in ("product manager", "associate product", "group product", "program manager", "product owner")):
-        return "Product Management"
-    if any(k in t for k in ("ui/ux", "ux designer", "product designer", "visual designer", "graphic designer", "founding designer")):
-        return "Design & UX"
-    if any(k in t for k in ("founding", "0 to 1", "0-to-1", "employee #1", "first engineer")):
-        return "Founding Engineer"
-    if any(k in t for k in ("ai ", "ai/", "ml", "machine learning", "llm", "agent", "research scientist", "inference", "applied scientist", "data scientist", "forward deployed")):
-        return "AI / ML & Agents"
-    if any(k in t for k in ("systems", "distributed", "rust", "kernel", "infra", "platform", "sre", "devops", "security", "backend", "member of technical staff", "data engineer")):
-        return "Systems & Infra"
-    if any(k in t for k in ("full stack", "fullstack", "frontend", "product engineer", "design engineer", "software engineer", "sde", "ios", "android", "flutter", "react")):
-        return "Product & Full-Stack"
+    """Word-boundary role track classifier minimizing ambiguous Generalist fallback."""
+    t = title or ""
+    for track, pat in _TRACK_RULES:
+        if pat.search(t):
+            return track
     return "Generalist / Ops"
 
 
@@ -153,7 +133,7 @@ def infer_experience_level(title: str, description: str = "") -> str:
         if top <= 6:
             return "Mid-Senior (3-6 yrs)"
         return "Staff / Lead (6+ yrs)"
-    return "Early Career (1-3 yrs)"
+    return "Unspecified"
 
 
 _NON_INDIA_LOC_RE = re.compile(
@@ -489,6 +469,11 @@ def fetch_smartrecruiters_india(board: dict[str, Any], fetch_json: Any = _fetch_
     return out
 
 
+_RM_CARD_RE = re.compile(r'<li[^>]+class=["\'][^"\']*portfolio-card[^"\']*["\'][^>]*>(.*?)</li>', re.S | re.I)
+_RM_DESC_RE = re.compile(r'<p[^>]+class=["\'][^"\']*description[^"\']*["\'][^>]*>(.*?)</p>', re.S | re.I)
+_RM_CAT_RE = re.compile(r'/screenshots/([a-z0-9_-]+)/', re.I)
+
+
 def fetch_rainmatter_portfolio(cfg: dict[str, Any], fetch_text: Any = _fetch_text) -> list[dict[str, Any]]:
     if not cfg.get("enabled", True):
         return []
@@ -497,6 +482,43 @@ def fetch_rainmatter_portfolio(cfg: dict[str, Any], fetch_text: Any = _fetch_tex
     skip_hosts = ("rainmatter.com", "zerodha.com", "twitter.com", "x.com", "linkedin.com", "youtube.com", "instagram.com", "facebook.com")
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
+
+    cards = _RM_CARD_RE.findall(raw)
+    if cards:
+        for card in cards:
+            lm = _HTML_LINK_RE.search(card)
+            if not lm:
+                continue
+            href, inner = lm.group(1), lm.group(2)
+            if any(h in href.lower() for h in skip_hosts):
+                continue
+            name = re.sub(r"\s+", " ", _strip_html(inner)).strip()
+            if not name or len(name) < 2 or len(name) > 64 or name.lower() in seen:
+                continue
+            seen.add(name.lower())
+            dm = _RM_DESC_RE.search(card)
+            desc = re.sub(r"\s+", " ", _strip_html(dm.group(1))).strip()[:180] if dm else ""
+            cm = _RM_CAT_RE.search(card)
+            industry = cm.group(1).replace("-", " ").title() if cm else "Rainmatter Portfolio"
+            out.append(
+                {
+                    "Company": name,
+                    "Ecosystem": "Zerodha Rainmatter",
+                    "Batch / Round": "Rainmatter Portfolio",
+                    "Stage": "Portfolio",
+                    "VC Backers": "Zerodha Rainmatter",
+                    "Team Size": "N/A",
+                    "Size Tier": "Portfolio",
+                    "City Hub": "India",
+                    "Industry": industry,
+                    "One-Liner": desc,
+                    "ATS Source": "Portfolio Website",
+                    "Website": href,
+                    "Career Link": "",
+                }
+            )
+        return out
+
     for href, inner in _HTML_LINK_RE.findall(raw):
         low_href = href.lower()
         if any(h in low_href for h in skip_hosts):
@@ -513,16 +535,16 @@ def fetch_rainmatter_portfolio(cfg: dict[str, Any], fetch_text: Any = _fetch_tex
                 "Company": name,
                 "Ecosystem": "Zerodha Rainmatter",
                 "Batch / Round": "Rainmatter Portfolio",
-                "Stage": "Seed / Growth",
+                "Stage": "Portfolio",
                 "VC Backers": "Zerodha Rainmatter",
                 "Team Size": "N/A",
-                "Size Tier": "Seed / Early",
-                "City Hub": "Bengaluru",
-                "Industry": "Fintech / Climate / Health",
-                "One-Liner": "Backed by Zerodha Rainmatter (long-term patient capital for Indian founders)",
-                "ATS Source": "Direct Careers",
+                "Size Tier": "Portfolio",
+                "City Hub": "India",
+                "Industry": "",
+                "One-Liner": "",
+                "ATS Source": "Portfolio Website",
                 "Website": href,
-                "Career Link": href,
+                "Career Link": "",
             }
         )
     return out
@@ -633,19 +655,20 @@ def fetch_yc_india(cfg: dict[str, Any], fetch_json: Any = _fetch_json) -> tuple[
         slug = str(c.get("slug") or "")
         website = str(c.get("website") or "").strip()
         yc_url = str(c.get("url") or f"https://www.ycombinator.com/companies/{slug}").strip()
-        city, _ = infer_indian_city(str(c.get("all_locations") or "Bengaluru"))
+        city, _ = infer_indian_city(str(c.get("all_locations") or ""))
         ts_val = int(c.get("team_size") or 0)
-        is_scaleup = ts_val > 100 or str(c.get("stage") or "").lower() == "growth"
+        raw_stage = str(c.get("stage") or "").strip()
+        is_scaleup = raw_stage.lower() in ("growth", "public")
         ats, career = discovered.get(slug, ("YC Work at a Startup", f"{yc_url}#jobs"))
         directory.append(
             {
                 "Company": str(c.get("name") or slug),
                 "Ecosystem": "Scaleup / YC Alumni" if is_scaleup else "YC India",
                 "Batch / Round": str(c.get("batch") or "YC India"),
-                "Stage": "Unicorn / Scaleup" if is_scaleup else (c.get("stage") or "Seed"),
+                "Stage": "Unicorn / Scaleup" if is_scaleup else (raw_stage or "Seed"),
                 "VC Backers": "Y Combinator",
-                "Team Size": str(ts_val) if ts_val else ("500+" if is_scaleup else "N/A"),
-                "Size Tier": "Scaleup / Unicorn (100+)" if is_scaleup else classify_size_tier(ts_val),
+                "Team Size": str(ts_val) if ts_val else "N/A",
+                "Size Tier": classify_size_tier(ts_val),
                 "City Hub": city,
                 "Industry": ", ".join((c.get("industries") or [])[:2]) or "Tech / AI",
                 "One-Liner": str(c.get("one_liner") or "")[:160],
@@ -689,23 +712,23 @@ def classify_funding_signal(
             "event_type": "Weekly Digest",
             "risk_signal": "Market Digest",
             "sector": "Ecosystem Macro",
-            "predicted_roles": ["Track Newly Funded Cos.", "Cold-Pitch Seed Founders"],
-            "prep_focus": "Spot newly backed startups inside the weekly report and reach out 2–6 weeks before ATS boards go live.",
+            "predicted_roles": ["Track Newly Funded Cos.", "Check Direct Careers"],
+            "prep_focus": "Review newly funded startups inside the weekly roundup and check their direct career pages.",
             "hiring_window": "Weekly Macro Signal",
         }
 
-    if any(k in low for k in ("layoff", "fires ", "laid off", "shut down", "shutting", "arbitration", "insolvency")):
-        event_type, risk_signal = "Layoff / Caution", "Caution / Risk"
-    elif any(k in low for k in ("public company", "ipo", "drhp", "listing")):
+    if any(k in low for k in ("public company", "ipo", "drhp", "listing")):
         event_type, risk_signal = "IPO / Public Track", "Liquidity Signal"
     elif "esop buyback" in low or "buyback" in low:
         event_type, risk_signal = "ESOP Buyback", "Liquidity Signal"
     elif any(k in low for k in ("acquires", "acquisition", "merger")):
         event_type, risk_signal = "Acquisition", "M&A Integration"
     elif re.search(r"\b(fy\d{2}|revenue|income|profit|losses)\b", low) and not re.search(r"\b(raises?|secures?|closes?|seed|series)\b", low):
-        event_type, risk_signal = "Revenue Growth", "Positive / Capital"
-    else:
+        event_type, risk_signal = "Revenue / Update", "Company Update"
+    elif re.search(r"\b(raises?|raised|secures?|secured|closes?|seed|series)\b", low):
         event_type, risk_signal = "Funding Round", "Positive / Capital"
+    else:
+        event_type, risk_signal = "Ecosystem News", "News Update (Unverified)"
 
     if re.search(r"\b(aero\w*|drone\w*|space|defence|defense|robotics|ev|battery)\b", low):
         sector = "Aero / EV / Hardware"
@@ -723,33 +746,33 @@ def classify_funding_signal(
         sector = "Indian Tech Startup"
 
     stg_low = (round_stage or "").lower()
-    if event_type == "Layoff / Caution":
-        roles = ["Verify Runway First", "Core Revenue / Profitability Roles"]
-        window = "Wait / Verify Runway"
-        prep = "Check burn rate, recent restructuring & profitability trajectory before investing interview prep."
+    if event_type == "Ecosystem News":
+        roles = ["Check Direct Careers", "Verify Company Updates"]
+        window = "General Ecosystem News"
+        prep = "Read the primary source article for context before reaching out."
     elif event_type == "IPO / Public Track":
         roles = ["Finance Controller", "Compliance / Legal", "Security / SOC2", "Staff Platform Infra"]
-        window = "Pre-IPO Governance Hiring"
+        window = "Pre-IPO Governance Track"
         prep = "Expect mature engineering bars, compliance audits & possible near-term ESOP liquidity windows."
     elif "retail" in low or "offline" in low or "store" in low:
         roles = ["Retail Expansion Mgr", "Marketplace Ops", "Supply Chain", "Store Analytics"]
-        window = "Active Expansion Hiring (2–4 wks)"
+        window = "Omnichannel / Retail Expansion"
         prep = "Prep D2C inventory turns, city expansion playbooks, quick-commerce & omnichannel ops metrics."
     elif sector == "Aero / EV / Hardware":
         roles = ["Embedded / Firmware", "Controls / Robotics", "Mechanical / CAD", "Test Systems Eng"]
-        window = "Cold-Pitch Founders (2–6 wks pre-ATS)"
+        window = "Hardware / DeepTech Round"
         prep = "Showcase hardware/firmware telemetry projects, simulation benchmarks & real-world testing proof."
     elif sector == "Fintech / Lending":
         roles = ["Backend Payments / Core", "Credit Risk & Data", "Collections Tech", "RBI Compliance"]
-        window = "Active Scale Hiring" if "series" in stg_low or "405" in amount else "Cold-Pitch Founders (2–6 wks pre-ATS)"
+        window = "Series / Growth Fintech Round" if "series" in stg_low else "Early Fintech Round"
         prep = "Prepare Account Aggregator, UPI/NPCI rails, underwriting data models & RBI compliance basics."
     elif "seed" in stg_low or (company and "cr" in amount.lower() and not any(x in stg_low for x in ("series b", "series c", "ipo"))):
         roles = ["Founding Engineer", "Full-Stack Builder", "Founder's Office", "First GTM Hire"]
-        window = "Cold-Pitch Founders (2–6 wks pre-ATS)"
-        prep = "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders."
+        window = "Early / Seed Round (Check Direct Careers)"
+        prep = "Early-stage leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders."
     else:
         roles = ["Senior Backend / Infra", "AI / Data Engineer", "Product Manager", "Growth / GTM Lead"]
-        window = "Series A/Growth Hiring (2–6 wks)"
+        window = "Series A / Growth Round"
         prep = f"Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to {company or sector}."
 
     return {
