@@ -1,28 +1,16 @@
 {
-  "generated_at": "2026-12-02T13:22:16Z",
+  "generated_at": "2026-12-02T13:25:21Z",
   "as_of_date": "2026-12-02",
   "total_startups": 150,
-  "total_jobs": 588,
-  "new_jobs_count": 282,
-  "hiring_spikes_count": 3,
+  "total_jobs": 623,
+  "new_jobs_count": 310,
+  "hiring_spikes_count": 1,
   "hiring_spikes": [
     {
-      "Company": "STAGE (Shark Tank S2)",
+      "Company": "Snitch (Shark Tank S2)",
       "Ecosystem": "Shark Tank India",
       "Open Roles": 35,
       "delta": 35
-    },
-    {
-      "Company": "Bureau",
-      "Ecosystem": "VC / Fintech",
-      "Open Roles": 19,
-      "delta": 2
-    },
-    {
-      "Company": "CRED",
-      "Ecosystem": "Scaleup / Fintech",
-      "Open Roles": 12,
-      "delta": 2
     }
   ],
   "seed_jobs_count": 237,
@@ -33,11 +21,11 @@
   "rainmatter_count": 38,
   "yc_india_count": 54,
   "city_counts": {
-    "Bengaluru": 367,
-    "Delhi NCR": 55,
+    "Bengaluru": 399,
+    "Delhi NCR": 58,
     "US / Global Hub": 56,
-    "Remote India": 24,
-    "Mumbai": 31,
+    "Remote India": 23,
+    "Mumbai": 32,
     "Hyderabad": 21,
     "Pune": 9,
     "Chennai": 22,
@@ -49,21 +37,21 @@
     "Product & Full-Stack": 30,
     "Systems & Infra": 65,
     "Founding Engineer": 1,
-    "Generalist / Ops": 193,
-    "Operations & People": 44,
-    "GTM & Growth": 180,
+    "Generalist / Ops": 210,
+    "Operations & People": 50,
+    "GTM & Growth": 184,
     "Design & UX": 11,
     "Product Management": 27,
-    "D2C & Marketplace Ops": 7
+    "D2C & Marketplace Ops": 15
   },
   "link_health": {
-    "checked_at": "2026-11-29T15:20:43Z",
-    "total_urls": 88,
+    "checked_at": "2026-12-02T13:25:21Z",
+    "total_urls": 97,
     "summary": {
-      "ok": 83,
-      "protected": 1,
+      "ok": 90,
+      "protected": 2,
       "broken": 1,
-      "unreachable": 3
+      "unreachable": 4
     }
   },
   "startups": [
@@ -82,7 +70,25 @@
       "Website": "https://www.stage.in",
       "Career Link": "https://boards.greenhouse.io/stage",
       "Open Roles": "35",
-      "link_status": "unchecked",
+      "link_status": "ok",
+      "hiring_delta": 0
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Ecosystem": "Shark Tank India",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "Stage": "Series A",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "City Hub": "Bengaluru",
+      "Industry": "D2C Fashion Tech",
+      "One-Liner": "Fast-growing men's D2C fashion startup backed on Shark Tank India",
+      "ATS Source": "Keka",
+      "Website": "https://www.snitch.co.in",
+      "Career Link": "https://snitch.keka.com/careers/",
+      "Open Roles": "35",
+      "link_status": "ok",
       "hiring_delta": 35
     },
     {
@@ -136,7 +142,7 @@
       "Website": "https://www.rubrik.com",
       "Career Link": "https://boards.greenhouse.io/rubrik",
       "Open Roles": "35",
-      "link_status": "unchecked",
+      "link_status": "protected",
       "hiring_delta": 0
     },
     {
@@ -154,7 +160,7 @@
       "Website": "https://www.zscaler.com",
       "Career Link": "https://boards.greenhouse.io/zscaler",
       "Open Roles": "35",
-      "link_status": "unchecked",
+      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -173,7 +179,7 @@
       "Career Link": "https://jobs.lever.co/meesho",
       "Open Roles": "35",
       "link_status": "ok",
-      "hiring_delta": -28
+      "hiring_delta": 0
     },
     {
       "Company": "Bosch India",
@@ -190,7 +196,7 @@
       "Website": "https://www.bosch.in",
       "Career Link": "https://careers.smartrecruiters.com/BoschGroup",
       "Open Roles": "35",
-      "link_status": "unchecked",
+      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -208,7 +214,7 @@
       "Website": "https://nielseniq.com",
       "Career Link": "https://careers.smartrecruiters.com/NielsenIQ",
       "Open Roles": "35",
-      "link_status": "unchecked",
+      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -226,7 +232,7 @@
       "Website": "https://www.servicenow.com",
       "Career Link": "https://careers.smartrecruiters.com/ServiceNow",
       "Open Roles": "35",
-      "link_status": "unchecked",
+      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -245,7 +251,7 @@
       "Career Link": "https://jobs.ashbyhq.com/composio",
       "Open Roles": "29",
       "link_status": "ok",
-      "hiring_delta": -1
+      "hiring_delta": 0
     },
     {
       "Company": "Razorpay",
@@ -280,7 +286,7 @@
       "Website": "https://www.freshworks.com",
       "Career Link": "https://careers.smartrecruiters.com/Freshworks",
       "Open Roles": "22",
-      "link_status": "unchecked",
+      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -317,7 +323,7 @@
       "Career Link": "https://jobs.ashbyhq.com/bureau",
       "Open Roles": "19",
       "link_status": "ok",
-      "hiring_delta": 2
+      "hiring_delta": 0
     },
     {
       "Company": "Slice",
@@ -335,7 +341,7 @@
       "Career Link": "https://boards.greenhouse.io/slice",
       "Open Roles": "18",
       "link_status": "ok",
-      "hiring_delta": -2
+      "hiring_delta": 0
     },
     {
       "Company": "SigNoz",
@@ -388,7 +394,7 @@
       "Website": "https://www.headout.com",
       "Career Link": "https://jobs.ashbyhq.com/headout",
       "Open Roles": "14",
-      "link_status": "unchecked",
+      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -407,7 +413,7 @@
       "Career Link": "https://jobs.lever.co/fampay",
       "Open Roles": "12",
       "link_status": "ok",
-      "hiring_delta": -1
+      "hiring_delta": 0
     },
     {
       "Company": "CRED",
@@ -425,7 +431,7 @@
       "Career Link": "https://jobs.lever.co/cred",
       "Open Roles": "12",
       "link_status": "ok",
-      "hiring_delta": 2
+      "hiring_delta": 0
     },
     {
       "Company": "Rivia.AI",
@@ -514,7 +520,7 @@
       "Website": "https://atlan.com",
       "Career Link": "https://jobs.ashbyhq.com/atlan",
       "Open Roles": "8",
-      "link_status": "unchecked",
+      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -551,7 +557,7 @@
       "Career Link": "https://jobs.lever.co/fi",
       "Open Roles": "6",
       "link_status": "ok",
-      "hiring_delta": -3
+      "hiring_delta": 0
     },
     {
       "Company": "Porter",
@@ -568,7 +574,7 @@
       "Website": "https://porter.in",
       "Career Link": "https://boards.greenhouse.io/porter",
       "Open Roles": "4",
-      "link_status": "unchecked",
+      "link_status": "ok",
       "hiring_delta": 0
     },
     {
@@ -587,7 +593,7 @@
       "Career Link": "https://tartanhq.keka.com/careers/",
       "Open Roles": "4",
       "link_status": "ok",
-      "hiring_delta": -2
+      "hiring_delta": 0
     },
     {
       "Company": "Smallest.ai",
@@ -641,25 +647,7 @@
       "Career Link": "https://boards.greenhouse.io/devrev",
       "Open Roles": "1",
       "link_status": "ok",
-      "hiring_delta": -1
-    },
-    {
-      "Company": "Snitch (Shark Tank S2)",
-      "Ecosystem": "Shark Tank India",
-      "Batch / Round": "Shark Tank S2 Funded",
-      "Stage": "Series A",
-      "VC Backers": "All Sharks + SWC Global",
-      "Team Size": "180",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "City Hub": "Bengaluru",
-      "Industry": "D2C Fashion Tech",
-      "One-Liner": "Fast-growing men's D2C fashion startup backed on Shark Tank India",
-      "ATS Source": "Keka",
-      "Website": "https://www.snitch.co.in",
-      "Career Link": "https://snitch.keka.com/careers/",
-      "Open Roles": "0",
-      "link_status": "ok",
-      "hiring_delta": -36
+      "hiring_delta": 0
     },
     {
       "Company": "Perfora (Shark Tank S2)",
@@ -2620,7 +2608,7 @@
       "Website": "https://riainsurance.com/",
       "Career Link": "https://riainsurance.com/",
       "Open Roles": "0",
-      "link_status": "ok",
+      "link_status": "unreachable",
       "hiring_delta": 0
     },
     {
@@ -3159,7 +3147,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3187,7 +3175,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3215,7 +3203,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3243,7 +3231,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3271,7 +3259,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3299,7 +3287,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3327,7 +3315,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3355,7 +3343,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3383,7 +3371,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3411,7 +3399,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3439,7 +3427,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3467,7 +3455,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3495,7 +3483,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3523,7 +3511,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3551,7 +3539,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3579,7 +3567,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3607,7 +3595,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3635,7 +3623,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3663,7 +3651,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3691,7 +3679,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3719,7 +3707,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3747,7 +3735,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3775,7 +3763,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3803,7 +3791,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3831,7 +3819,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3859,7 +3847,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3887,7 +3875,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3915,7 +3903,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3943,7 +3931,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3971,7 +3959,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -3999,35 +3987,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
-    },
-    {
-      "Company": "STAGE (Shark Tank S2)",
-      "Role/Title": "Executive Assistant - Global Client Solutions",
-      "Role Track": "GTM & Growth",
-      "Experience": "Early Career (1-3 yrs)",
-      "Ecosystem": "Shark Tank India",
-      "Stage": "Series A/B",
-      "Batch / Round": "Shark Tank S2 Funded",
-      "VC Backers": "Peyush / Aman / Namita + Blume",
-      "Team Size": "85",
-      "Size Tier": "Series A/B (31–100)",
-      "Founding Signal": "Series A/B (31–100)",
-      "Salary / ESOPs": "ESOPs / Equity Listed",
-      "Stage Benchmark": "Est. ₹15–32 LPA + ESOPs",
-      "OSS Repo": "",
-      "City Hub": "US / Global Hub",
-      "Location": "New York, New York, United States",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-12-02",
-      "Application Link": "https://www.kkr.com/careers/career-opportunities/post?gh_jid=6150136004",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": true,
-      "salary_disclosed": true,
-      "first_seen": "2026-12-02T13:22:16Z",
-      "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -4055,7 +4015,35 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "STAGE (Shark Tank S2)",
+      "Role/Title": "Executive Assistant - Global Client Solutions",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A/B",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "Peyush / Aman / Namita + Blume",
+      "Team Size": "85",
+      "Size Tier": "Series A/B (31–100)",
+      "Founding Signal": "Series A/B (31–100)",
+      "Salary / ESOPs": "ESOPs / Equity Listed",
+      "Stage Benchmark": "Est. ₹15–32 LPA + ESOPs",
+      "OSS Repo": "",
+      "City Hub": "US / Global Hub",
+      "Location": "New York, New York, United States",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-02",
+      "Application Link": "https://www.kkr.com/careers/career-opportunities/post?gh_jid=6150136004",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": true,
+      "salary_disclosed": true,
+      "first_seen": "2026-12-02T13:22:16Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -4083,7 +4071,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "STAGE (Shark Tank S2)",
@@ -4111,7 +4099,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -4167,7 +4155,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -4251,7 +4239,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -4279,7 +4267,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "TartanHQ",
@@ -4755,7 +4743,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -4783,7 +4771,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Rivia.AI",
@@ -5483,7 +5471,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-11-04T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "FamPay",
@@ -5735,7 +5723,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-10-30T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -5763,7 +5751,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-10-30T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -5903,7 +5891,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-10-23T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "IMT Care",
@@ -6183,7 +6171,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-10-07T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -6715,7 +6703,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-09-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Rivia.AI",
@@ -6939,7 +6927,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-09-01T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Sarvam AI",
@@ -7135,7 +7123,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-08-19T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -7163,7 +7151,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-08-19T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Bureau",
@@ -7191,7 +7179,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-08-19T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Plane",
@@ -7975,7 +7963,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-08-10T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Plane",
@@ -8227,7 +8215,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-07-01T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "SigNoz",
@@ -9235,7 +9223,7 @@
       "salary_disclosed": true,
       "first_seen": "2026-01-28T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Plane",
@@ -9375,7 +9363,7 @@
       "salary_disclosed": true,
       "first_seen": "2025-10-24T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "FamPay",
@@ -9480,7 +9468,7 @@
       "Location": "Bengaluru",
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-02",
-      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759910005",
+      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759467005",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -9508,7 +9496,7 @@
       "Location": "Bengaluru",
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-02",
-      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759467005",
+      "Application Link": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759910005",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -10509,34 +10497,6 @@
       "Team Size": "1000",
       "Size Tier": "Scaleup / Unicorn (100+)",
       "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
-      "Location": "Central  US",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8328039?gh_jid=8328039",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-12-02T13:22:16Z",
-      "is_new_today": true,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Rubrik India",
-      "Role/Title": "Account Executive, M365 Product Specialist",
-      "Role Track": "GTM & Growth",
-      "Experience": "Early Career (1-3 yrs)",
-      "Ecosystem": "India Tech GCC",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "India R&D Hub",
-      "VC Backers": "Lightspeed / Greylock (Public)",
-      "Team Size": "1000",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
       "Salary / ESOPs": "ESOPs / Equity Listed",
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
@@ -10555,7 +10515,7 @@
     },
     {
       "Company": "Rubrik India",
-      "Role/Title": "Account Executive, Named - Germany",
+      "Role/Title": "Account Executive, M365 Product Specialist",
       "Role Track": "GTM & Growth",
       "Experience": "Early Career (1-3 yrs)",
       "Ecosystem": "India Tech GCC",
@@ -10569,66 +10529,10 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Hamburg, Germany",
+      "Location": "Central  US",
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382716?gh_jid=8382716",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-12-02T13:22:16Z",
-      "is_new_today": true,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Rubrik India",
-      "Role/Title": "Account Executive, Named - Germany",
-      "Role Track": "GTM & Growth",
-      "Experience": "Early Career (1-3 yrs)",
-      "Ecosystem": "India Tech GCC",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "India R&D Hub",
-      "VC Backers": "Lightspeed / Greylock (Public)",
-      "Team Size": "1000",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
-      "Location": "Leipzig, Saxony, Germany",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382717?gh_jid=8382717",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-12-02T13:22:16Z",
-      "is_new_today": true,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Rubrik India",
-      "Role/Title": "Account Executive, Named - Germany",
-      "Role Track": "GTM & Growth",
-      "Experience": "Early Career (1-3 yrs)",
-      "Ecosystem": "India Tech GCC",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "India R&D Hub",
-      "VC Backers": "Lightspeed / Greylock (Public)",
-      "Team Size": "1000",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
-      "Location": "Berlin, Germany",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382713?gh_jid=8382713",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8328039?gh_jid=8328039",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -10681,10 +10585,94 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Dusseldorf, North Rhine-Westphalia, Germany",
+      "Location": "Leipzig, Saxony, Germany",
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382689?gh_jid=8382689",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382717?gh_jid=8382717",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:22:16Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Rubrik India",
+      "Role/Title": "Account Executive, Named - Germany",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "India Tech GCC",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "India R&D Hub",
+      "VC Backers": "Lightspeed / Greylock (Public)",
+      "Team Size": "1000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Hamburg, Germany",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382716?gh_jid=8382716",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:22:16Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Rubrik India",
+      "Role/Title": "Account Executive, Named - Germany",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "India Tech GCC",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "India R&D Hub",
+      "VC Backers": "Lightspeed / Greylock (Public)",
+      "Team Size": "1000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Berlin, Germany",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382713?gh_jid=8382713",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:22:16Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Rubrik India",
+      "Role/Title": "Account Executive, Named - Germany",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "India Tech GCC",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "India R&D Hub",
+      "VC Backers": "Lightspeed / Greylock (Public)",
+      "Team Size": "1000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Munich, Bavaria, Germany",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382682?gh_jid=8382682",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -10737,10 +10725,38 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Munich, Bavaria, Germany",
+      "Location": "Dusseldorf, North Rhine-Westphalia, Germany",
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382682?gh_jid=8382682",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8382689?gh_jid=8382689",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:22:16Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Rubrik India",
+      "Role/Title": "Account Executive, NAS Product Specialist",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "India Tech GCC",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "India R&D Hub",
+      "VC Backers": "Lightspeed / Greylock (Public)",
+      "Team Size": "1000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Remote India",
+      "Location": "Remote Central US",
+      "Work Mode": "Remote",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8310713?gh_jid=8310713",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -10773,34 +10789,6 @@
       "is_founding_builder": false,
       "is_seed_stage": false,
       "salary_disclosed": true,
-      "first_seen": "2026-12-02T13:22:16Z",
-      "is_new_today": true,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Rubrik India",
-      "Role/Title": "Account Executive, NAS Product Specialist",
-      "Role Track": "GTM & Growth",
-      "Experience": "Early Career (1-3 yrs)",
-      "Ecosystem": "India Tech GCC",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "India R&D Hub",
-      "VC Backers": "Lightspeed / Greylock (Public)",
-      "Team Size": "1000",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Remote India",
-      "Location": "Remote Central US",
-      "Work Mode": "Remote",
-      "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8310713?gh_jid=8310713",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
       "is_hiring_spike": false
@@ -10849,10 +10837,10 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "Amsterdam, North Holland, Netherlands",
+      "Location": "London, United kingdon",
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8393244?gh_jid=8393244",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8395135?gh_jid=8395135",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -10877,10 +10865,10 @@
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
       "City Hub": "Bengaluru",
-      "Location": "London, United kingdon",
+      "Location": "Amsterdam, North Holland, Netherlands",
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8395135?gh_jid=8395135",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8393244?gh_jid=8393244",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -11160,34 +11148,6 @@
       "Location": "Sweden",
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-01",
-      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8230692?gh_jid=8230692",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": false,
-      "first_seen": "2026-12-02T13:22:16Z",
-      "is_new_today": true,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Rubrik India",
-      "Role/Title": "Account Executive, Sweden",
-      "Role Track": "GTM & Growth",
-      "Experience": "Early Career (1-3 yrs)",
-      "Ecosystem": "India Tech GCC",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "India R&D Hub",
-      "VC Backers": "Lightspeed / Greylock (Public)",
-      "Team Size": "1000",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Bengaluru",
-      "Location": "Sweden",
-      "Work Mode": "Onsite",
-      "Posted Date": "2026-12-01",
       "Application Link": "https://www.rubrik.com/company/careers/departments/job.8393326?gh_jid=8393326",
       "Source": "Greenhouse",
       "is_founding_builder": false,
@@ -11217,6 +11177,34 @@
       "Work Mode": "Onsite",
       "Posted Date": "2026-12-01",
       "Application Link": "https://www.rubrik.com/company/careers/departments/job.8230688?gh_jid=8230688",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:22:16Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Rubrik India",
+      "Role/Title": "Account Executive, Sweden",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "India Tech GCC",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "India R&D Hub",
+      "VC Backers": "Lightspeed / Greylock (Public)",
+      "Team Size": "1000",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Sweden",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-12-01",
+      "Application Link": "https://www.rubrik.com/company/careers/departments/job.8230692?gh_jid=8230692",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -12749,34 +12737,6 @@
       "Team Size": "1500",
       "Size Tier": "Scaleup / Unicorn (100+)",
       "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "ESOPs / Equity Listed",
-      "Stage Benchmark": "Market CTC + Bonus",
-      "OSS Repo": "",
-      "City Hub": "Remote India",
-      "Location": "Remote - Austria",
-      "Work Mode": "Remote",
-      "Posted Date": "2026-11-30",
-      "Application Link": "https://job-boards.greenhouse.io/zscaler/jobs/5139790007",
-      "Source": "Greenhouse",
-      "is_founding_builder": false,
-      "is_seed_stage": false,
-      "salary_disclosed": true,
-      "first_seen": "2026-12-02T13:22:16Z",
-      "is_new_today": true,
-      "is_hiring_spike": false
-    },
-    {
-      "Company": "Zscaler India",
-      "Role/Title": "Account Executive, Enterprise",
-      "Role Track": "GTM & Growth",
-      "Experience": "Early Career (1-3 yrs)",
-      "Ecosystem": "India Tech GCC",
-      "Stage": "Unicorn / Scaleup",
-      "Batch / Round": "India R&D Hub",
-      "VC Backers": "Public Cloud Security",
-      "Team Size": "1500",
-      "Size Tier": "Scaleup / Unicorn (100+)",
-      "Founding Signal": "Scaleup / Unicorn (100+)",
       "Salary / ESOPs": "",
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
@@ -12812,11 +12772,39 @@
       "Location": "Tokyo, JPN",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-30",
-      "Application Link": "https://job-boards.greenhouse.io/zscaler/jobs/5251772007",
+      "Application Link": "https://job-boards.greenhouse.io/zscaler/jobs/5251774007",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
       "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:22:16Z",
+      "is_new_today": true,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Zscaler India",
+      "Role/Title": "Account Executive, Enterprise",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "India Tech GCC",
+      "Stage": "Unicorn / Scaleup",
+      "Batch / Round": "India R&D Hub",
+      "VC Backers": "Public Cloud Security",
+      "Team Size": "1500",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "ESOPs / Equity Listed",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Remote India",
+      "Location": "Remote - Austria",
+      "Work Mode": "Remote",
+      "Posted Date": "2026-11-30",
+      "Application Link": "https://job-boards.greenhouse.io/zscaler/jobs/5139790007",
+      "Source": "Greenhouse",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": true,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
       "is_hiring_spike": false
@@ -12840,7 +12828,7 @@
       "Location": "Tokyo, JPN",
       "Work Mode": "Onsite",
       "Posted Date": "2026-11-30",
-      "Application Link": "https://job-boards.greenhouse.io/zscaler/jobs/5251774007",
+      "Application Link": "https://job-boards.greenhouse.io/zscaler/jobs/5251772007",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
@@ -13029,19 +13017,19 @@
       "Team Size": "1500",
       "Size Tier": "Scaleup / Unicorn (100+)",
       "Founding Signal": "Scaleup / Unicorn (100+)",
-      "Salary / ESOPs": "ESOPs / Equity Listed",
+      "Salary / ESOPs": "",
       "Stage Benchmark": "Market CTC + Bonus",
       "OSS Repo": "",
-      "City Hub": "Remote India",
-      "Location": "Remote - Germany",
-      "Work Mode": "Remote",
+      "City Hub": "Mumbai",
+      "Location": "Mumbai, IND",
+      "Work Mode": "Onsite",
       "Posted Date": "2026-11-30",
-      "Application Link": "https://job-boards.greenhouse.io/zscaler/jobs/5197821007",
+      "Application Link": "https://job-boards.greenhouse.io/zscaler/jobs/5262092007",
       "Source": "Greenhouse",
       "is_founding_builder": false,
       "is_seed_stage": false,
-      "salary_disclosed": true,
-      "first_seen": "2026-12-02T13:22:16Z",
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
       "is_new_today": true,
       "is_hiring_spike": false
     },
@@ -13492,6 +13480,34 @@
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
       "is_hiring_spike": false
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "B2B Logistics Operations Intern",
+      "Role Track": "Operations & People",
+      "Experience": "Intern / Fresher (0-1 yr)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-11-30",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/98406",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
     },
     {
       "Company": "NielsenIQ India",
@@ -14639,7 +14655,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Meesho",
@@ -14752,6 +14768,34 @@
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
       "is_hiring_spike": false
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Associate - Marketplace",
+      "Role Track": "D2C & Marketplace Ops",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-11-24",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/96773",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-11-24T00:00:00Z",
+      "is_new_today": false,
+      "is_hiring_spike": true
     },
     {
       "Company": "Razorpay",
@@ -15454,6 +15498,34 @@
       "is_hiring_spike": false
     },
     {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Performance Marketing - Lead",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-11-19",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/96186",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-11-19T00:00:00Z",
+      "is_new_today": false,
+      "is_hiring_spike": true
+    },
+    {
       "Company": "Razorpay",
       "Role/Title": "Communication Designer",
       "Role Track": "Generalist / Ops",
@@ -15507,7 +15579,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-18T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Meesho",
@@ -16683,7 +16755,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-06T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Observe.AI",
@@ -16767,7 +16839,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-11-05T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Fi Money",
@@ -17134,6 +17206,62 @@
       "is_hiring_spike": false
     },
     {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Warehouse Inventory Manager",
+      "Role Track": "D2C & Marketplace Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-10-31",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/94306",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-10-31T00:00:00Z",
+      "is_new_today": false,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Warehouse Audit Executive",
+      "Role Track": "D2C & Marketplace Ops",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-10-31",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/94304",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-10-31T00:00:00Z",
+      "is_new_today": false,
+      "is_hiring_spike": true
+    },
+    {
       "Company": "Observe.AI",
       "Role/Title": "Enterprise Account Executive",
       "Role Track": "GTM & Growth",
@@ -17187,7 +17315,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-10-30T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Headout",
@@ -17386,6 +17514,34 @@
       "is_hiring_spike": false
     },
     {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Social Media Manager – Offline & Retail",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-10-26",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/93656",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-10-26T00:00:00Z",
+      "is_new_today": false,
+      "is_hiring_spike": true
+    },
+    {
       "Company": "Atlan",
       "Role/Title": "Staff Software Engineer - Infrastructure",
       "Role Track": "Systems & Infra",
@@ -17440,6 +17596,62 @@
       "first_seen": "2026-10-21T00:00:00Z",
       "is_new_today": false,
       "is_hiring_spike": false
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Assistant Manager – Demand Planning",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-10-21",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/93013",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-10-21T00:00:00Z",
+      "is_new_today": false,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Growth Analyst – AI & Automation",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-10-20",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/92989",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-10-20T00:00:00Z",
+      "is_new_today": false,
+      "is_hiring_spike": true
     },
     {
       "Company": "Headout",
@@ -18195,7 +18407,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-09-24T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Meesho",
@@ -18615,7 +18827,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-21T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "CRED",
@@ -18643,7 +18855,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-21T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "CRED",
@@ -18671,7 +18883,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-21T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "CRED",
@@ -18699,7 +18911,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-21T00:00:00Z",
       "is_new_today": false,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Freshworks",
@@ -18755,6 +18967,34 @@
       "salary_disclosed": false,
       "first_seen": "2026-08-18T00:00:00Z",
       "is_new_today": false,
+      "is_hiring_spike": false
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Assistant Manager – B2C Operations (Forward & Returns)",
+      "Role Track": "Operations & People",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Delhi NCR",
+      "Location": "New Delhi",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-08-18",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/85041",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
       "is_hiring_spike": true
     },
     {
@@ -18784,6 +19024,34 @@
       "first_seen": "2026-08-15T00:00:00Z",
       "is_new_today": false,
       "is_hiring_spike": false
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Sales & Receivables Reconciliation (Prepaid Payment Partners)",
+      "Role Track": "GTM & Growth",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-08-12",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/84079",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
     },
     {
       "Company": "Freshworks",
@@ -18840,6 +19108,34 @@
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
       "is_hiring_spike": false
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Creative Strategist - Founder's Office",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-08-07",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/83599",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
     },
     {
       "Company": "Slurrp Farm",
@@ -18926,6 +19222,118 @@
       "is_hiring_spike": false
     },
     {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Manager - Warehouse Finance",
+      "Role Track": "Operations & People",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-08-05",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/83213",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Associate - Production",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-08-05",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/83171",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Production Merchandiser/ Junior Designer & Product Development",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-08-05",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/41908",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Customer Support Executive (Semi-Voice)",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-08-02",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/82671",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
       "Company": "Headout",
       "Role/Title": "Strategic Account Executive, Dex",
       "Role Track": "GTM & Growth",
@@ -18982,6 +19390,62 @@
       "is_hiring_spike": false
     },
     {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "B2C & Q-Commerce Logistics Lead",
+      "Role Track": "D2C & Marketplace Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-07-21",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/80937",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Manager – Marketplaces (Long Tail Categories)",
+      "Role Track": "D2C & Marketplace Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-07-20",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/80782",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
       "Company": "Freshworks",
       "Role/Title": "Lead Software Engineer - Full Stack",
       "Role Track": "Product & Full-Stack",
@@ -19008,6 +19472,34 @@
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
       "is_hiring_spike": false
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Fashion Consultant / Senior Fashion consulant",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru, Vijayawada, Delhi, Ahmedabad, Karnataka, Mumbai, SAS Nagar, Jaipur, Guwahati, Kolkata, Coimbatore, Hyderabad",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-06-30",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/78125",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
     },
     {
       "Company": "Freshworks",
@@ -19066,6 +19558,62 @@
       "is_hiring_spike": false
     },
     {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "BD Support Executive",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-06-24",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/77264",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Business Development - Manager",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-06-24",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/77262",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
       "Company": "CRED",
       "Role/Title": "collections strategy",
       "Role Track": "Generalist / Ops",
@@ -19091,7 +19639,7 @@
       "salary_disclosed": false,
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
-      "is_hiring_spike": true
+      "is_hiring_spike": false
     },
     {
       "Company": "Atlan",
@@ -19122,6 +19670,286 @@
       "is_hiring_spike": false
     },
     {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Social Media Strategist",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-05-20",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/72499",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "HR - Retail Operations",
+      "Role Track": "Operations & People",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "₹7–10 LPA",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-05-20",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/54998",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": true,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Assistant Manager - Inventory",
+      "Role Track": "D2C & Marketplace Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Delhi NCR",
+      "Location": "Delhi",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-05-20",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/50473",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "South Regional Project Manager",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-05-20",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/46484",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Finance Executive - Receivables & Reconciliation",
+      "Role Track": "Operations & People",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-05-13",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/71430",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Assistant Manager - Performance Marketing",
+      "Role Track": "GTM & Growth",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-04-24",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/67958",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Senior Associate - Marketplace",
+      "Role Track": "D2C & Marketplace Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-04-22",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/67568",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Manager – Design (Plus Size)",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-04-17",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/67019",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Copywriter",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-03-31",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/64484",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Q-Com Logistics Executive",
+      "Role Track": "D2C & Marketplace Ops",
+      "Experience": "Early Career (1-3 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-03-05",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/61162",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
       "Company": "Headout",
       "Role/Title": "Business Development Manager, China",
       "Role Track": "Generalist / Ops",
@@ -19150,6 +19978,118 @@
       "is_hiring_spike": false
     },
     {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Social Media Intern – Snitch Campus Squad (Student Program)",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Intern / Fresher (0-1 yr)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-01-28",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/56196",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Social Media Intern – Snitch Kannada Page (Regional Content)",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Intern / Fresher (0-1 yr)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-01-28",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/56194",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Analyst - Founder's Office",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2026-01-07",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/53594",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "Area Visual Merchandiser",
+      "Role Track": "Generalist / Ops",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Bengaluru",
+      "Location": "Bengaluru",
+      "Work Mode": "Onsite",
+      "Posted Date": "2025-12-04",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/49484",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
+    },
+    {
       "Company": "Headout",
       "Role/Title": "Staff Engineer, Backend",
       "Role Track": "Systems & Infra",
@@ -19176,6 +20116,34 @@
       "first_seen": "2026-12-02T13:22:16Z",
       "is_new_today": true,
       "is_hiring_spike": false
+    },
+    {
+      "Company": "Snitch (Shark Tank S2)",
+      "Role/Title": "B2B Operations Executive",
+      "Role Track": "Operations & People",
+      "Experience": "Mid-Senior (3-6 yrs)",
+      "Ecosystem": "Shark Tank India",
+      "Stage": "Series A",
+      "Batch / Round": "Shark Tank S2 Funded",
+      "VC Backers": "All Sharks + SWC Global",
+      "Team Size": "180",
+      "Size Tier": "Scaleup / Unicorn (100+)",
+      "Founding Signal": "Scaleup / Unicorn (100+)",
+      "Salary / ESOPs": "",
+      "Stage Benchmark": "Market CTC + Bonus",
+      "OSS Repo": "",
+      "City Hub": "Delhi NCR",
+      "Location": "Delhi",
+      "Work Mode": "Onsite",
+      "Posted Date": "2025-08-08",
+      "Application Link": "https://snitch.keka.com/careers/jobdetails/34504",
+      "Source": "Keka",
+      "is_founding_builder": false,
+      "is_seed_stage": false,
+      "salary_disclosed": false,
+      "first_seen": "2026-12-02T13:25:21Z",
+      "is_new_today": true,
+      "is_hiring_spike": true
     },
     {
       "Company": "Headout",
@@ -19743,28 +20711,6 @@
     },
     {
       "source": "YourStory",
-      "company_hint": "HandyPanda",
-      "amount_label": "Rs7.5Cr",
-      "round_stage": "Seed",
-      "title": "HandyPanda raises Rs 7.5 Cr seed funding led by Stargazer Fund",
-      "summary": "IIT Delhi-founded HandyPanda has raised Rs 7.5 crore in a seed round led by Stargazer Fund, taking its total funding to $1 million as it expands its construction materials quick commerce platform.",
-      "link": "https://yourstory.com/2026/12/handypanda-raises-rs-75-cr-seed-funding-led-by-stargazer-fund",
-      "published": "Wed, 02 Dec 2026 13:08",
-      "ats_status": "Pre-ATS Cold-Pitch Window",
-      "event_type": "Funding Round",
-      "risk_signal": "Positive / Capital",
-      "sector": "Indian Tech Startup",
-      "predicted_roles": [
-        "Founding Engineer",
-        "Full-Stack Builder",
-        "Founder's Office",
-        "First GTM Hire"
-      ],
-      "prep_focus": "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders.",
-      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
-    },
-    {
-      "source": "YourStory",
       "company_hint": "Physicswallah to",
       "amount_label": "Rs60Cr",
       "round_stage": "",
@@ -19787,25 +20733,25 @@
     },
     {
       "source": "YourStory",
-      "company_hint": "",
-      "amount_label": "Rs500Cr",
-      "round_stage": "",
-      "title": "ICICI Foundation commits Rs 500 Cr to IISc for cancer treatment and research",
-      "summary": "The fund will support 70,000 sq ft of facilities at IISc’s upcoming hospital, including an advanced oncology research centre, treatment facilities and digital infrastructure to integrate patient care and research.",
-      "link": "https://yourstory.com/2026/12/icici-foundation-rs-500-cr-iisc-cancer-treatment-and-research",
-      "published": "Wed, 02 Dec 2026 09:56",
-      "ats_status": "Market Signal",
+      "company_hint": "HandyPanda",
+      "amount_label": "Rs7.5Cr",
+      "round_stage": "Seed",
+      "title": "HandyPanda raises Rs 7.5 Cr seed funding led by Stargazer Fund",
+      "summary": "IIT Delhi-founded HandyPanda has raised Rs 7.5 crore in a seed round led by Stargazer Fund, taking its total funding to $1 million as it expands its construction materials quick commerce platform.",
+      "link": "https://yourstory.com/2026/12/handypanda-raises-rs-75-cr-seed-funding-led-by-stargazer-fund",
+      "published": "Wed, 02 Dec 2026 13:08",
+      "ats_status": "Pre-ATS Cold-Pitch Window",
       "event_type": "Funding Round",
       "risk_signal": "Positive / Capital",
-      "sector": "HealthTech / MedTech",
+      "sector": "Indian Tech Startup",
       "predicted_roles": [
-        "Senior Backend / Infra",
-        "AI / Data Engineer",
-        "Product Manager",
-        "Growth / GTM Lead"
+        "Founding Engineer",
+        "Full-Stack Builder",
+        "Founder's Office",
+        "First GTM Hire"
       ],
-      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to HealthTech / MedTech.",
-      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+      "prep_focus": "High ESOP leverage: ship a quick product critique or PoC Loom/GitHub PR straight to the founders.",
+      "hiring_window": "Cold-Pitch Founders (2–6 wks pre-ATS)"
     },
     {
       "source": "YourStory",
@@ -19828,6 +20774,28 @@
       ],
       "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to D2C / Retail.",
       "hiring_window": "Series A/Growth Hiring (2–6 wks)"
+    },
+    {
+      "source": "YourStory",
+      "company_hint": "",
+      "amount_label": "Rs500Cr",
+      "round_stage": "",
+      "title": "ICICI Foundation commits Rs 500 Cr to IISc for cancer treatment and research",
+      "summary": "The fund will support 70,000 sq ft of facilities at IISc’s upcoming hospital, including an advanced oncology research centre, treatment facilities and digital infrastructure to integrate patient care and research.",
+      "link": "https://yourstory.com/2026/12/icici-foundation-rs-500-cr-iisc-cancer-treatment-and-research",
+      "published": "Wed, 02 Dec 2026 09:56",
+      "ats_status": "Market Signal",
+      "event_type": "Funding Round",
+      "risk_signal": "Positive / Capital",
+      "sector": "HealthTech / MedTech",
+      "predicted_roles": [
+        "Senior Backend / Infra",
+        "AI / Data Engineer",
+        "Product Manager",
+        "Growth / GTM Lead"
+      ],
+      "prep_focus": "Prepare scalable system architecture & measurable 0-to-1 growth outcomes tailored to HealthTech / MedTech.",
+      "hiring_window": "Series A/Growth Hiring (2–6 wks)"
     }
   ],
   "funding_patterns": {
@@ -19848,8 +20816,8 @@
           "EzStays",
           "PhysicsWallah to",
           "Ambak",
-          "HandyPanda",
-          "Physicswallah to"
+          "Physicswallah to",
+          "HandyPanda"
         ],
         "amounts": [
           "$2Mn",

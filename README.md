@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-02T13:22:16Z`
+- **Last Auto-Sync:** `2026-12-02T13:25:21Z`
 - **Tracked Indian Startups:** `150` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **45** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `588` active roles (**282** New < 48h • **9** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`367`), US / Global Hub (`56`), Delhi NCR (`55`), Mumbai (`31`), Remote India (`24`)
-- **Top Role Tracks:** Generalist / Ops (`193`), GTM & Growth (`180`), Systems & Infra (`65`), Operations & People (`44`), AI / ML & Agents (`30`)
+- **Live Open Indian Roles:** `623` active roles (**310** New < 48h • **9** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`399`), Delhi NCR (`58`), US / Global Hub (`56`), Mumbai (`32`), Remote India (`23`)
+- **Top Role Tracks:** Generalist / Ops (`210`), GTM & Growth (`184`), Systems & Infra (`65`), Operations & People (`50`), AI / ML & Agents (`30`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -100,7 +100,7 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **STAGE (Shark Tank S2)** | C&M - US Credit Solutions Group (Private Credit/Direct Lending) - Associate/Analyst | US / Global Hub (Onsite) | `GTM & Growth` | Shark Tank India (Peyush / Aman / Namita + Blume) | 85 | [Apply](https://www.kkr.com/careers/career-opportunities/post?gh_jid=5792739004) |
 | **STAGE (Shark Tank S2)** | Co-Investments & Partnerships - Associate / Principal | Delhi NCR (Onsite) | `GTM & Growth` | Shark Tank India (Peyush / Aman / Namita + Blume) | 85 | [Apply](https://www.kkr.com/careers/career-opportunities/post?gh_jid=6231850004) |
 
-*Showing 30 of 588 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 623 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
