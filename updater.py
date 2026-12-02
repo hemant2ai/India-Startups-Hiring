@@ -46,6 +46,7 @@ JOB_FIELDS = [
     "Company",
     "Role/Title",
     "Role Track",
+    "Experience",
     "Ecosystem",
     "Stage",
     "Batch / Round",

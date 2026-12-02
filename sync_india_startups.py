@@ -17,6 +17,9 @@ from typing import Any
 
 USER_AGENT = "India-Startups-Hiring-Bot/1.0 (+https://github.com/hemant2ai/India-Startups-Hiring)"
 DEFAULT_TIMEOUT = 8
+MAX_JOBS_PER_COMPANY = 35
+
+_EXP_YRS_RE = re.compile(r"\b(\d{1,2})\s*(?:\+|-\s*\d{1,2}|to\s*\d{1,2})?\s*(?:\+\s*)?(?:years?|yrs?)\b", re.I)
 
 _SAL_USD_RE = re.compile(r"([$€£])\s*(\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])\s*(?:-|–|—|to)\s*(?:[$€£])?\s*(\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])")
 _SAL_INR_RE = re.compile(r"(?:₹|INR|Rs\.?)\s*(\d{1,3}(?:\.\d+)?)\s*(?:-|–|to)\s*(?:₹|INR|Rs\.?)?\s*(\d{1,3}(?:\.\d+)?)\s*(?:LPA|Lakhs?|L)\b", re.I)
@@ -104,6 +107,53 @@ def is_effective_founding(row: dict[str, Any]) -> bool:
         return True
     ts_raw = str(row.get("Team Size") or "")
     return ts_raw.isdigit() and int(ts_raw) <= 15 and row.get("Role Track") in _ENG_TRACKS
+
+
+def infer_experience_level(title: str, description: str = "") -> str:
+    """Classify role seniority into 4 candidate-friendly India experience bands."""
+    t = (title or "").lower()
+    if any(
+        k in t
+        for k in (
+            "intern", "internship", "fresher", "trainee", "apprentice",
+            "new grad", "campus", "graduate", "entry level", "entry-level",
+        )
+    ):
+        return "Intern / Fresher (0-1 yr)"
+    if any(
+        k in t
+        for k in (
+            "staff ", "principal", "distinguished", "architect", "vp ", "vice president",
+            "head of", "director", "cto", "chief ", "engineering manager", "tech lead",
+            "team lead", "lead ", "sde-4", "sde 4", "sde iv",
+        )
+    ):
+        return "Staff / Lead (6+ yrs)"
+    if any(
+        k in t
+        for k in (
+            "senior", "sr.", "sr ", "sde-3", "sde 3", "sde iii",
+            "sde-2", "sde 2", "sde ii", "manager", "mid-senior",
+        )
+    ):
+        return "Mid-Senior (3-6 yrs)"
+    if any(k in t for k in ("junior", "jr.", "jr ", "associate", "sde-1", "sde 1", "sde i", "founding")):
+        return "Early Career (1-3 yrs)"
+
+    plain = _strip_html(description).lower()
+    if "internship" in plain[:300] or "entry level" in plain[:300]:
+        return "Intern / Fresher (0-1 yr)"
+    yrs = [int(m.group(1)) for m in _EXP_YRS_RE.finditer(plain[:2500]) if 0 <= int(m.group(1)) <= 20]
+    if yrs:
+        top = max(yrs)
+        if top <= 1:
+            return "Intern / Fresher (0-1 yr)"
+        if top <= 3:
+            return "Early Career (1-3 yrs)"
+        if top <= 6:
+            return "Mid-Senior (3-6 yrs)"
+        return "Staff / Lead (6+ yrs)"
+    return "Early Career (1-3 yrs)"
 
 
 def infer_indian_city(location: str, fallback: str = "Bengaluru") -> tuple[str, str]:
@@ -209,7 +259,7 @@ def _parse_date(val: Any) -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
-def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str, source: str, comp: str, mode_override: str = "") -> dict[str, str]:
+def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str, source: str, comp: str, mode_override: str = "", exp_hint: str = "") -> dict[str, str]:
     tsize = int(meta.get("team_size") or 0)
     city, inferred_mode = infer_indian_city(loc, fallback=str(meta.get("city") or "Bengaluru"))
     mode = mode_override or inferred_mode
@@ -217,6 +267,7 @@ def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str,
         "Company": str(meta["organization"]),
         "Role/Title": title,
         "Role Track": classify_role_track(title),
+        "Experience": infer_experience_level(title, exp_hint),
         "Ecosystem": str(meta.get("ecosystem") or "VC Backed"),
         "Stage": str(meta.get("stage") or "Seed"),
         "Batch / Round": str(meta.get("batch") or meta.get("stage") or "Seed"),
@@ -261,7 +312,7 @@ def fetch_ashby_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> l
         comp = extract_comp_india(desc, job.get("compensation"))
         wp = str(job.get("workplaceType") or "").title()
         mode = "Remote" if job.get("isRemote") or wp == "Remote" else (wp if wp in ("Hybrid", "Onsite") else "")
-        out.append(_job_row(board, title, loc, link, _parse_date(job.get("publishedAt")), "Ashby", comp, mode_override=mode))
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("publishedAt")), "Ashby", comp, mode_override=mode, exp_hint=desc))
     return out
 
 
@@ -277,7 +328,7 @@ def fetch_greenhouse_india(board: dict[str, Any], fetch_json: Any = _fetch_json)
         if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
             continue
         desc = str(job.get("content") or "")
-        out.append(_job_row(board, title, loc, link, _parse_date(job.get("updated_at") or job.get("first_published")), "Greenhouse", extract_comp_india(desc)))
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("updated_at") or job.get("first_published")), "Greenhouse", extract_comp_india(desc), exp_hint=desc))
     return out
 
 
@@ -295,7 +346,7 @@ def fetch_lever_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> l
         if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
             continue
         desc = str(job.get("descriptionPlain") or job.get("description") or "")
-        out.append(_job_row(board, title, loc, link, _parse_date(job.get("createdAt")), "Lever", extract_comp_india(desc)))
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("createdAt")), "Lever", extract_comp_india(desc), exp_hint=desc))
     return out
 
 
@@ -340,7 +391,80 @@ def fetch_keka_india(board: dict[str, Any], fetch_json: Any = _fetch_json, fetch
             lo, hi = sr.get("min"), sr.get("max") or sr.get("min")
             comp = f"₹{lo}–{hi}" if hi != lo else f"₹{lo}"
         mode = "Remote" if is_remote else (str(job.get("jobType") or "") if str(job.get("jobType") or "") in ("Hybrid", "Remote") else "")
-        out.append(_job_row(board, title, loc, link, _parse_date(job.get("publishedOn")), "Keka", comp, mode_override=mode))
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("publishedOn")), "Keka", comp, mode_override=mode, exp_hint=desc))
+    return out
+
+
+def fetch_workable_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    slug = str(board.get("slug") or "").strip()
+    if not slug:
+        return []
+    data = fetch_json(f"https://apply.workable.com/api/v1/widget/accounts/{slug}")
+    out: list[dict[str, str]] = []
+    for job in (data.get("jobs", []) if isinstance(data, dict) else []):
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("title") or "")).strip()
+        link = str(job.get("url") or job.get("shortlink") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc_parts = [str(job.get(k) or "").strip() for k in ("city", "state", "country") if job.get(k)]
+        loc = ", ".join(dict.fromkeys(loc_parts))
+        if job.get("telecommuting") and "remote" not in loc.lower():
+            loc = f"Remote, {loc}".strip(", ")
+        if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
+            continue
+        mode = "Remote" if job.get("telecommuting") else ""
+        desc = str(job.get("description") or job.get("requirements") or "")
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("published_on")), "Workable", extract_comp_india(desc), mode_override=mode, exp_hint=desc))
+    return out
+
+
+def fetch_recruitee_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    slug = str(board.get("slug") or "").strip()
+    if not slug:
+        return []
+    data = fetch_json(f"https://{slug}.recruitee.com/api/offers")
+    out: list[dict[str, str]] = []
+    for job in (data.get("offers", []) if isinstance(data, dict) else []):
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("title") or "")).strip()
+        link = str(job.get("careers_url") or job.get("careers_apply_url") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc_parts = [str(job.get(k) or "").strip() for k in ("city", "country") if job.get(k)]
+        loc = str(job.get("location") or ", ".join(dict.fromkeys(loc_parts))).strip()
+        if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
+            continue
+        mode = "Remote" if job.get("remote") else ("Hybrid" if job.get("hybrid") else "")
+        desc = f"{job.get('description') or ''} {job.get('requirements') or ''}"
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("published_at") or job.get("created_at")), "Recruitee", extract_comp_india(desc), mode_override=mode, exp_hint=desc))
+    return out
+
+
+def fetch_smartrecruiters_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    slug = str(board.get("slug") or "").strip()
+    if not slug:
+        return []
+    data = fetch_json(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?country=in&limit=100")
+    out: list[dict[str, str]] = []
+    for job in (data.get("content", []) if isinstance(data, dict) else []):
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("name") or "")).strip()
+        jid = str(job.get("id") or "").strip()
+        link = str(job.get("postingUrl") or (f"https://jobs.smartrecruiters.com/{slug}/{jid}" if jid else "")).strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc_obj = job.get("location") if isinstance(job.get("location"), dict) else {}
+        loc_parts = [str(loc_obj.get(k) or "").strip() for k in ("city", "region") if loc_obj.get(k)]
+        loc = ", ".join(loc_parts) or "India"
+        if loc_obj.get("remote") and "remote" not in loc.lower():
+            loc = f"Remote, {loc}"
+        mode = "Remote" if loc_obj.get("remote") else ("Hybrid" if loc_obj.get("hybrid") else "")
+        exp_label = str((job.get("experienceLevel") or {}).get("label") or "")
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("releasedDate")), "SmartRecruiters", "", mode_override=mode, exp_hint=exp_label))
     return out
 
 
@@ -711,6 +835,9 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
         * [("Ashby", fetch_ashby_india, b) for b in cfg.get("ashby_boards", [])],
         * [("Greenhouse", fetch_greenhouse_india, b) for b in cfg.get("greenhouse_boards", [])],
         * [("Lever", fetch_lever_india, b) for b in cfg.get("lever_boards", [])],
+        * [("Workable", fetch_workable_india, b) for b in cfg.get("workable_boards", [])],
+        * [("Recruitee", fetch_recruitee_india, b) for b in cfg.get("recruitee_boards", [])],
+        * [("SmartRecruiters", fetch_smartrecruiters_india, b) for b in cfg.get("smartrecruiters_boards", [])],
     ]
     keka_specs = [("Keka", fetch_keka_india, b) for b in cfg.get("keka_boards", [])]
     for ats, _, b in [*board_specs, *keka_specs]:
@@ -721,6 +848,12 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
             d_url = f"https://boards.greenhouse.io/{slug}"
         elif ats == "Lever":
             d_url = f"https://jobs.lever.co/{slug}"
+        elif ats == "Workable":
+            d_url = f"https://apply.workable.com/{slug}/"
+        elif ats == "Recruitee":
+            d_url = f"https://{slug}.recruitee.com/"
+        elif ats == "SmartRecruiters":
+            d_url = f"https://careers.smartrecruiters.com/{slug}"
         else:
             d_url = f"https://{slug}.keka.com/careers/"
         curated_dir.append(
@@ -858,6 +991,15 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
         ),
         reverse=True,
     )
+    per_company: Counter[str] = Counter()
+    capped_jobs: list[dict[str, str]] = []
+    for j in dedup_jobs:
+        ck = j["Company"].strip().lower()
+        if per_company[ck] >= MAX_JOBS_PER_COMPANY:
+            continue
+        per_company[ck] += 1
+        capped_jobs.append(j)
+    dedup_jobs = capped_jobs
 
     seen_orgs: set[str] = set()
     merged_dir: list[dict[str, Any]] = []

@@ -158,6 +158,8 @@
   <section id="tab-jobs" class="panel active">
     <div class="chips" id="quick-chips">
       <button class="chip active" data-chip="all">All Indian Roles</button>
+      <button class="chip" data-chip="india">India-Only Hubs</button>
+      <button class="chip" data-chip="fresher">Intern / Fresher</button>
       <button class="chip" data-chip="new">New &lt; 48h</button>
       <button class="chip" data-chip="seed">Seed &amp; Series A Only (No Unicorns)</button>
       <button class="chip" data-chip="founding">Founding Builders (≤15 / Title)</button>
@@ -197,6 +199,16 @@
         <option value="Hybrid">Hybrid</option>
         <option value="Remote">Remote</option>
       </select>
+      <select id="f-exp">
+        <option value="">Any Experience</option>
+        <option value="Intern / Fresher (0-1 yr)">Intern / Fresher (0-1 yr)</option>
+        <option value="Early Career (1-3 yrs)">Early Career (1-3 yrs)</option>
+        <option value="Mid-Senior (3-6 yrs)">Mid-Senior (3-6 yrs)</option>
+        <option value="Staff / Lead (6+ yrs)">Staff / Lead (6+ yrs)</option>
+      </select>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--muted);cursor:pointer;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card)">
+        <input type="checkbox" id="f-india" checked /> India-Only
+      </label>
       <select id="f-sort">
         <option value="founding">Sort: Founding Builders First</option>
         <option value="team">Sort: Smallest Team First</option>
@@ -489,8 +501,9 @@ window.toggleCmp = (k) => {
 function syncUrl() {
   const p = new URLSearchParams();
   if (activeChip !== "all") p.set("chip", activeChip);
-  const map = { q:"f-search", city:"f-city", track:"f-track", eco:"f-eco", team:"f-team", mode:"f-mode", sort:"f-sort" };
+  const map = { q:"f-search", city:"f-city", track:"f-track", exp:"f-exp", eco:"f-eco", team:"f-team", mode:"f-mode", sort:"f-sort" };
   Object.entries(map).forEach(([k, id]) => { const v = document.getElementById(id).value.trim(); if (v && v !== "0" && v !== "founding") p.set(k, v); });
+  if (!document.getElementById("f-india").checked) p.set("global", "1");
   history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
 }
 function loadUrl() {
@@ -500,8 +513,9 @@ function loadUrl() {
     activeChip = p.get("chip");
     document.querySelectorAll("#quick-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.chip === activeChip));
   }
-  const map = { q:"f-search", city:"f-city", track:"f-track", eco:"f-eco", team:"f-team", mode:"f-mode", sort:"f-sort" };
+  const map = { q:"f-search", city:"f-city", track:"f-track", exp:"f-exp", eco:"f-eco", team:"f-team", mode:"f-mode", sort:"f-sort" };
   Object.entries(map).forEach(([k, id]) => { if (p.get(k)) document.getElementById(id).value = p.get(k); });
+  if (p.get("global") === "1") document.getElementById("f-india").checked = false;
 }
 
 window.openTab = (tabName, chipName = "") => {
@@ -518,13 +532,17 @@ function applyJobFilters() {
   const q = document.getElementById("f-search").value.trim().toLowerCase();
   const city = document.getElementById("f-city").value;
   const track = document.getElementById("f-track").value;
+  const exp = document.getElementById("f-exp").value;
   const eco = document.getElementById("f-eco").value.toLowerCase();
   const maxTeam = Number(document.getElementById("f-team").value || 0);
   const mode = document.getElementById("f-mode").value;
+  const indiaOnly = document.getElementById("f-india").checked;
   const sort = document.getElementById("f-sort").value;
 
   filteredJobs = (hub.jobs || []).filter(j => {
     const tnum = Number(j["Team Size"]) || 999;
+    if ((indiaOnly || activeChip === "india") && j["City Hub"] === "US / Global Hub") return false;
+    if (activeChip === "fresher" && j["Experience"] !== "Intern / Fresher (0-1 yr)") return false;
     if (activeChip === "new" && !j.is_new_today) return false;
     if (activeChip === "seed" && !j.is_seed_stage) return false;
     if (activeChip === "blr" && j["City Hub"] !== "Bengaluru") return false;
@@ -540,6 +558,7 @@ function applyJobFilters() {
 
     if (city && j["City Hub"] !== city) return false;
     if (track && j["Role Track"] !== track) return false;
+    if (exp && j["Experience"] !== exp) return false;
     if (eco && !`${j.Ecosystem} ${j["VC Backers"]} ${j["Batch / Round"]}`.toLowerCase().includes(eco)) return false;
     if (maxTeam > 0 && tnum > maxTeam) return false;
     if (mode && j["Work Mode"] !== mode) return false;
@@ -576,7 +595,7 @@ function renderJobs() {
       <tr>
         <td><strong>${esc(j.Company)}</strong>${spikeBadge}<span class="small-sub">${esc(j.Source)} ${j["OSS Repo"] ? `• <a href="${esc(j["OSS Repo"])}" target="_blank" style="color:#86efac">GitHub PR ↗</a>` : ""}</span></td>
         <td><strong>${esc(j["Role/Title"])}</strong>${newBadge}<span class="small-sub">${esc(j["Posted Date"])} • <a href="${founderSearch}" target="_blank" style="color:var(--saffron)">Find Founders ↗</a></span></td>
-        <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span>${j.is_founding_builder ? `<span class="small-sub" style="color:#e9d5ff">${esc(j["Founding Signal"])}</span>` : ""}</td>
+        <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span><span class="small-sub">${esc(j["Experience"] || "Early Career (1-3 yrs)")}${j.is_founding_builder ? ` • <span style="color:#e9d5ff">${esc(j["Founding Signal"])}</span>` : ""}</span></td>
         <td><strong>${esc(j["City Hub"])}</strong><span class="small-sub">${esc(j["Work Mode"])} • ${esc(j.Location)}</span></td>
         <td><span class="pill ${j.is_seed_stage ? "p-green" : "p-gray"}">${esc(j.Ecosystem)}</span><span class="small-sub">${esc(j["Batch / Round"])} • ${esc(j["VC Backers"])}</span></td>
         <td><strong>Team: ${esc(j["Team Size"])}</strong><span class="small-sub">${compTxt}</span></td>
@@ -791,7 +810,7 @@ document.querySelectorAll("#news-chips .chip").forEach(c => c.onclick = () => {
   document.querySelectorAll("#news-chips .chip").forEach(x => x.classList.remove("active"));
   c.classList.add("active"); newsEv = c.dataset.ev; renderNews();
 });
-["f-search","f-city","f-track","f-eco","f-team","f-mode","f-sort"].forEach(id => document.getElementById(id).oninput = applyJobFilters);
+["f-search","f-city","f-track","f-exp","f-eco","f-team","f-mode","f-sort","f-india"].forEach(id => document.getElementById(id).oninput = applyJobFilters);
 ["s-search","s-city","s-open"].forEach(id => document.getElementById(id).oninput = applyStartupFilters);
 ["in-base","in-var","in-esop","in-vest","in-ex","in-liq"].forEach(id => document.getElementById(id).oninput = runEsopAudit);
 ["out-startup","out-me","out-proof"].forEach(id => document.getElementById(id).oninput = updateOutreach);
@@ -813,12 +832,13 @@ document.getElementById("btn-clear-cmp").onclick = () => { cmpIds = []; document
 document.getElementById("btn-share-link").onclick = () => { navigator.clipboard.writeText(location.href); document.getElementById("btn-share-link").textContent = "Copied Link ✓"; setTimeout(() => document.getElementById("btn-share-link").textContent = "Share Filter Link", 1400); };
 document.getElementById("btn-reset").onclick = () => {
   activeChip = "all"; document.querySelectorAll("#quick-chips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
-  ["f-search","f-city","f-track","f-eco","f-mode"].forEach(id => document.getElementById(id).value = "");
+  ["f-search","f-city","f-track","f-exp","f-eco","f-mode"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("f-india").checked = true;
   document.getElementById("f-team").value = "0"; document.getElementById("f-sort").value = "founding";
   applyJobFilters();
 };
 document.getElementById("btn-export-csv").onclick = () => {
-  const cols = ["Company","Role/Title","Role Track","Ecosystem","City Hub","Work Mode","Team Size","Salary / ESOPs","Application Link"];
+  const cols = ["Company","Role/Title","Role Track","Experience","Ecosystem","City Hub","Work Mode","Team Size","Salary / ESOPs","Application Link"];
   const lines = [cols.join(","), ...filteredJobs.map(j => cols.map(k => `"${String(j[k]??"").replace(/"/g,'""')}"`).join(","))];
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = "india_startup_jobs.csv"; a.click();
 };

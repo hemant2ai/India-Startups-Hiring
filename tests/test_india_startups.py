@@ -207,6 +207,40 @@ class TestIndiaStartupsHub(unittest.TestCase):
             self.assertEqual(len(spikes2), 1)
             self.assertEqual(spikes2[0]["delta"], 2)
 
+    def test_experience_classifier_and_new_ats_connectors(self) -> None:
+        self.assertEqual(sync_india_startups.infer_experience_level("Backend Engineering Intern"), "Intern / Fresher (0-1 yr)")
+        self.assertEqual(sync_india_startups.infer_experience_level("Founding Full-Stack Engineer"), "Early Career (1-3 yrs)")
+        self.assertEqual(sync_india_startups.infer_experience_level("Senior Backend Engineer"), "Mid-Senior (3-6 yrs)")
+        self.assertEqual(sync_india_startups.infer_experience_level("Staff Infrastructure Engineer"), "Staff / Lead (6+ yrs)")
+        self.assertEqual(sync_india_startups.infer_experience_level("Product Engineer", "Requires 4+ years of Python experience"), "Mid-Senior (3-6 yrs)")
+
+        meta = {"organization": "TestCo", "slug": "testco", "city": "Bengaluru", "ecosystem": "VC Backed"}
+        wk = sync_india_startups.fetch_workable_india(
+            meta,
+            fetch_json=lambda u: {"jobs": [{"title": "SDE Intern", "url": "https://apply.workable.com/testco/j/1", "city": "Bengaluru", "country": "India", "published_on": "2026-12-01", "telecommuting": False}]},
+        )
+        self.assertEqual(len(wk), 1)
+        self.assertEqual(wk[0]["Source"], "Workable")
+        self.assertEqual(wk[0]["Experience"], "Intern / Fresher (0-1 yr)")
+
+        rc = sync_india_startups.fetch_recruitee_india(
+            meta,
+            fetch_json=lambda u: {"offers": [{"title": "Senior Product Designer", "careers_url": "https://testco.recruitee.com/o/1", "city": "Mumbai", "country": "India", "remote": False, "hybrid": True, "created_at": "2026-12-01"}]},
+        )
+        self.assertEqual(len(rc), 1)
+        self.assertEqual(rc[0]["Source"], "Recruitee")
+        self.assertEqual(rc[0]["Work Mode"], "Hybrid")
+        self.assertEqual(rc[0]["Experience"], "Mid-Senior (3-6 yrs)")
+
+        sr = sync_india_startups.fetch_smartrecruiters_india(
+            meta,
+            fetch_json=lambda u: {"content": [{"id": "abc", "name": "Staff Data Engineer", "releasedDate": "2026-12-01", "location": {"city": "Hyderabad", "region": "TS", "remote": False}, "experienceLevel": {"label": "Mid-Senior level"}}]},
+        )
+        self.assertEqual(len(sr), 1)
+        self.assertEqual(sr[0]["Source"], "SmartRecruiters")
+        self.assertEqual(sr[0]["City Hub"], "Hyderabad")
+        self.assertEqual(sr[0]["Experience"], "Staff / Lead (6+ yrs)")
+
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():
             self.assertGreater(len(updater.load_csv(updater.STARTUPS_CSV)), 25)
