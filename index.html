@@ -159,6 +159,7 @@
     <div class="chips" id="quick-chips">
       <button class="chip active" data-chip="all">All Indian Roles</button>
       <button class="chip" data-chip="india">India-Only Hubs</button>
+      <button class="chip" data-chip="startups">Startups Only (No GCCs)</button>
       <button class="chip" data-chip="fresher">Intern / Fresher</button>
       <button class="chip" data-chip="new">New &lt; 48h</button>
       <button class="chip" data-chip="seed">Seed &amp; Series A Only (No Unicorns)</button>
@@ -560,6 +561,7 @@ function applyJobFilters() {
     const tnum = Number(j["Team Size"]) || 999;
     if ((indiaOnly || activeChip === "india") && j["Country"] && j["Country"] !== "India") return false;
     if ((indiaOnly || activeChip === "india") && j["City Hub"] === "US / Global Hub") return false;
+    if (activeChip === "startups" && String(j.Ecosystem || "").includes("GCC")) return false;
     if (activeChip === "fresher" && j["Experience"] !== "Intern / Fresher (0-1 yr)") return false;
     if (activeChip === "new" && !j.is_new_today) return false;
     if (activeChip === "seed" && !j.is_seed_stage) return false;

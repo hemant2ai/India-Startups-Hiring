@@ -25,14 +25,18 @@
   ],
   "lever_boards": [
     { "slug": "fampay", "organization": "FamPay", "vc_backers": "Y Combinator / Peak XV / Elevation", "stage": "Series A", "batch": "YC S19", "team_size": 85, "city": "Bengaluru", "ecosystem": "YC India", "website": "https://fampay.in", "one_liner": "Gen-Z digital payments & UPI app" },
-    { "slug": "fi", "organization": "Fi Money", "vc_backers": "Peak XV / Ribbit", "stage": "Series B/C", "batch": "Series C", "team_size": 220, "city": "Bengaluru", "ecosystem": "Scaleup / Fintech", "website": "https://fi.money", "one_liner": "Neo-banking & personal wealth app for salaried India" },
+    { "slug": "epifi", "organization": "Fi Money", "vc_backers": "Peak XV / Ribbit", "stage": "Series B/C", "batch": "Series C", "team_size": 220, "city": "Bengaluru", "ecosystem": "Scaleup / Fintech", "website": "https://fi.money", "one_liner": "Neo-banking & personal wealth app for salaried India" },
     { "slug": "cred", "organization": "CRED", "vc_backers": "Peak XV / Ribbit / Tiger", "stage": "Unicorn / Scaleup", "batch": "Growth", "team_size": 1200, "city": "Bengaluru", "ecosystem": "Scaleup / Fintech", "website": "https://cred.club", "one_liner": "High-trust credit, fintech & payments ecosystem" },
     { "slug": "meesho", "organization": "Meesho", "vc_backers": "Elevation / Peak XV / SoftBank", "stage": "Unicorn / Scaleup", "batch": "YC S16", "team_size": 2000, "city": "Bengaluru", "ecosystem": "Scaleup / YC Alumni", "website": "https://www.meesho.io", "one_liner": "India's largest value social e-commerce marketplace" }
   ],
   "keka_boards": [
     { "slug": "snitch", "organization": "Snitch (Shark Tank S2)", "vc_backers": "All Sharks + SWC Global", "stage": "Series A", "batch": "Shark Tank S2 Funded", "team_size": 180, "city": "Bengaluru", "ecosystem": "Shark Tank India", "industry": "D2C Fashion Tech", "website": "https://www.snitch.co.in", "one_liner": "Fast-growing men's D2C fashion startup backed on Shark Tank India" },
     { "slug": "slurrp", "organization": "Slurrp Farm", "vc_backers": "Fireside Ventures / Peak XV", "stage": "Series B", "batch": "D2C Series B", "team_size": 120, "city": "Delhi NCR", "ecosystem": "VC Backed", "industry": "D2C Nutrition", "website": "https://slurrpfarm.com", "one_liner": "Millet-based clean children's food & nutrition brand" },
-    { "slug": "tartanhq", "organization": "TartanHQ", "vc_backers": "500 Global / InfoEdge", "stage": "Seed / Pre-Series A", "batch": "Seed ($4.5M)", "team_size": 45, "city": "Delhi NCR", "ecosystem": "VC / Fintech", "industry": "Payroll & Consent APIs", "website": "https://www.tartanhq.com", "one_liner": "Real-time payroll, income verification & HRMS API infrastructure" }
+    { "slug": "tartanhq", "organization": "TartanHQ", "vc_backers": "500 Global / InfoEdge", "stage": "Seed / Pre-Series A", "batch": "Seed ($4.5M)", "team_size": 45, "city": "Delhi NCR", "ecosystem": "VC / Fintech", "industry": "Payroll & Consent APIs", "website": "https://www.tartanhq.com", "one_liner": "Real-time payroll, income verification & HRMS API infrastructure" },
+    { "slug": "jupiter", "organization": "Jupiter Money", "vc_backers": "Peak XV / Tiger / QED / Rainmatter", "stage": "Series C", "batch": "Series C", "team_size": 300, "city": "Bengaluru", "ecosystem": "Scaleup / Fintech", "industry": "Digital Banking / Fintech", "website": "https://jupiter.money", "one_liner": "Digital consumer banking, mutual funds & credit cards" },
+    { "slug": "jodo", "organization": "Jodo", "vc_backers": "Tiger Global / Elevation / Rainmatter", "stage": "Series A", "batch": "Series A ($15M)", "team_size": 90, "city": "Bengaluru", "ecosystem": "Zerodha Rainmatter", "industry": "EdFin / Fee Payments", "website": "https://www.jodo.in", "one_liner": "Zero-cost EMI & fee payment infrastructure for Indian schools & colleges" },
+    { "slug": "procol", "organization": "Procol", "vc_backers": "Blume / Sequoia / Rainmatter", "stage": "Series B", "batch": "Series B", "team_size": 110, "city": "Delhi NCR", "ecosystem": "Zerodha Rainmatter", "industry": "B2B Procurement SaaS", "website": "https://www.procol.io", "one_liner": "Enterprise procurement & supply chain automation platform" },
+    { "slug": "assetplus", "organization": "AssetPlus", "vc_backers": "Eight Roads / Rainmatter", "stage": "Series A", "batch": "Series A", "team_size": 80, "city": "Chennai", "ecosystem": "Zerodha Rainmatter", "industry": "WealthTech SaaS", "website": "https://www.assetplus.in", "one_liner": "Assisted mutual fund & wealth management platform for Indian distributors" }
   ],
   "smartrecruiters_boards": [
     { "slug": "Freshworks", "organization": "Freshworks", "vc_backers": "Accel / Peak XV (NASDAQ)", "stage": "Unicorn / Scaleup", "batch": "Chennai SaaS Pioneer", "team_size": 4500, "city": "Chennai", "ecosystem": "Scaleup / SaaS", "website": "https://www.freshworks.com", "one_liner": "Global B2B SaaS CRM & ITSM leader built from Chennai" },
@@ -73,13 +77,12 @@
     { "organization": "BrowserStack", "batch": "Accel", "stage": "Unicorn / Scaleup", "vc_backers": "Accel / BOND", "team_size": 1200, "city": "Mumbai", "ecosystem": "Scaleup / DevTools", "industry": "DevTools / Cloud QA", "one_liner": "World's leading real-device cloud testing platform built from Mumbai", "website": "https://www.browserstack.com", "career_url": "https://www.browserstack.com/careers" },
     { "organization": "Atomicwork", "batch": "Seed / Series A", "vc_backers": "Accel / Peak XV / Storm", "team_size": 55, "city": "Bengaluru", "ecosystem": "VC Backed", "industry": "Enterprise AI SaaS", "one_liner": "Agentic IT & workplace service management platform", "website": "https://www.atomicwork.com", "career_url": "https://www.atomicwork.com/" },
     { "organization": "Setu (Pine Labs)", "batch": "Series A/B", "vc_backers": "Lightspeed / Falcon Edge", "team_size": 90, "city": "Bengaluru", "ecosystem": "VC Backed", "industry": "Account Aggregator / ONDC APIs", "one_liner": "Open banking, BBPS, ONDC & Account Aggregator API infrastructure", "website": "https://setu.co", "career_url": "https://setu.co/careers/" },
-    { "organization": "Jupiter Money", "batch": "Series C", "vc_backers": "Peak XV / Tiger / QED", "team_size": 300, "city": "Bengaluru", "ecosystem": "Scaleup / Fintech", "industry": "Digital Banking / Fintech", "one_liner": "Digital consumer banking, mutual funds & credit cards", "website": "https://jupiter.money", "career_url": "https://jupiter.money/careers/" },
     { "organization": "Neysa AI", "batch": "Seed / Series A", "vc_backers": "Z47 (Matrix) / Nexus / NTT", "team_size": 60, "city": "Mumbai", "ecosystem": "VC / AI", "industry": "AI Cloud / GPU Infra", "one_liner": "Indian GPU AI acceleration cloud platform", "website": "https://neysa.ai", "career_url": "https://neysa.ai/" }
   ],
   "yc_india": {
     "enabled": true,
     "hiring_url": "https://yc-oss.github.io/api/companies/hiring.json",
-    "probe_limit": 55
+    "probe_limit": 120
   },
   "rainmatter": {
     "enabled": true,

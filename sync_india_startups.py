@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 USER_AGENT = "India-Startups-Hiring-Bot/1.0 (+https://github.com/hemant2ai/India-Startups-Hiring)"
-DEFAULT_TIMEOUT = 8
+DEFAULT_TIMEOUT = 15
 MAX_JOBS_PER_COMPANY = 35
 
 _EXP_YRS_RE = re.compile(r"\b(\d{1,2})\s*(?:\+|-\s*\d{1,2}|to\s*\d{1,2})?\s*(?:\+\s*)?(?:years?|yrs?)\b", re.I)
