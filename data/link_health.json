@@ -1,26 +1,14 @@
 {
-  "checked_at": "2026-12-02T14:48:46Z",
+  "checked_at": "2026-12-03T19:15:00Z",
   "total_urls": 60,
   "summary": {
-    "ok": 54,
+    "ok": 53,
     "protected": 2,
     "broken": 1,
-    "unreachable": 3
+    "unreachable": 4
   },
   "urls": {
-    "https://boards.greenhouse.io/razorpaysoftwareprivatelimited": {
-      "status": "ok",
-      "code": 200
-    },
     "https://bluetokaicoffee.com": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://blix.in": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/groww": {
       "status": "ok",
       "code": 200
     },
@@ -28,11 +16,15 @@
       "status": "ok",
       "code": 200
     },
-    "https://boards.greenhouse.io/observeai": {
+    "https://bharatkesuperfounders.com": {
       "status": "ok",
       "code": 200
     },
-    "https://bharatkesuperfounders.com": {
+    "https://boards.greenhouse.io/razorpaysoftwareprivatelimited": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/groww": {
       "status": "ok",
       "code": 200
     },
@@ -48,23 +40,19 @@
       "status": "ok",
       "code": 200
     },
-    "https://dmodot.in": {
-      "status": "unreachable",
-      "code": 0
+    "https://boards.greenhouse.io/observeai": {
+      "status": "ok",
+      "code": 200
     },
     "https://boards.greenhouse.io/porter": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/atlan": {
-      "status": "ok",
-      "code": 200
+    "https://dmodot.in": {
+      "status": "unreachable",
+      "code": 0
     },
-    "https://assetplus.keka.com/careers/": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://bummer.in": {
+    "https://careers.smartrecruiters.com/Freshworks": {
       "status": "ok",
       "code": 200
     },
@@ -72,27 +60,23 @@
       "status": "ok",
       "code": 200
     },
+    "https://blix.in": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/atlan": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://careers.smartrecruiters.com/ServiceNow": {
+      "status": "ok",
+      "code": 200
+    },
     "https://boards.greenhouse.io/truefoundry": {
       "status": "ok",
       "code": 200
     },
-    "https://careers.smartrecruiters.com/NielsenIQ": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://careers.smartrecruiters.com/Freshworks": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/bolna": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/bureau": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/cardboard": {
+    "https://assetplus.keka.com/careers/": {
       "status": "ok",
       "code": 200
     },
@@ -100,7 +84,47 @@
       "status": "ok",
       "code": 200
     },
+    "https://jobs.ashbyhq.com/bureau": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://careers.smartrecruiters.com/NielsenIQ": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/cardboard": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/smallest": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.ashbyhq.com/plane": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/bolna": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/sarvam": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/signoz": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.lever.co/cred": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/headout": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.lever.co/meesho": {
       "status": "ok",
       "code": 200
     },
@@ -112,39 +136,11 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/signoz": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/smallest": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/headout": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/sarvam": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.lever.co/fampay": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://careers.smartrecruiters.com/ServiceNow": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.lever.co/cred": {
-      "status": "ok",
-      "code": 200
-    },
     "https://careers.smartrecruiters.com/BoschGroup": {
       "status": "ok",
       "code": 200
     },
-    "https://philocaly.in": {
+    "https://bummer.in": {
       "status": "ok",
       "code": 200
     },
@@ -152,15 +148,15 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.lever.co/meesho": {
+    "https://philocaly.in": {
       "status": "ok",
       "code": 200
     },
-    "https://skippi.in": {
-      "status": "ok",
-      "code": 200
+    "https://sprinto.com": {
+      "status": "protected",
+      "code": 403
     },
-    "https://perforacare.com": {
+    "https://jupiter.keka.com/careers/": {
       "status": "ok",
       "code": 200
     },
@@ -168,13 +164,13 @@
       "status": "unreachable",
       "code": 0
     },
-    "https://jupiter.keka.com/careers/": {
+    "https://skippi.in": {
       "status": "ok",
       "code": 200
     },
-    "https://sprinto.com": {
-      "status": "protected",
-      "code": 403
+    "https://jobs.lever.co/fampay": {
+      "status": "ok",
+      "code": 200
     },
     "https://jodo.keka.com/careers/": {
       "status": "ok",
@@ -184,7 +180,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://www.atomicwork.com/": {
+    "https://perforacare.com": {
       "status": "ok",
       "code": 200
     },
@@ -192,7 +188,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://slurrp.keka.com/careers/": {
+    "https://www.atomicwork.com/": {
       "status": "ok",
       "code": 200
     },
@@ -201,6 +197,10 @@
       "code": 200
     },
     "https://www.cloudtailor.com": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://slurrp.keka.com/careers/": {
       "status": "ok",
       "code": 200
     },
@@ -216,6 +216,10 @@
       "status": "ok",
       "code": 200
     },
+    "https://www.rodbez.com": {
+      "status": "ok",
+      "code": 200
+    },
     "https://www.cardekho.com": {
       "status": "ok",
       "code": 200
@@ -228,10 +232,6 @@
       "status": "ok",
       "code": 200
     },
-    "https://www.rodbez.com": {
-      "status": "ok",
-      "code": 200
-    },
     "https://www.lenskart.com/careers": {
       "status": "broken",
       "code": 404
@@ -240,11 +240,11 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.lever.co/epifi": {
-      "status": "ok",
-      "code": 200
-    },
     "https://getawhey.in": {
+      "status": "unreachable",
+      "code": 0
+    },
+    "https://jobs.lever.co/epifi": {
       "status": "unreachable",
       "code": 0
     }
