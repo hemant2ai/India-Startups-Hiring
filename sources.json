@@ -27,6 +27,7 @@
     { "slug": "fampay", "organization": "FamPay", "vc_backers": "Y Combinator / Peak XV / Elevation", "stage": "Series A", "batch": "YC S19", "team_size": 85, "city": "Bengaluru", "ecosystem": "YC India", "website": "https://fampay.in", "one_liner": "Gen-Z digital payments & UPI app" },
     { "slug": "epifi", "organization": "Fi Money", "vc_backers": "Peak XV / Ribbit", "stage": "Series B/C", "batch": "Series C", "team_size": 220, "city": "Bengaluru", "ecosystem": "Scaleup / Fintech", "website": "https://fi.money", "one_liner": "Neo-banking & personal wealth app for salaried India" },
     { "slug": "cred", "organization": "CRED", "vc_backers": "Peak XV / Ribbit / Tiger", "stage": "Unicorn / Scaleup", "batch": "Growth", "team_size": 1200, "city": "Bengaluru", "ecosystem": "Scaleup / Fintech", "website": "https://cred.club", "one_liner": "High-trust credit, fintech & payments ecosystem" },
+    { "slug": "dozee", "organization": "Dozee", "vc_backers": "3one4 Capital / Prime Venture", "stage": "Series A", "batch": "Series A ($10M)", "team_size": 150, "city": "Bengaluru", "ecosystem": "3one4 Portfolio", "website": "https://www.dozee.health", "one_liner": "Contactless AI remote patient monitoring & healthtech platform" },
     { "slug": "meesho", "organization": "Meesho", "vc_backers": "Elevation / Peak XV / SoftBank", "stage": "Unicorn / Scaleup", "batch": "YC S16", "team_size": 2000, "city": "Bengaluru", "ecosystem": "Scaleup / YC Alumni", "website": "https://www.meesho.io", "one_liner": "India's largest value social e-commerce marketplace" }
   ],
   "keka_boards": [
@@ -36,7 +37,9 @@
     { "slug": "jupiter", "organization": "Jupiter Money", "vc_backers": "Peak XV / Tiger / QED / Rainmatter", "stage": "Series C", "batch": "Series C", "team_size": 300, "city": "Bengaluru", "ecosystem": "Scaleup / Fintech", "industry": "Digital Banking / Fintech", "website": "https://jupiter.money", "one_liner": "Digital consumer banking, mutual funds & credit cards" },
     { "slug": "jodo", "organization": "Jodo", "vc_backers": "Tiger Global / Elevation / Rainmatter", "stage": "Series A", "batch": "Series A ($15M)", "team_size": 90, "city": "Bengaluru", "ecosystem": "Zerodha Rainmatter", "industry": "EdFin / Fee Payments", "website": "https://www.jodo.in", "one_liner": "Zero-cost EMI & fee payment infrastructure for Indian schools & colleges" },
     { "slug": "procol", "organization": "Procol", "vc_backers": "Blume / Sequoia / Rainmatter", "stage": "Series B", "batch": "Series B", "team_size": 110, "city": "Delhi NCR", "ecosystem": "Zerodha Rainmatter", "industry": "B2B Procurement SaaS", "website": "https://www.procol.io", "one_liner": "Enterprise procurement & supply chain automation platform" },
-    { "slug": "assetplus", "organization": "AssetPlus", "vc_backers": "Eight Roads / Rainmatter", "stage": "Series A", "batch": "Series A", "team_size": 80, "city": "Chennai", "ecosystem": "Zerodha Rainmatter", "industry": "WealthTech SaaS", "website": "https://www.assetplus.in", "one_liner": "Assisted mutual fund & wealth management platform for Indian distributors" }
+    { "slug": "assetplus", "organization": "AssetPlus", "vc_backers": "Eight Roads / Rainmatter", "stage": "Series A", "batch": "Series A", "team_size": 80, "city": "Chennai", "ecosystem": "Zerodha Rainmatter", "industry": "WealthTech SaaS", "website": "https://www.assetplus.in", "one_liner": "Assisted mutual fund & wealth management platform for Indian distributors" },
+    { "slug": "scimplify", "organization": "Scimplify", "vc_backers": "3one4 Capital / Bertelsmann / Omnivore", "stage": "Series B", "batch": "Series B ($40M)", "team_size": 180, "city": "Bengaluru", "ecosystem": "3one4 Portfolio", "industry": "Specialty Chemicals B2B", "website": "https://www.scimplify.com", "one_liner": "B2B R&D and manufacturing platform for specialty chemicals" },
+    { "slug": "unboxrobotics", "organization": "Unbox Robotics", "vc_backers": "3one4 Capital / Beenext / WEH", "stage": "Series A", "batch": "Series A", "team_size": 95, "city": "Pune", "ecosystem": "3one4 Portfolio", "industry": "Warehouse Robotics", "website": "https://www.unboxrobotics.com", "one_liner": "AI-powered vertical parcel sorting & warehouse robotics built from Pune" }
   ],
   "smartrecruiters_boards": [
     { "slug": "Freshworks", "organization": "Freshworks", "vc_backers": "Accel / Peak XV (NASDAQ)", "stage": "Unicorn / Scaleup", "batch": "Chennai SaaS Pioneer", "team_size": 4500, "city": "Chennai", "ecosystem": "Scaleup / SaaS", "website": "https://www.freshworks.com", "one_liner": "Global B2B SaaS CRM & ITSM leader built from Chennai" },
@@ -46,6 +49,9 @@
   ],
   "workable_boards": [],
   "recruitee_boards": [],
+  "rippling_boards": [],
+  "pinpoint_boards": [],
+  "jsonld_boards": [],
   "curated_startups": [
     { "organization": "Perfora (Shark Tank S2)", "batch": "Shark Tank S2 Funded", "stage": "Seed / Pre-Series A", "vc_backers": "Vineeta / Peyush / Namita + Sauce.vc", "team_size": 45, "city": "Delhi NCR", "ecosystem": "Shark Tank India", "industry": "D2C Consumer Care", "one_liner": "Modern oral-care brand backed by 3 sharks on Shark Tank India", "website": "https://perforacare.com", "career_url": "https://perforacare.com" },
     { "organization": "Bummer (Shark Tank S1)", "batch": "Shark Tank S1 Funded", "stage": "Seed", "vc_backers": "Aman Gupta / Namita Thapar + Fluid Ventures", "team_size": 40, "city": "Gujarat", "ecosystem": "Shark Tank India", "industry": "D2C Apparel", "one_liner": "Micro-modal comfortwear D2C brand backed on Shark Tank India S1", "website": "https://bummer.in", "career_url": "https://bummer.in" },

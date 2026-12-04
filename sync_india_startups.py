@@ -469,6 +469,99 @@ def fetch_smartrecruiters_india(board: dict[str, Any], fetch_json: Any = _fetch_
     return out
 
 
+def fetch_rippling_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    slug = str(board.get("slug") or "").strip()
+    if not slug:
+        return []
+    data = fetch_json(f"https://ats.rippling.com/api/v2/board/{slug}/jobs")
+    items = data.get("items", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+    out: list[dict[str, str]] = []
+    for job in items:
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("name") or job.get("title") or "")).strip()
+        link = str(job.get("url") or job.get("hostedUrl") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc_obj = job.get("workLocation") or job.get("location")
+        if isinstance(loc_obj, dict):
+            loc = ", ".join(str(loc_obj.get(k) or "").strip() for k in ("city", "state", "country", "label") if loc_obj.get(k))
+        elif isinstance(loc_obj, list):
+            loc = ", ".join(str(x.get("label") or x.get("city") or x) if isinstance(x, dict) else str(x) for x in loc_obj)
+        else:
+            loc = str(loc_obj or "")
+        if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
+            continue
+        desc = str(job.get("description") or "")
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("createdAt") or job.get("publishedAt")), "Rippling", extract_comp_india(desc), exp_hint=desc))
+    return out
+
+
+def fetch_pinpoint_india(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    slug = str(board.get("slug") or "").strip()
+    if not slug:
+        return []
+    data = fetch_json(f"https://{slug}.pinpointhq.com/postings.json")
+    items = data.get("data", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+    out: list[dict[str, str]] = []
+    for job in items:
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("title") or "")).strip()
+        link = str(job.get("url") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc_obj = job.get("location") if isinstance(job.get("location"), dict) else {}
+        loc = str(loc_obj.get("name") or loc_obj.get("city") or job.get("location_name") or "").strip()
+        if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
+            continue
+        wp = str(job.get("workplace_type") or "").lower()
+        mode = "Remote" if wp == "remote" else ("Hybrid" if wp == "hybrid" else "")
+        desc = str(job.get("description") or "")
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("created_at") or job.get("published_at")), "Pinpoint", extract_comp_india(desc), mode_override=mode, exp_hint=desc))
+    return out
+
+
+_JSONLD_RE = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
+
+
+def fetch_jsonld_careers(board: dict[str, Any], fetch_text: Any = _fetch_text) -> list[dict[str, str]]:
+    """Universal schema.org/JobPosting JSON-LD parser for PyjamaHR, Darwinbox, and custom career pages."""
+    url = str(board.get("career_url") or board.get("url") or "").strip()
+    if not url:
+        return []
+    raw = fetch_text(url)
+    out: list[dict[str, str]] = []
+    for block in _JSONLD_RE.findall(raw):
+        try:
+            parsed = json.loads(block)
+        except Exception:
+            continue
+        items = parsed if isinstance(parsed, list) else (parsed.get("@graph", [parsed]) if isinstance(parsed, dict) else [])
+        for job in items:
+            if not isinstance(job, dict) or job.get("@type") != "JobPosting":
+                continue
+            title = html.unescape(str(job.get("title") or "")).strip()
+            link = str(job.get("url") or url).strip()
+            if not title or not link.startswith(("http://", "https://")):
+                continue
+            jloc = job.get("jobLocation")
+            if isinstance(jloc, list):
+                jloc = jloc[0] if jloc else {}
+            addr = (jloc.get("address") if isinstance(jloc, dict) else {}) or {}
+            if isinstance(addr, dict):
+                loc = ", ".join(str(addr.get(k) or "").strip() for k in ("addressLocality", "addressRegion", "addressCountry") if addr.get(k))
+            else:
+                loc = str(addr or "")
+            if str(job.get("jobLocationType") or "").upper() == "TELECOMMUTE" and "remote" not in loc.lower():
+                loc = f"Remote, {loc}".strip(", ")
+            if not is_india_eligible(loc, str(board.get("city") or ""), str(board.get("ecosystem") or "")):
+                continue
+            desc = str(job.get("description") or "")
+            out.append(_job_row(board, title, loc, link, _parse_date(job.get("datePosted")), "JSON-LD Careers", extract_comp_india(desc), exp_hint=desc))
+    return out
+
+
 _NEXT_DATA_RE = re.compile(r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', re.S | re.I)
 _GETRO_STAGE_MAP = {
     "pre_seed": "Pre-Seed",
@@ -986,10 +1079,13 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
         * [("Workable", fetch_workable_india, b) for b in cfg.get("workable_boards", [])],
         * [("Recruitee", fetch_recruitee_india, b) for b in cfg.get("recruitee_boards", [])],
         * [("SmartRecruiters", fetch_smartrecruiters_india, b) for b in cfg.get("smartrecruiters_boards", [])],
+        * [("Rippling", fetch_rippling_india, b) for b in cfg.get("rippling_boards", [])],
+        * [("Pinpoint", fetch_pinpoint_india, b) for b in cfg.get("pinpoint_boards", [])],
     ]
     keka_specs = [("Keka", fetch_keka_india, b) for b in cfg.get("keka_boards", [])]
-    for ats, _, b in [*board_specs, *keka_specs]:
-        slug = b["slug"]
+    jsonld_specs = [("JSON-LD Careers", fetch_jsonld_careers, b) for b in cfg.get("jsonld_boards", [])]
+    for ats, _, b in [*board_specs, *keka_specs, *jsonld_specs]:
+        slug = str(b.get("slug") or "")
         if ats == "Ashby":
             d_url = f"https://jobs.ashbyhq.com/{slug}"
         elif ats == "Greenhouse":
@@ -1002,6 +1098,12 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
             d_url = f"https://{slug}.recruitee.com/"
         elif ats == "SmartRecruiters":
             d_url = f"https://careers.smartrecruiters.com/{slug}"
+        elif ats == "Rippling":
+            d_url = f"https://ats.rippling.com/{slug}/jobs"
+        elif ats == "Pinpoint":
+            d_url = f"https://{slug}.pinpointhq.com/"
+        elif ats == "JSON-LD Careers":
+            d_url = str(b.get("career_url") or b.get("url") or "")
         else:
             d_url = f"https://{slug}.keka.com/careers/"
         curated_dir.append(
@@ -1046,6 +1148,8 @@ def sync_india_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch
         futs = {pool.submit(fn, b, fetch_json=fetch_json): f"{ats}:{b['slug']}" for ats, fn, b in board_specs}
         for ats, fn, b in keka_specs:
             futs[pool.submit(fn, b, fetch_json=fetch_json, fetch_text=fetch_text)] = f"{ats}:{b['slug']}"
+        for ats, fn, b in jsonld_specs:
+            futs[pool.submit(fn, b, fetch_text=fetch_text)] = f"{ats}:{b.get('organization', b.get('url', ''))}"
         for fut, tag in futs.items():
             try:
                 found_rows = fut.result()

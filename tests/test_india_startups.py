@@ -355,6 +355,36 @@ class TestIndiaStartupsHub(unittest.TestCase):
         self.assertEqual(vc_jobs[0]["Posted Date"], "unknown")
         self.assertEqual(vc_jobs[0]["Source"], "VC Board (3one4 Capital)")
 
+        meta = {"organization": "TestCo", "slug": "testco", "city": "Bengaluru", "ecosystem": "VC Backed"}
+        rp = sync_india_startups.fetch_rippling_india(
+            meta,
+            fetch_json=lambda u: {"items": [{"name": "AI Engineer", "url": "https://ats.rippling.com/testco/jobs/1", "workLocation": {"city": "Bengaluru", "country": "India"}, "createdAt": "2026-12-03"}]},
+        )
+        self.assertEqual(len(rp), 1)
+        self.assertEqual(rp[0]["Source"], "Rippling")
+        self.assertEqual(rp[0]["City Hub"], "Bengaluru")
+
+        pp = sync_india_startups.fetch_pinpoint_india(
+            meta,
+            fetch_json=lambda u: {"data": [{"title": "Product Designer", "url": "https://testco.pinpointhq.com/postings/1", "location": {"name": "Mumbai, India"}, "workplace_type": "hybrid", "created_at": "2026-12-02"}]},
+        )
+        self.assertEqual(len(pp), 1)
+        self.assertEqual(pp[0]["Source"], "Pinpoint")
+        self.assertEqual(pp[0]["Work Mode"], "Hybrid")
+
+        jld_html = (
+            '<script type="application/ld+json">'
+            '{"@context":"https://schema.org","@type":"JobPosting","title":"Backend Engineer","url":"https://testco.in/jobs/be","datePosted":"2026-12-01","jobLocation":{"@type":"Place","address":{"addressLocality":"Hyderabad","addressCountry":"IN"}}}'
+            '</script>'
+        )
+        jld = sync_india_startups.fetch_jsonld_careers(
+            {"organization": "TestCo", "career_url": "https://testco.in/careers", "city": "Hyderabad"},
+            fetch_text=lambda u: jld_html,
+        )
+        self.assertEqual(len(jld), 1)
+        self.assertEqual(jld[0]["Source"], "JSON-LD Careers")
+        self.assertEqual(jld[0]["City Hub"], "Hyderabad")
+
     def test_generated_csv_presence(self) -> None:
         if updater.STARTUPS_CSV.exists():
             self.assertGreater(len(updater.load_csv(updater.STARTUPS_CSV)), 25)

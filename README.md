@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-04T08:22:51Z`
-- **Tracked Indian Startups:** `151` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **46** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `482` active roles (**98** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`308`), Delhi NCR (`59`), India (`36`), Chennai (`27`), Mumbai (`26`)
-- **Top Role Tracks:** Generalist / Ops (`119`), GTM & Growth (`86`), Operations & People (`76`), Systems & Infra (`70`), Product & Full-Stack (`59`)
+- **Last Auto-Sync:** `2026-12-04T08:52:59Z`
+- **Tracked Indian Startups:** `154` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **46** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
+- **Live Open Indian Roles:** `550` active roles (**88** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`336`), Delhi NCR (`65`), India (`34`), Pune (`32`), Mumbai (`29`)
+- **Top Role Tracks:** Generalist / Ops (`141`), GTM & Growth (`104`), Operations & People (`88`), Systems & Infra (`72`), Product & Full-Stack (`65`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -100,7 +100,7 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Bosch India** | BGSW_2026_SAP_HCM_SuccessFactors_Solution_Expert | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164984959) |
 | **Bosch India** | Advanced C++ Senior Developer | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164984738) |
 
-*Showing 30 of 482 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 550 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
