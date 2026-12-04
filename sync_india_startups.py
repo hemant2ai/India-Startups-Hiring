@@ -482,6 +482,17 @@ _GETRO_STAGE_MAP = {
 }
 
 
+_AGGREGATOR_HOSTS = ("linkedin.com", "naukri.com", "indeed.com", "glassdoor.com", "wellfound.com", "instahyre.com", "cutshort.io", "hirist.tech", "foundit.in")
+
+
+def _is_direct_ats_url(link: str) -> bool:
+    try:
+        host = urllib.parse.urlparse(link).netloc.lower()
+        return bool(host) and not any(bad in host for bad in _AGGREGATOR_HOSTS)
+    except Exception:
+        return False
+
+
 def fetch_getro_vc_india(board: dict[str, Any], fetch_text: Any = _fetch_text) -> list[dict[str, str]]:
     """Fetch India-eligible portfolio roles from Getro-powered VC job boards via SSR __NEXT_DATA__."""
     url = str(board.get("url") or "").strip()
@@ -500,7 +511,7 @@ def fetch_getro_vc_india(board: dict[str, Any], fetch_text: Any = _fetch_text) -
             continue
         title = html.unescape(str(job.get("title") or "")).strip()
         link = str(job.get("url") or "").strip()
-        if not title or not link.startswith(("http://", "https://")):
+        if not title or not link.startswith(("http://", "https://")) or not _is_direct_ats_url(link):
             continue
         locs = job.get("locations") or []
         loc = ", ".join(str(x).strip() for x in locs if str(x).strip()) if isinstance(locs, list) else str(locs or "")

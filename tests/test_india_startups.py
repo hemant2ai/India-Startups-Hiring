@@ -340,6 +340,7 @@ class TestIndiaStartupsHub(unittest.TestCase):
             '<script id="__NEXT_DATA__" type="application/json">'
             '{"props":{"pageProps":{"initialState":{"jobs":{"found":['
             '{"title":"Solutions Engineer","url":"https://unboxrobotics.keka.com/careers/jobdetails/1","locations":["Pune, Maharashtra, India"],"organization":{"name":"Unbox Robotics","stage":"series_a"}},'
+            '{"title":"LinkedIn Aggregator Role","url":"https://in.linkedin.com/jobs/view/123","locations":["Bengaluru, India"],"organization":{"name":"Credgenics","stage":"series_b"}},'
             '{"title":"US Sales Lead","url":"https://example.com/us-job","locations":["San Francisco, CA"],"organization":{"name":"USCo","stage":"series_b"}}'
             ']}}}}}</script>'
         )

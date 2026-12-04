@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-03T19:15:00Z`
+- **Last Auto-Sync:** `2026-12-04T08:19:47Z`
 - **Tracked Indian Startups:** `151` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **46** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `489` active roles (**111** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`313`), Delhi NCR (`58`), India (`36`), Chennai (`26`), Mumbai (`26`)
-- **Top Role Tracks:** Generalist / Ops (`123`), GTM & Growth (`88`), Operations & People (`77`), Systems & Infra (`73`), Product & Full-Stack (`57`)
+- **Live Open Indian Roles:** `482` active roles (**98** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`308`), Delhi NCR (`59`), India (`36`), Chennai (`27`), Mumbai (`26`)
+- **Top Role Tracks:** Generalist / Ops (`119`), GTM & Growth (`86`), Operations & People (`76`), Systems & Infra (`70`), Product & Full-Stack (`59`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -69,6 +69,17 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 <!-- INDIA_TABLE:START -->
 | Startup | Role | City / Mode | Track | Ecosystem / Backers | Team | Apply |
 |---|---|---|---|---|---:|---|
+| **Bosch India** | Senior Design Engineer - ECU Mechanics | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165178139) |
+| **Bosch India** | Senior Design Engineer - ECU Mechanics | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165178548) |
+| **Bosch India** | Reliability Engineer _CV | Pune (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165178238) |
+| **Bosch India** | Active Test Engineer- Specialist | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165171829) |
+| **Bosch India** | IN_Bosch Rexroth India_Executive / Assistant Manager_Project Purchasing | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165165929) |
+| **Bosch India** | IN_Bosch Rexroth India_Engineer / Executive_Project Purchasing | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165165731) |
+| **Bosch India** | IN_Bosch Rexroth India_Engineer / Executive_Project Purchasing & manufacturing processor | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165165699) |
+| **NielsenIQ India** | Principal Data Operations Analyst (Automation) | Delhi NCR (Onsite) | `Operations & People` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000165178089) |
+| **NielsenIQ India** | Coding Associate (Open End Coding/Verbatim Coding) | Delhi NCR (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000165175069) |
+| **NielsenIQ India** | Senior Data Operations Analyst, One Platform, Stat Ops | Delhi NCR (Onsite) | `Operations & People` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000165172380) |
+| **NielsenIQ India** | Senior Program Manager | Chennai (Onsite) | `Product Management` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000165166179) |
 | **Sarvam AI** | Backend Engineer - API Team | Bengaluru (Onsite) | `Systems & Infra` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/f46a00ea-a25b-478d-92b9-7a2deb129f5b) |
 | **Sarvam AI** | Deployment Engineer | Bengaluru (Onsite) | `GTM & Growth` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf) |
 | **Sarvam AI** | Partner Enablement Lead | Bengaluru (Onsite) | `Generalist / Ops` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/6522625f-51c7-420d-91da-e894348db7d9) |
@@ -77,9 +88,9 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Sarvam AI** | ISV Partner Lead | Bengaluru (Onsite) | `Generalist / Ops` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/e1a225b5-70a1-49a7-a9bf-bdad1bafe34d) |
 | **Atlan** | Senior Executive Assistant - EPD Leadership | India (Remote) | `Operations & People` | VC / AI (Peak XV / Insight / GIC) | 350 | [Apply](https://jobs.ashbyhq.com/atlan/266b2368-2e54-4968-984f-d654f53fb044) |
 | **Headout** | Senior Associate, Finance Operations | Bengaluru (Remote) | `Operations & People` | VC Backed (Peak XV / Version One / Glade Brook) | 250 | [Apply](https://jobs.ashbyhq.com/headout/fe967389-2ccd-4ac2-a66b-b4158a67175e) |
+| **Rubrik India** | Software Engineer - Enterprise Apps | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Lightspeed / Greylock (Public)) | 1000 | [Apply](https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589) |
 | **Zscaler India** | Manager, Internal Audit, Risk Management & Investigations | Remote India (Remote) | `Operations & People` | India Tech GCC (Public Cloud Security) | 1500 | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5309269007) |
 | **Freshworks** | Lead - Business Systems Services | Bengaluru (Onsite) | `Systems & Infra` | Scaleup / SaaS (Accel / Peak XV (NASDAQ)) | 4500 | [Apply](https://jobs.smartrecruiters.com/Freshworks/744000164960599) |
-| **Bosch India** | Mech Design Engineer (Specialist)- Machine Building, Station Design & Industrial Conveyors | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165099068) |
 | **Bosch India** | FOTA Architect | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165013588) |
 | **Bosch India** | i-Buy Hardware quality management | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165010920) |
 | **Bosch India** | Senior Software Developer - PMT | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164991739) |
@@ -88,19 +99,8 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Bosch India** | Developer : C++/ADAS | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164985698) |
 | **Bosch India** | BGSW_2026_SAP_HCM_SuccessFactors_Solution_Expert | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164984959) |
 | **Bosch India** | Advanced C++ Senior Developer | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164984738) |
-| **Bosch India** | Mapping & Localization Technical Expert – ADAS / Automated Driving | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164984090) |
-| **Bosch India** | System Architect - ADAS | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164981403) |
-| **Bosch India** | Feature Owner for Functions | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164981140) |
-| **Bosch India** | HMI Architect – Android Platform | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164979484) |
-| **Bosch India** | Manager – Talent Acquisition | Bengaluru (Onsite) | `Operations & People` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164974189) |
-| **Bosch India** | AI Data Engineer - BPM products (Celonis, Signavio, Soroco) | Bengaluru (Onsite) | `AI / ML & Agents` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164960269) |
-| **Bosch India** | ADAS India Mainline Lead | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164950815) |
-| **Bosch India** | MS/EHS: Embedded Software Engineer [CCS]_2026 | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164950539) |
-| **Bosch India** | IN_Bosch Rexroth India_Engineer / Executive_ Electrical Maintenance | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000164949459) |
-| **NielsenIQ India** | Manager, Internal Audit (Corporate Audit Staff) | Pune (Onsite) | `Operations & People` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000165098130) |
-| **NielsenIQ India** | Senior Data Operations Analyst | Bengaluru (Onsite) | `Operations & People` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000165078926) |
 
-*Showing 30 of 489 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 482 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 

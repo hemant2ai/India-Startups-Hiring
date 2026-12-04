@@ -647,7 +647,7 @@ function renderJobs() {
     return `
       <tr>
         <td><strong>${esc(j.Company)}</strong>${spikeBadge}<span class="small-sub">${esc(j.Source)} ${j["OSS Repo"] ? `• <a href="${esc(j["OSS Repo"])}" target="_blank" style="color:#86efac">GitHub PR ↗</a>` : ""}</span></td>
-        <td><strong>${esc(j["Role/Title"])}</strong>${newBadge}<span class="small-sub">${ageHtml} • <a href="${founderSearch}" target="_blank" style="color:var(--saffron)">Find Founders ↗</a></span></td>
+        <td><strong>${esc(j["Role/Title"])}</strong>${newBadge}<span class="small-sub">${ageHtml} • <a href="${founderSearch}" target="_blank" title="Optional: look up founders on LinkedIn for cold outreach" style="color:var(--muted)">Cold-Pitch Founders (LinkedIn) ↗</a></span></td>
         <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span><span class="small-sub">${esc(j["Experience"] || "Unspecified")}${j.is_founding_builder ? ` • <span style="color:#e9d5ff">${esc(j["Founding Signal"])}</span>` : ""}</span></td>
         <td><strong>${esc(j["City Hub"])}</strong><span class="small-sub">${esc(j["Work Mode"])} • ${esc(j["Country"] || "India")}</span></td>
         <td><span class="pill ${j.is_seed_stage ? "p-green" : "p-gray"}">${esc(j.Ecosystem)}</span><span class="small-sub">${esc(j["Batch / Round"])} • ${esc(j["VC Backers"])}</span></td>
