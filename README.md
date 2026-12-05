@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-05T15:04:18Z`
+- **Last Auto-Sync:** `2026-12-05T23:44:03Z`
 - **Tracked Indian Startups:** `154` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **46** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `551` active roles (**93** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`342`), Delhi NCR (`61`), Pune (`36`), India (`35`), Mumbai (`28`)
-- **Top Role Tracks:** Generalist / Ops (`142`), GTM & Growth (`98`), Operations & People (`93`), Systems & Infra (`72`), Product & Full-Stack (`67`)
+- **Live Open Indian Roles:** `577` active roles (**63** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`357`), Delhi NCR (`65`), Pune (`36`), India (`35`), Mumbai (`30`)
+- **Top Role Tracks:** Generalist / Ops (`146`), GTM & Growth (`110`), Operations & People (`98`), Systems & Infra (`73`), Product & Full-Stack (`69`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -69,6 +69,8 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 <!-- INDIA_TABLE:START -->
 | Startup | Role | City / Mode | Track | Ecosystem / Backers | Team | Apply |
 |---|---|---|---|---|---:|---|
+| **Bosch India** | Associate Project Manager | Bengaluru (Onsite) | `Product Management` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165387458) |
+| **Bosch India** | Associate project Manager | Bengaluru (Onsite) | `Product Management` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165385813) |
 | **Bosch India** | Asst Manager- Supply chain Eelctronics | Bengaluru (Onsite) | `D2C & Marketplace Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165377908) |
 | **Bosch India** | Hardware Design Engineer | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165377483) |
 | **Bosch India** | SWPjM | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165377728) |
@@ -94,13 +96,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Pazcare** | Customer Success Manager, Enterprise | Bengaluru (Onsite) | `GTM & Growth` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://www.pazcare.com/careers-customer-success-manager-enterprise) |
 | **Pazcare** | Sales Development Representative | Bengaluru (Onsite) | `GTM & Growth` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://www.pazcare.com/careers-sales-development-representative) |
 | **Pazcare** | SME & Startup Sales Associate | Bengaluru (Onsite) | `GTM & Growth` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://www.pazcare.com/careers-sme-startup-sales-associate) |
-| **Ethos Life** | Video Editor | Bengaluru (Onsite) | `Design & UX` | Accel Portfolio (Accel) | N/A | [Apply](https://boards.greenhouse.io/ethoslife/jobs/8970125002) |
+| **OPOWER** | Contracts Administrator 2-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/346574) |
+| **OPOWER** | Contracts Administrator 2-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/341468) |
 | **Bureau** | Pre-Sales Lead – India & SEA (Solutions) | Bengaluru (Onsite) | `GTM & Growth` | VC / Fintech (Sorenson / Quona / Blume) | 95 | [Apply](https://jobs.ashbyhq.com/bureau/610342c1-b337-4e2f-8cc8-c4e35bdfeb38) |
-| **Bureau** | Finance Manager | Bengaluru (Onsite) | `Operations & People` | VC / Fintech (Sorenson / Quona / Blume) | 95 | [Apply](https://jobs.ashbyhq.com/bureau/2f153653-450a-49ba-b6d2-c090c6427b39) |
-| **Headout** | Product Analyst | Bengaluru (Remote) | `Product Management` | VC Backed (Peak XV / Version One / Glade Brook) | 250 | [Apply](https://jobs.ashbyhq.com/headout/12182874-e512-405c-8851-13931a5b4c69) |
-| **Headout** | Software Engineer in Test | Bengaluru (Remote) | `Product & Full-Stack` | VC Backed (Peak XV / Version One / Glade Brook) | 250 | [Apply](https://jobs.ashbyhq.com/headout/575a9f45-486b-4368-a69c-aab596733817) |
 
-*Showing 30 of 551 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 577 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
