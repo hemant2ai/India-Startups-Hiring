@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-06T15:04:01Z`
+- **Last Auto-Sync:** `2026-12-06T23:50:26Z`
 - **Tracked Indian Startups:** `155` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **46** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `588` active roles (**47** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`367`), Delhi NCR (`62`), Pune (`38`), India (`35`), Mumbai (`31`)
-- **Top Role Tracks:** Generalist / Ops (`148`), GTM & Growth (`111`), Operations & People (`106`), Systems & Infra (`74`), Product & Full-Stack (`69`)
+- **Live Open Indian Roles:** `583` active roles (**44** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`361`), Delhi NCR (`63`), Pune (`40`), India (`35`), Mumbai (`31`)
+- **Top Role Tracks:** Generalist / Ops (`148`), GTM & Growth (`112`), Operations & People (`95`), Systems & Infra (`79`), Product & Full-Stack (`70`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -71,6 +71,7 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 |---|---|---|---|---|---:|---|
 | **Bosch India** | Embedded SW Developer | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165535449) |
 | **NielsenIQ India** | Project Delivery Specialist (Sampling/Survey) | Delhi NCR (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000165538809) |
+| **Scimplify** | New Initiatives (0-1) - International Business, Raw Materials, Critical Metals | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital / Bertelsmann / Omnivore) | 180 | [Apply](https://scimplify.keka.com/careers/jobdetails/99334) |
 | **AEREO** | Software Development Engineer - IV (QC08966) | Bengaluru (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/yAqJsEq5QaglY9zJUwp4bkNdpGQCX1RwncY1hEyK2Do=) |
 | **AEREO** | Drone Pilots (QC08912) | India (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/Wi5yqv9L00lDOnodT25fW1VOYxgSuZEurEx-bx5hEtc=) |
 | **AEREO** | Intern- UAV Systems Engineer (QC08268) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/x7wmZiQIwHRzWpSoA7YiPb8vj9rgAEmI5GCFz20aKbo=) |
@@ -82,25 +83,24 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **AEREO** | Product Trainer (QC09065) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/4-ch8rQwBWw-JuEhNpNm-nLtN1tzeyLW0xOoWc0b9O8=) |
 | **AEREO** | Intern- Talent Acquisition (QC09099) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/iP7wXtERG2z1YjYCIBDzzhgOoZaq7fWsADU5CEEHa6M=) |
 | **AEREO** | Senior Product Manager (QC09100) | Bengaluru (Onsite) | `Product Management` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/jXzv9yjgI8LlJf3F_IffIhbcbl4uhzJeNtRCZyKjMoc=) |
-| **Airkit** | Salesforce User experience / Experience / UX Architect | Bengaluru (Onsite) | `Generalist / Ops` | Accel Portfolio (Accel) | N/A | [Apply](https://www.salesforce.com/company/careers/jobs/JR367123/salesforce-user-experience-experience-ux-architect/) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352879) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352890) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352889) |
-| **OPOWER** | Senior Quality Engineer | Hyderabad (Onsite) | `Product & Full-Stack` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352584) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352885) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352882) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352888) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352891) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352849) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352844) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352843) |
-| **OPOWER** | Principal Technical Account Manager | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352764) |
-| **OPOWER** | Accounting Support A1-Fin | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/352850) |
+| **UiPath** | Principal Engineering Manager - Site Reliability Platforms | Bengaluru (Onsite) | `Systems & Infra` | Accel Portfolio (Accel) | N/A | [Apply](https://jobs.ashbyhq.com/uipath/f03db39a-2d09-4131-8fb1-661a5e76f207) |
+| **Instana** | Senior Software Engineer - Confluent | Bengaluru (Onsite) | `Product & Full-Stack` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=148185) |
+| **Instana** | Process Analyst Finance & Administration Delivery - Order to Cash | Delhi NCR (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=147843) |
+| **Instana** | Package Consultant-SAP HANA SCM SD | Pune (Onsite) | `Generalist / Ops` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=147601) |
+| **Instana** | Application Developer-Cloud FullStack | Bengaluru (Onsite) | `Systems & Infra` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=147063) |
+| **Instana** | QA developer (Compiler/Toolchain) | Bengaluru (Onsite) | `Product & Full-Stack` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=148159) |
+| **Instana** | Package Consultant-Marketing (non-Adobe) | Bengaluru (Onsite) | `GTM & Growth` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=147858) |
+| **Instana** | Package Specialist-SAP HANA Application Security | Pune (Onsite) | `Systems & Infra` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=147560) |
+| **Instana** | Security Consultant-Application Security | Bengaluru (Onsite) | `Systems & Infra` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=147492) |
+| **Instana** | Technical Consultant-Application Security | Bengaluru (Onsite) | `Systems & Infra` | Accel Portfolio (Accel) | N/A | [Apply](https://careers.ibm.com/careers/JobDetail?jobId=147511) |
 | **Bosch India** | Associate Project Manager | Bengaluru (Onsite) | `Product Management` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165387458) |
 | **Bosch India** | Associate project Manager | Bengaluru (Onsite) | `Product Management` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165385813) |
 | **Bosch India** | Asst Manager- Supply chain Eelctronics | Bengaluru (Onsite) | `D2C & Marketplace Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165377908) |
+| **Bosch India** | Hardware Design Engineer | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165377483) |
+| **Bosch India** | SWPjM | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165377728) |
+| **Bosch India** | SPjM -Sub Project manager for Automotive Software Project | Bengaluru (Onsite) | `Product Management` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000165377628) |
 
-*Showing 30 of 588 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 583 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
