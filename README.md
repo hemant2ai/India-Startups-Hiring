@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-16T16:38:00Z`
+- **Last Auto-Sync:** `2026-12-16T23:43:12Z`
 - **Tracked Indian Startups:** `151` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **43** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `579` active roles (**98** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`354`), Delhi NCR (`64`), India (`38`), Pune (`34`), Chennai (`32`)
-- **Top Role Tracks:** Generalist / Ops (`143`), GTM & Growth (`112`), Operations & People (`93`), Systems & Infra (`77`), Product & Full-Stack (`71`)
+- **Live Open Indian Roles:** `571` active roles (**90** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`349`), Delhi NCR (`64`), India (`38`), Pune (`33`), Chennai (`30`)
+- **Top Role Tracks:** Generalist / Ops (`143`), GTM & Growth (`112`), Operations & People (`91`), Systems & Infra (`76`), Product & Full-Stack (`70`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -100,7 +100,7 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Kuku Fm** | Video Editor | Bengaluru (Onsite) | `Design & UX` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://app.pyjamahr.com/careers?company=Kuku+FM&job_id=443121&company_uuid=8B92017E1E&utm_source=DIRECT&source=DIRECT&isHeaderVisible=undefined) |
 | **Kuku Fm** | iOS Solution Architect | Bengaluru (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://app.pyjamahr.com/careers?company=Kuku+FM&job_id=443138&company_uuid=8B92017E1E&utm_source=DIRECT&source=DIRECT&isHeaderVisible=undefined) |
 
-*Showing 30 of 579 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 571 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
