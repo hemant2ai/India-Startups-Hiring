@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-16T23:43:12Z",
+  "last_run_at": "2026-12-17T04:19:42Z",
   "job_first_seen": {
     "https://jobs.ashbyhq.com/rivia/66567ab7-1783-4d2e-9c38-4cfdacfbad6b": "2026-10-28T00:00:00Z",
     "https://jobs.ashbyhq.com/SigNoz/aa9c8222-2660-4318-9940-d0b9823d8d91": "2026-11-28T00:00:00Z",
@@ -1531,10 +1531,10 @@
     "https://job-boards.greenhouse.io/zscaler/jobs/5271559007",
     "https://job-boards.greenhouse.io/zscaler/jobs/5278551007",
     "https://job-boards.greenhouse.io/zscaler/jobs/5279068007",
+    "https://job-boards.greenhouse.io/zscaler/jobs/5287169007",
     "https://job-boards.greenhouse.io/zscaler/jobs/5287171007",
     "https://job-boards.greenhouse.io/zscaler/jobs/5287177007",
     "https://job-boards.greenhouse.io/zscaler/jobs/5291481007",
-    "https://job-boards.greenhouse.io/zscaler/jobs/5291924007",
     "https://job-boards.greenhouse.io/zscaler/jobs/5295948007",
     "https://job-boards.greenhouse.io/zscaler/jobs/5295958007",
     "https://job-boards.greenhouse.io/zscaler/jobs/5297237007",
@@ -2034,16 +2034,9 @@
     "https://www.rubrik.com/company/careers/departments/job.8410806?gh_jid=8410806",
     "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157"
   ],
-  "removed_count": 8,
+  "removed_count": 1,
   "recently_removed": [
-    "https://apply.workable.com/j/143609825F",
-    "https://apply.workable.com/j/A4F2F2D285",
-    "https://apply.workable.com/j/D5C86120DB",
-    "https://apply.workable.com/j/EC7F20B562",
-    "https://apply.workable.com/j/F5FB63102A",
-    "https://eplane.zohorecruit.in/jobs/Careers/211173000008876504/HR-Executive?source=CareerSite",
-    "https://eplane.zohorecruit.in/jobs/Careers/211173000010212688/Machine-Learning-Engineer---Engineering-Models?source=CareerSite",
-    "https://jobs.lever.co/mindtickle/af7eca69-e4cf-4eda-a17e-430d44af5be0"
+    "https://job-boards.greenhouse.io/zscaler/jobs/5291924007"
   ],
   "prev_company_counts": {
     "snitch (shark tank s2)": 35,
@@ -2116,7 +2109,6 @@
     "setu (pine labs)": 0,
     "neysa ai": 0,
     "adalat ai": 0,
-    "lab0": 0,
     "ramain": 0,
     "aravolta": 0,
     "optifye.ai": 0,
