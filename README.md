@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-18T17:16:46Z`
+- **Last Auto-Sync:** `2026-12-18T21:30:49Z`
 - **Tracked Indian Startups:** `150` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **42** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `579` active roles (**54** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`348`), Delhi NCR (`67`), India (`37`), Pune (`34`), Chennai (`32`)
-- **Top Role Tracks:** Generalist / Ops (`147`), GTM & Growth (`110`), Operations & People (`98`), Systems & Infra (`76`), Product & Full-Stack (`67`)
+- **Live Open Indian Roles:** `576` active roles (**52** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`345`), Delhi NCR (`67`), India (`37`), Pune (`34`), Chennai (`32`)
+- **Top Role Tracks:** Generalist / Ops (`147`), GTM & Growth (`110`), Operations & People (`96`), Systems & Infra (`76`), Product & Full-Stack (`67`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -91,16 +91,16 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **AEREO** | Assistant Manager-Finance (QC08851) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/9KpMre1r7s1TdpbWh8B7D4vJMcq6jfIK5a0NkMaxbqc=) |
 | **AEREO** | GIS Developer (QC09016) | Bengaluru (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/Qq92eYFE_uTkB9HNfBWVNPV0uCtEhD7hftTDNtBzM7Y=) |
 | **AEREO** | Intern- Talent Acquisition (QC09099) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/PcQiGXvz0lMQXXBNCzMTitYQ2T6ZJnyCPicvLRs-oo4=) |
-| **AEREO** | Lead - Flight Operations (QC09077) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/XJpGt2H8nAjB2ViMx0EDuKV90MB4QDU2QuVKP4x58xw=) |
 | **AEREO** | Intern-Flight Operations Support (QC09044) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/ZJ3apLeyixlapy3NOVZEvaCHhXi_A3-b8KMy3Ei1xI0=) |
-| **AEREO** | Motion Graphics Designer (QC09085) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/iSm_eXq9p0cJD_ux5LwgY8VppX5FK8FTFaWLYduAtEc=) |
 | **AEREO** | Drone Pilots (QC08912) | India (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/VieMvfVg7aEkhhoRCIgpZiNYSgqQvAExL1TKkN95vMs=) |
+| **AEREO** | Lead - Flight Operations (QC09077) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/XJpGt2H8nAjB2ViMx0EDuKV90MB4QDU2QuVKP4x58xw=) |
 | **AEREO** | Senior Product Manager (QC09100) | Bengaluru (Onsite) | `Product Management` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/y12ZGzNwnvfKtlKS8-VrFElgwTo6pK5CBy0O5f0XaVg=) |
+| **AEREO** | Motion Graphics Designer (QC09085) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/iSm_eXq9p0cJD_ux5LwgY8VppX5FK8FTFaWLYduAtEc=) |
 | **AEREO** | Product Trainer (QC09065) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/-HXPF8-oWxkPKeSxlpztmEDibN3as3ULiA8uvHSUO_0=) |
 | **AEREO** | Lead Engineer - Flight Controls & Firmware (QC09139) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/epBgCU-9MBevTJpxSXmAHNK7j5J1V3ujYATIEAtZpHg=) |
 | **AEREO** | Intern- Sales Development (QC08308) | Bengaluru (Onsite) | `GTM & Growth` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/imMliftksEx1zTP417qY-GS7Vcef3btj2BY9fdNBhZ4=) |
 
-*Showing 30 of 579 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 576 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 

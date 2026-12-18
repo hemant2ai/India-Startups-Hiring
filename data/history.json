@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-18T17:16:46Z",
+  "last_run_at": "2026-12-18T21:30:48Z",
   "job_first_seen": {
     "https://jobs.ashbyhq.com/rivia/66567ab7-1783-4d2e-9c38-4cfdacfbad6b": "2026-10-28T00:00:00Z",
     "https://jobs.ashbyhq.com/SigNoz/aa9c8222-2660-4318-9940-d0b9823d8d91": "2026-11-28T00:00:00Z",
@@ -1470,6 +1470,7 @@
     "https://eplane.zohorecruit.in/jobs/Careers/211173000010783615/Assistant-Manager-Manager---Investor-Relations?source=CareerSite": "2026-12-18T17:16:46Z",
     "https://jobs.ashbyhq.com/cognition/94b2e096-4ace-4855-a3a0-f660c93d34b7": "2026-12-18T17:16:46Z",
     "https://jobs.ashbyhq.com/cognition/a4db33f5-eb5f-48c2-b217-7977fa92c038": "2026-12-18T17:16:46Z",
+    "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537": "2026-12-18T17:16:46Z",
     "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4744101005": "2026-10-19T00:00:00Z",
     "https://slurrp.keka.com/careers/jobdetails/122634": "2026-10-19T00:00:00Z",
     "https://slurrp.keka.com/careers/jobdetails/121672": "2026-10-15T00:00:00Z",
@@ -1497,7 +1498,6 @@
     "https://jobs.ashbyhq.com/sarvam/6e8354d0-8e75-4e31-a361-21dfd91bfdfa": "2026-09-08T00:00:00Z",
     "https://jobs.ashbyhq.com/plane/674d263d-08a5-4d9e-bcc8-8cf41b6aefc0": "2026-09-07T00:00:00Z",
     "https://jobs.ashbyhq.com/plane/5cae06c2-53ea-4494-af77-183ffb7ba7c0": "2026-09-07T00:00:00Z",
-    "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537": "2026-12-18T17:16:46Z",
     "https://jobs.ashbyhq.com/bureau/b78f1e7a-a964-4d1b-a595-bcc21fe35190": "2026-09-01T00:00:00Z",
     "https://jobs.ashbyhq.com/cardboard/744b9881-cf83-4b20-b6dd-5ef8e8082e62": "2026-08-26T00:00:00Z",
     "https://jobs.ashbyhq.com/sarvam/9f15eec1-96c9-440f-8baf-dcb8b3d55568": "2026-08-25T00:00:00Z",
@@ -1688,9 +1688,6 @@
     "https://jobs.ashbyhq.com/cardboard/8ef0724c-e8f8-48ca-9f11-e21096b7474c",
     "https://jobs.ashbyhq.com/cardboard/921e0575-f829-4721-923d-36c2a8d6c7c7",
     "https://jobs.ashbyhq.com/cardboard/a18a5b6c-8b4a-4418-be14-55235744313f",
-    "https://jobs.ashbyhq.com/cognition/94b2e096-4ace-4855-a3a0-f660c93d34b7",
-    "https://jobs.ashbyhq.com/cognition/a4db33f5-eb5f-48c2-b217-7977fa92c038",
-    "https://jobs.ashbyhq.com/headout/12182874-e512-405c-8851-13931a5b4c69",
     "https://jobs.ashbyhq.com/headout/575a9f45-486b-4368-a69c-aab596733817",
     "https://jobs.ashbyhq.com/headout/5a03150b-3557-4a55-8ab5-d56a60b6d221",
     "https://jobs.ashbyhq.com/headout/84c31b1a-1b1c-4449-9382-0a452f191ba7",
@@ -2117,15 +2114,11 @@
     "https://www.rubrik.com/company/careers/departments/job.8492525?gh_jid=8492525",
     "https://www.rubrik.com/company/careers/departments/job.8500174?gh_jid=8500174"
   ],
-  "removed_count": 7,
+  "removed_count": 3,
   "recently_removed": [
-    "https://ats.rippling.com/ayr-careers/jobs/2ca52a5c-93e9-4f78-908a-f1f45549a197",
-    "https://e6data.zohorecruit.in/jobs/Careers/153870000004853171/HR-Business-Partner?source=CareerSite",
-    "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobearch/jobs/350417",
-    "https://jobs.smartrecruiters.com/NielsenIQ/744000166123474",
-    "https://jobs.smartrecruiters.com/NielsenIQ/744000166385329",
-    "https://jobs.smartrecruiters.com/NielsenIQ/744000167821139",
-    "https://www.rubrik.com/company/careers/departments/job.8141059?gh_jid=8141059"
+    "https://jobs.ashbyhq.com/cognition/94b2e096-4ace-4855-a3a0-f660c93d34b7",
+    "https://jobs.ashbyhq.com/cognition/a4db33f5-eb5f-48c2-b217-7977fa92c038",
+    "https://jobs.ashbyhq.com/headout/12182874-e512-405c-8851-13931a5b4c69"
   ],
   "prev_company_counts": {
     "snitch (shark tank s2)": 35,
@@ -2153,8 +2146,8 @@
     "jupiter money": 8,
     "assetplus": 8,
     "cardboard": 7,
-    "headout": 6,
     "atlan": 5,
+    "headout": 5,
     "jodo": 5,
     "tartanhq": 4,
     "observe.ai": 3,
