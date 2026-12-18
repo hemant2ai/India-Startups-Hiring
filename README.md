@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-18T11:53:20Z`
+- **Last Auto-Sync:** `2026-12-18T17:16:46Z`
 - **Tracked Indian Startups:** `150` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **42** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `578` active roles (**65** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`348`), Delhi NCR (`67`), India (`37`), Pune (`33`), Chennai (`32`)
-- **Top Role Tracks:** Generalist / Ops (`145`), GTM & Growth (`111`), Operations & People (`97`), Systems & Infra (`78`), Product & Full-Stack (`68`)
+- **Live Open Indian Roles:** `579` active roles (**54** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`348`), Delhi NCR (`67`), India (`37`), Pune (`34`), Chennai (`32`)
+- **Top Role Tracks:** Generalist / Ops (`147`), GTM & Growth (`110`), Operations & People (`98`), Systems & Infra (`76`), Product & Full-Stack (`67`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -80,11 +80,13 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Bosch India** | ServiceNow Developer – IT Operations Management (ITOM) | Bengaluru (Onsite) | `Operations & People` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167807859) |
 | **Bosch India** | ServiceNow Developer – Hardware Asset Management (HAM) | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167807799) |
 | **Bosch India** | IN_RBIN_Assistant Manager / Deputy Manager – Mechanical Design - Special Purpose Machines and Assembly Automation | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167802249) |
+| **NielsenIQ India** | MLOps Engineer | Pune (Hybrid) | `AI / ML & Agents` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167900476) |
 | **NielsenIQ India** | Senior Expert, Communication & Engagement | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167863299) |
 | **NielsenIQ India** | Senior Manager, Engineering | Chennai (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167861688) |
-| **NielsenIQ India** | Software Engineer | Chennai (Onsite) | `Product & Full-Stack` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167821139) |
 | **NielsenIQ India** | Program Manager | Chennai (Onsite) | `Product Management` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167815218) |
 | **Unbox Robotics** | Sr Engineer- Procurement (R&D) | Pune (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital / Beenext / WEH) | 95 | [Apply](https://unboxrobotics.keka.com/careers/jobdetails/148721) |
+| **immunitoAI** | Applied ML Internship | Bengaluru (Onsite) | `AI / ML & Agents` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://www.immunitoai.com/job-openings#applied-ml-internship-004a4fb4) |
+| **The Eplane Company** | Assistant Manager / Manager - Investor Relations | Chennai (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://eplane.zohorecruit.in/jobs/Careers/211173000010783615/Assistant-Manager-Manager---Investor-Relations?source=CareerSite) |
 | **AEREO** | Intern- UAV Systems Engineer (QC08268) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/2wkIKYrqtajYQwSADzg5iFzig48x1-TgGIc-LR_n4Ec=) |
 | **AEREO** | Assistant Manager-Finance (QC08851) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/9KpMre1r7s1TdpbWh8B7D4vJMcq6jfIK5a0NkMaxbqc=) |
 | **AEREO** | GIS Developer (QC09016) | Bengaluru (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/Qq92eYFE_uTkB9HNfBWVNPV0uCtEhD7hftTDNtBzM7Y=) |
@@ -97,10 +99,8 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **AEREO** | Product Trainer (QC09065) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/-HXPF8-oWxkPKeSxlpztmEDibN3as3ULiA8uvHSUO_0=) |
 | **AEREO** | Lead Engineer - Flight Controls & Firmware (QC09139) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/epBgCU-9MBevTJpxSXmAHNK7j5J1V3ujYATIEAtZpHg=) |
 | **AEREO** | Intern- Sales Development (QC08308) | Bengaluru (Onsite) | `GTM & Growth` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/imMliftksEx1zTP417qY-GS7Vcef3btj2BY9fdNBhZ4=) |
-| **AEREO** | Intern- Software Development (Backend) (QC08849) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/EF76yUbAjYqu2WLm6MdkQER77x2xBMy3ccvTwSJg-vs=) |
-| **e6data** | HR Business Partner | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://e6data.zohorecruit.in/jobs/Careers/153870000004853171/HR-Business-Partner?source=CareerSite) |
 
-*Showing 30 of 578 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 579 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
