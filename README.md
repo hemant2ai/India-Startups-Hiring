@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-18T03:39:15Z`
+- **Last Auto-Sync:** `2026-12-18T11:53:20Z`
 - **Tracked Indian Startups:** `150` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **42** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `579` active roles (**63** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`349`), Delhi NCR (`68`), India (`38`), Pune (`32`), Chennai (`29`)
-- **Top Role Tracks:** Generalist / Ops (`151`), GTM & Growth (`111`), Operations & People (`95`), Systems & Infra (`75`), Product & Full-Stack (`69`)
+- **Live Open Indian Roles:** `578` active roles (**65** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`348`), Delhi NCR (`67`), India (`37`), Pune (`33`), Chennai (`32`)
+- **Top Role Tracks:** Generalist / Ops (`145`), GTM & Growth (`111`), Operations & People (`97`), Systems & Infra (`78`), Product & Full-Stack (`68`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -69,38 +69,38 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 <!-- INDIA_TABLE:START -->
 | Startup | Role | City / Mode | Track | Ecosystem / Backers | Team | Apply |
 |---|---|---|---|---|---:|---|
-| **Sarvam AI** | Accounts Receivable Executive | Bengaluru (Onsite) | `Operations & People` | VC / AI (Peak XV / Lightspeed) | 65 | [Apply](https://jobs.ashbyhq.com/sarvam/1188bedf-ec6b-4e3a-88a7-fa5eae91687f) |
-| **Smallest.ai** | Backend Engineer - Payments | Bengaluru (Onsite) | `Systems & Infra` | Peak XV Surge (3One4 / Peak XV Surge) | 18 | [Apply](https://jobs.ashbyhq.com/smallest/ee55fa7b-c0b6-47fe-89f6-b1db15b4b00c) |
-| **Groww** | Senior Associate - Internal Audit | Bengaluru (Onsite) | `Operations & People` | Scaleup / Fintech (YC / Peak XV / Tiger) | 1200 | [Apply](https://job-boards.eu.greenhouse.io/groww/jobs/5080412101) |
-| **Razorpay** | Executive, Finance | Bengaluru (Onsite) | `Operations & People` | Scaleup / Fintech (YC / Peak XV / Tiger) | 2500 | [Apply](https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4765352005) |
-| **Razorpay** | Manager, Banking Alliances | Mumbai (Onsite) | `Generalist / Ops` | Scaleup / Fintech (YC / Peak XV / Tiger) | 2500 | [Apply](https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4751749005) |
-| **Rubrik India** | Orders & Installed Base Specialist | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Lightspeed / Greylock (Public)) | 1000 | [Apply](https://www.rubrik.com/company/careers/departments/job.8492525?gh_jid=8492525) |
-| **Zscaler India** | Sr. Staff Site Reliability Engineer (SRE / Dev-Python) | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Public Cloud Security) | 1500 | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5318468007) |
-| **Dozee** | Senior Firmware Engineer | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital / Prime Venture) | 150 | [Apply](https://jobs.lever.co/dozee/b4e657bf-3fea-44cf-b444-fa4bd4243ce8) |
-| **Bosch India** | SAP HR ABAP Functional consultant | Bengaluru (Onsite) | `Operations & People` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167652379) |
-| **Bosch India** | 2026/03: HW Developer (PS-DC Projects) | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167649028) |
-| **Bosch India** | SAP System Landscape & RISE Transformation Architect | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167626210) |
-| **Bosch India** | Senior Data Analyst / Business Analyst (Power BI & Power Platform) for LEADS Activities | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167611390) |
-| **Bosch India** | Senior EMC Design Engineer (MS/ENX) | Coimbatore (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167607560) |
-| **Bosch India** | Senior EMC Design Engineer | Bengaluru (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167604590) |
-| **Bosch India** | Scrum Master_ECT | Coimbatore (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167589589) |
-| **NielsenIQ India** | Principal Data Engineer | Chennai (Onsite) | `Systems & Infra` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167708201) |
-| **NielsenIQ India** | Senior Manager, Engineering | Chennai (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167659138) |
-| **NielsenIQ India** | Associate Manager - Catalogue | Chennai (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167614149) |
-| **Snitch (Shark Tank S2)** | Category Intern – Long Tail | Bengaluru (Onsite) | `D2C & Marketplace Ops` | Shark Tank India (All Sharks + SWC Global) | 180 | [Apply](https://snitch.keka.com/careers/jobdetails/100904) |
-| **Slurrp Farm** | Executive Assistant & Chief of Staff | Delhi NCR (Onsite) | `Operations & People` | VC Backed (Fireside Ventures / Peak XV) | 120 | [Apply](https://slurrp.keka.com/careers/jobdetails/150417) |
-| **Slurrp Farm** | Associate Creative Director | Delhi NCR (Onsite) | `Generalist / Ops` | VC Backed (Fireside Ventures / Peak XV) | 120 | [Apply](https://slurrp.keka.com/careers/jobdetails/150413) |
-| **Slurrp Farm** | Motion Graphics Designer | Delhi NCR (Onsite) | `Generalist / Ops` | VC Backed (Fireside Ventures / Peak XV) | 120 | [Apply](https://slurrp.keka.com/careers/jobdetails/150347) |
-| **Slurrp Farm** | Video Producer & Editor | Delhi NCR (Onsite) | `Generalist / Ops` | VC Backed (Fireside Ventures / Peak XV) | 120 | [Apply](https://slurrp.keka.com/careers/jobdetails/150338) |
-| **Ayr Energy** | Control Engineer | Hyderabad (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://ats.rippling.com/ayr-careers/jobs/2ca52a5c-93e9-4f78-908a-f1f45549a197) |
-| **AEREO** | Intern- UAV Systems Engineer (QC08268) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/qrLe58b5j_JfnGw2T3Ruo5OJQlUFUK2-hQyea5KcFXo=) |
-| **AEREO** | Assistant Manager-Finance (QC08851) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/HhP48HEeJBWEyg8f_6Q-bjsXbWjj-eH5F15AdWcJhv4=) |
-| **AEREO** | Software Development Engineer - IV (QC08966) | Bengaluru (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/bSU2w0V8XTqEGEYPzNkWaaivqqLvJU-3HXntUYW-3v4=) |
-| **AEREO** | Motion Graphics Designer (QC09085) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/aX19Hh1uzvjnQmS_uQO81H7EbkYxfxJWC76AL4f4mj8=) |
-| **AEREO** | Drone Pilots (QC08912) | India (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/Hc-dGfja5vWEsxLzQQmOyEnzj-TgZhM0mfW6FfG4Enk=) |
-| **AEREO** | Lead - Flight Operations (QC09077) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/Xd38dStvYPHnKX6BqKcSz9vlteBW31E1EPJSMwvC4so=) |
+| **Bureau** | Security Research Engineer – Android RASP | Bengaluru (Onsite) | `Systems & Infra` | VC / Fintech (Sorenson / Quona / Blume) | 95 | [Apply](https://jobs.ashbyhq.com/bureau/9a42b5fc-04bf-40eb-8d45-d60baf4a228b) |
+| **Bureau** | Security Research Engineer - iOS RASP | Bengaluru (Onsite) | `Systems & Infra` | VC / Fintech (Sorenson / Quona / Blume) | 95 | [Apply](https://jobs.ashbyhq.com/bureau/5e7bc895-c7ff-420a-b8e3-fb128bca2a30) |
+| **Rubrik India** | Senior Payroll Specialist - EMEA | Bengaluru (Onsite) | `Operations & People` | India Tech GCC (Lightspeed / Greylock (Public)) | 1000 | [Apply](https://www.rubrik.com/company/careers/departments/job.8500174?gh_jid=8500174) |
+| **CRED** | influencer marketing | Bengaluru (Onsite) | `GTM & Growth` | Scaleup / Fintech (Peak XV / Ribbit / Tiger) | 1200 | [Apply](https://jobs.lever.co/cred/7fb37860-3138-4ea7-9a16-06ab8aabd498) |
+| **Bosch India** | Senior Technical lead for microcontroller/SoC hardware application development | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167864638) |
+| **Bosch India** | Product Certification Engineer – Power tools | Chennai (Onsite) | `Product & Full-Stack` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167862639) |
+| **Bosch India** | IN_RBIN_ Senior Engineer Quality Management System | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167821570) |
+| **Bosch India** | ServiceNow AI Developer | Bengaluru (Onsite) | `AI / ML & Agents` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167808616) |
+| **Bosch India** | ServiceNow Developer – IT Operations Management (ITOM) | Bengaluru (Onsite) | `Operations & People` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167807859) |
+| **Bosch India** | ServiceNow Developer – Hardware Asset Management (HAM) | Bengaluru (Onsite) | `Systems & Infra` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167807799) |
+| **Bosch India** | IN_RBIN_Assistant Manager / Deputy Manager – Mechanical Design - Special Purpose Machines and Assembly Automation | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Bosch Global Software) | 5000 | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000167802249) |
+| **NielsenIQ India** | Senior Expert, Communication & Engagement | Bengaluru (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167863299) |
+| **NielsenIQ India** | Senior Manager, Engineering | Chennai (Onsite) | `Generalist / Ops` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167861688) |
+| **NielsenIQ India** | Software Engineer | Chennai (Onsite) | `Product & Full-Stack` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167821139) |
+| **NielsenIQ India** | Program Manager | Chennai (Onsite) | `Product Management` | India Tech GCC (Advent / KKR) | 2500 | [Apply](https://jobs.smartrecruiters.com/NielsenIQ/744000167815218) |
+| **Unbox Robotics** | Sr Engineer- Procurement (R&D) | Pune (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital / Beenext / WEH) | 95 | [Apply](https://unboxrobotics.keka.com/careers/jobdetails/148721) |
+| **AEREO** | Intern- UAV Systems Engineer (QC08268) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/2wkIKYrqtajYQwSADzg5iFzig48x1-TgGIc-LR_n4Ec=) |
+| **AEREO** | Assistant Manager-Finance (QC08851) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/9KpMre1r7s1TdpbWh8B7D4vJMcq6jfIK5a0NkMaxbqc=) |
+| **AEREO** | GIS Developer (QC09016) | Bengaluru (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/Qq92eYFE_uTkB9HNfBWVNPV0uCtEhD7hftTDNtBzM7Y=) |
+| **AEREO** | Intern- Talent Acquisition (QC09099) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/PcQiGXvz0lMQXXBNCzMTitYQ2T6ZJnyCPicvLRs-oo4=) |
+| **AEREO** | Lead - Flight Operations (QC09077) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/XJpGt2H8nAjB2ViMx0EDuKV90MB4QDU2QuVKP4x58xw=) |
+| **AEREO** | Intern-Flight Operations Support (QC09044) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/ZJ3apLeyixlapy3NOVZEvaCHhXi_A3-b8KMy3Ei1xI0=) |
+| **AEREO** | Motion Graphics Designer (QC09085) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/iSm_eXq9p0cJD_ux5LwgY8VppX5FK8FTFaWLYduAtEc=) |
+| **AEREO** | Drone Pilots (QC08912) | India (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/VieMvfVg7aEkhhoRCIgpZiNYSgqQvAExL1TKkN95vMs=) |
+| **AEREO** | Senior Product Manager (QC09100) | Bengaluru (Onsite) | `Product Management` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/y12ZGzNwnvfKtlKS8-VrFElgwTo6pK5CBy0O5f0XaVg=) |
+| **AEREO** | Product Trainer (QC09065) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/-HXPF8-oWxkPKeSxlpztmEDibN3as3ULiA8uvHSUO_0=) |
+| **AEREO** | Lead Engineer - Flight Controls & Firmware (QC09139) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/epBgCU-9MBevTJpxSXmAHNK7j5J1V3ujYATIEAtZpHg=) |
+| **AEREO** | Intern- Sales Development (QC08308) | Bengaluru (Onsite) | `GTM & Growth` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/imMliftksEx1zTP417qY-GS7Vcef3btj2BY9fdNBhZ4=) |
+| **AEREO** | Intern- Software Development (Backend) (QC08849) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/EF76yUbAjYqu2WLm6MdkQER77x2xBMy3ccvTwSJg-vs=) |
+| **e6data** | HR Business Partner | Bengaluru (Onsite) | `Operations & People` | Accel Portfolio (Accel) | N/A | [Apply](https://e6data.zohorecruit.in/jobs/Careers/153870000004853171/HR-Business-Partner?source=CareerSite) |
 
-*Showing 30 of 579 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 578 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
