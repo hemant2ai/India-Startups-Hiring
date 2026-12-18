@@ -20,11 +20,11 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-17T21:44:01Z`
+- **Last Auto-Sync:** `2026-12-18T03:39:15Z`
 - **Tracked Indian Startups:** `150` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **42** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
-- **Live Open Indian Roles:** `584` active roles (**85** New < 48h • **4** Founding Builders ≤15/Title)
-- **Top Hubs:** Bengaluru (`352`), Delhi NCR (`69`), India (`38`), Pune (`32`), Chennai (`29`)
-- **Top Role Tracks:** Generalist / Ops (`152`), GTM & Growth (`111`), Operations & People (`95`), Systems & Infra (`75`), Product & Full-Stack (`70`)
+- **Live Open Indian Roles:** `579` active roles (**63** New < 48h • **4** Founding Builders ≤15/Title)
+- **Top Hubs:** Bengaluru (`349`), Delhi NCR (`68`), India (`38`), Pune (`32`), Chennai (`29`)
+- **Top Role Tracks:** Generalist / Ops (`151`), GTM & Growth (`111`), Operations & People (`95`), Systems & Infra (`75`), Product & Full-Stack (`69`)
 <!-- INDIA_STATS:END -->
 
 ---
@@ -95,12 +95,12 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 | **Ayr Energy** | Control Engineer | Hyderabad (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://ats.rippling.com/ayr-careers/jobs/2ca52a5c-93e9-4f78-908a-f1f45549a197) |
 | **AEREO** | Intern- UAV Systems Engineer (QC08268) | Bengaluru (Onsite) | `Systems & Infra` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/qrLe58b5j_JfnGw2T3Ruo5OJQlUFUK2-hQyea5KcFXo=) |
 | **AEREO** | Assistant Manager-Finance (QC08851) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/HhP48HEeJBWEyg8f_6Q-bjsXbWjj-eH5F15AdWcJhv4=) |
-| **AEREO** | Intern- Talent Acquisition (QC09099) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/719WNuoEeebxp9_5hoM5BkL3UMYYQBYpUwd7woDLNhk=) |
-| **AEREO** | Senior Product Manager (QC09100) | Bengaluru (Onsite) | `Product Management` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/yogT3UkM7zo5JBLuTj8R9s-vfhf_mIh9taHSqQgqzPk=) |
-| **AEREO** | Intern-Flight Operations Support (QC09044) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/At51M3QokBZN1rEoNXynU4b_apNTBiHvCL32hIBgWOI=) |
 | **AEREO** | Software Development Engineer - IV (QC08966) | Bengaluru (Onsite) | `Product & Full-Stack` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/bSU2w0V8XTqEGEYPzNkWaaivqqLvJU-3HXntUYW-3v4=) |
+| **AEREO** | Motion Graphics Designer (QC09085) | Bengaluru (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/aX19Hh1uzvjnQmS_uQO81H7EbkYxfxJWC76AL4f4mj8=) |
+| **AEREO** | Drone Pilots (QC08912) | India (Onsite) | `Generalist / Ops` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/Hc-dGfja5vWEsxLzQQmOyEnzj-TgZhM0mfW6FfG4Enk=) |
+| **AEREO** | Lead - Flight Operations (QC09077) | Bengaluru (Onsite) | `Operations & People` | 3one4 Portfolio (3one4 Capital) | N/A | [Apply](https://hire.aereonauts.aereo.io/company_career/Xd38dStvYPHnKX6BqKcSz9vlteBW31E1EPJSMwvC4so=) |
 
-*Showing 30 of 584 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
+*Showing 30 of 579 live Indian startup roles. Browse all startups (including Shark Tank India), Indian ESOP Auditor, & Funding RSS in the [Live India Web Portal](https://hemant2ai.github.io/India-Startups-Hiring/) or [`India_Startup_Jobs.csv`](India_Startup_Jobs.csv).*
 <!-- INDIA_TABLE:END -->
 ---
 
