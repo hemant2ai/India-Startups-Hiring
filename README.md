@@ -20,7 +20,7 @@ Stop drowning in Naukri/LinkedIn spam. **India Startups Hiring** tracks **Indian
 ## Live Snapshot
 
 <!-- INDIA_STATS:START -->
-- **Last Auto-Sync:** `2026-12-18T21:30:49Z`
+- **Last Auto-Sync:** `2026-12-19T03:34:52Z`
 - **Tracked Indian Startups:** `150` startups (**26** Pitch Shows: Shark Tank / WTFund / Super Founders / PTGR • **42** YC India • **38** Rainmatter • Peak XV / Accel / Lightspeed)
 - **Live Open Indian Roles:** `576` active roles (**52** New < 48h • **4** Founding Builders ≤15/Title)
 - **Top Hubs:** Bengaluru (`345`), Delhi NCR (`67`), India (`37`), Pune (`34`), Chennai (`32`)

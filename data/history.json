@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-18T21:30:48Z",
+  "last_run_at": "2026-12-19T03:34:52Z",
   "job_first_seen": {
     "https://jobs.ashbyhq.com/rivia/66567ab7-1783-4d2e-9c38-4cfdacfbad6b": "2026-10-28T00:00:00Z",
     "https://jobs.ashbyhq.com/SigNoz/aa9c8222-2660-4318-9940-d0b9823d8d91": "2026-11-28T00:00:00Z",
@@ -156,7 +156,6 @@
     "https://snitch.keka.com/careers/jobdetails/93656": "2026-10-26T00:00:00Z",
     "https://job-boards.eu.greenhouse.io/groww/jobs/4714065101": "2026-10-21T00:00:00Z",
     "https://snitch.keka.com/careers/jobdetails/93013": "2026-10-21T00:00:00Z",
-    "https://snitch.keka.com/careers/jobdetails/92989": "2026-10-20T00:00:00Z",
     "https://jobs.ashbyhq.com/sarvam/327d0c5d-b58f-4ed3-8df7-555b7ee39a91": "2026-12-02T13:22:16Z",
     "https://jobs.ashbyhq.com/sarvam/b0ece9d4-b18a-4847-aa25-7b7b05982961": "2026-12-02T13:22:16Z",
     "https://jobs.ashbyhq.com/sarvam/15f54391-eff9-4775-9846-76449ec615b4": "2026-12-02T13:22:16Z",
@@ -1471,6 +1470,7 @@
     "https://jobs.ashbyhq.com/cognition/94b2e096-4ace-4855-a3a0-f660c93d34b7": "2026-12-18T17:16:46Z",
     "https://jobs.ashbyhq.com/cognition/a4db33f5-eb5f-48c2-b217-7977fa92c038": "2026-12-18T17:16:46Z",
     "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537": "2026-12-18T17:16:46Z",
+    "https://snitch.keka.com/careers/jobdetails/92989": "2026-10-20T00:00:00Z",
     "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4744101005": "2026-10-19T00:00:00Z",
     "https://slurrp.keka.com/careers/jobdetails/122634": "2026-10-19T00:00:00Z",
     "https://slurrp.keka.com/careers/jobdetails/121672": "2026-10-15T00:00:00Z",
@@ -2114,12 +2114,8 @@
     "https://www.rubrik.com/company/careers/departments/job.8492525?gh_jid=8492525",
     "https://www.rubrik.com/company/careers/departments/job.8500174?gh_jid=8500174"
   ],
-  "removed_count": 3,
-  "recently_removed": [
-    "https://jobs.ashbyhq.com/cognition/94b2e096-4ace-4855-a3a0-f660c93d34b7",
-    "https://jobs.ashbyhq.com/cognition/a4db33f5-eb5f-48c2-b217-7977fa92c038",
-    "https://jobs.ashbyhq.com/headout/12182874-e512-405c-8851-13931a5b4c69"
-  ],
+  "removed_count": 0,
+  "recently_removed": [],
   "prev_company_counts": {
     "snitch (shark tank s2)": 35,
     "stage (shark tank s2)": 19,
